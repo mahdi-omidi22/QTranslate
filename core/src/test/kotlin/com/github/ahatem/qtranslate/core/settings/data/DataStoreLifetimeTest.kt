@@ -18,7 +18,7 @@ class DataStoreLifetimeTest {
         override fun error(message: String, error: Throwable?) = Unit
     }
     @Test fun `same files reopen after owned scope completes`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-store-lifetime").toFile()
+        val directory = Files.createTempDirectory("lazylang-store-lifetime").toFile()
         var scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         try {
             val settings = SettingsRepository(directory, Json, logger, storageScope = scope)

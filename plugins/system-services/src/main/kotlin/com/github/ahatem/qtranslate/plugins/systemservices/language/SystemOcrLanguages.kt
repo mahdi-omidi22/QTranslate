@@ -3,7 +3,7 @@ package com.github.ahatem.qtranslate.plugins.systemservices.language
 import com.github.ahatem.qtranslate.api.language.LanguageCode
 
 /**
- * Maps between the platform OCR engines' language identifiers and QTranslate's [LanguageCode].
+ * Maps between the platform OCR engines' language identifiers and LazyLang's [LanguageCode].
  *
  * Windows and Vision already use BCP-47, so their tags pass through. Tesseract names its traineddata
  * by ISO 639-2/T code, so a small table maps those. Identifiers that do not name a language, or that
@@ -11,7 +11,7 @@ import com.github.ahatem.qtranslate.api.language.LanguageCode
  */
 internal object SystemOcrLanguages {
 
-    /** A BCP-47 tag, when QTranslate can represent it. */
+    /** A BCP-47 tag, when LazyLang can represent it. */
     fun fromBcp47(tag: String): LanguageCode? =
         runCatching { LanguageCode(tag.trim()) }.getOrNull()
 

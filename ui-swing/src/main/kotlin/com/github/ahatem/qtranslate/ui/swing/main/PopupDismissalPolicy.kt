@@ -10,7 +10,7 @@ import java.awt.Rectangle
  * Driven by the native hook rather than by an AWT listener. The click that dismisses a
  * popup almost always lands in another application — the document being read — and AWT
  * never sees those: it only delivers events destined for this program's own windows. An
- * AWT-based version of this appeared to work when clicking on QTranslate itself and did
+ * AWT-based version of this appeared to work when clicking on LazyLang itself and did
  * nothing at all in the case that matters.
  *
  * Pinned popups are left alone, which is the point of pinning. The live window is read

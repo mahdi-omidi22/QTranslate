@@ -228,7 +228,7 @@ data class WindowLayout(
 /** How the result panes sit. */
 @Serializable
 enum class PaneLayout {
-    /** Input above output, the arrangement QTranslate has always had. */
+    /** Input above output, the arrangement LazyLang has always had. */
     STACKED,
     SIDE_BY_SIDE,
     COMPARISON;
@@ -437,7 +437,7 @@ enum class WindowPreset(val recipe: WindowRecipe) {
         )
     ),
 
-    /** QTranslate 6: a bottom strip of service tabs and dense spacing. */
+    /** LazyLang 6: a bottom strip of service tabs and dense spacing. */
     CLASSIC(
         WindowRecipe(
             panes = PaneLayout.STACKED,

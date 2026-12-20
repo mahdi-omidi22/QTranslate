@@ -28,9 +28,9 @@ internal class TrayIconBinding(private val logger: Logger) {
             logger.error("Failed to load any tray icons")
             return
         }
-        val candidate = TrayIcon(BaseMultiResolutionImage(*images.toTypedArray()), "QTranslate").apply {
+        val candidate = TrayIcon(BaseMultiResolutionImage(*images.toTypedArray()), "LazyLang").apply {
             isImageAutoSize = true
-            toolTip = "QTranslate"
+            toolTip = "LazyLang"
             addMouseListener(listener)
         }
         try {

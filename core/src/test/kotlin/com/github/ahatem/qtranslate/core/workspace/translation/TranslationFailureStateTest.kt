@@ -134,7 +134,7 @@ class TranslationFailureStateTest {
         )
         useCaseSettings = settings
         val manager = ActiveServiceManager(MutableStateFlow(mapOf<String, Service>(translator.key to translator)), settings)
-        val directory = Files.createTempDirectory("qtranslate-failure-state").toFile()
+        val directory = Files.createTempDirectory("lazylang-failure-state").toFile()
         directories += directory
         return TranslateTextUseCase(
             scope = scope,

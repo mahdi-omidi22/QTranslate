@@ -24,7 +24,7 @@ class OcrWorkspaceLifecycleTest {
         // Native JDialog lifecycle cannot run without a display; the headless store tests still
         // cover cancellation. This test exercises the native boundary on desktop/Xvfb runners.
         assumeFalse(GraphicsEnvironment.isHeadless(), "Native Swing peer requires a display")
-        val directory = Files.createTempDirectory("qtranslate-ocr-lifecycle").toFile()
+        val directory = Files.createTempDirectory("lazylang-ocr-lifecycle").toFile()
         val storage = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         val configuration = Configuration.DEFAULT.copy(autoCheckForUpdates = false, isGlobalHotkeysEnabled = false)
         val repository = SettingsRepository(directory, Json, Quiet, storageScope = storage)

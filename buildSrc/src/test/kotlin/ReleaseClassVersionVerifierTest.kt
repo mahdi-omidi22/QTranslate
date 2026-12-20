@@ -51,7 +51,7 @@ class ReleaseClassVersionVerifierTest {
 
     @Test fun `nested plugin JAR classes are checked`() {
         val plugin = archive("Plugin.class" to classBytes(65))
-        val result = verify(archive("QTranslate/plugins/example.jar" to plugin))
+        val result = verify(archive("LazyLang/plugins/example.jar" to plugin))
         assertEquals(1, result.inspectedClasses)
         assertTrue(result.violations.single().contains("example.jar!/Plugin.class"))
     }

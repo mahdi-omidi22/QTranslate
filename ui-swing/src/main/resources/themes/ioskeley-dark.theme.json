@@ -1,7 +1,7 @@
 {
   "name": "Ioskeley Dark",
   "dark": true,
-  "author": "QTranslate",
+  "author": "LazyLang",
   "parentTheme": "Darcula",
   "colors": {
     "canvas": "#101010",

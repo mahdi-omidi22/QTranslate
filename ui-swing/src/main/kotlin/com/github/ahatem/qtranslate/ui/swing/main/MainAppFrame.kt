@@ -125,7 +125,7 @@ class MainAppFrame(
      * before passing true, so the window always has a recovery path.
      */
     private val initiallyHidden: Boolean = false
-) : JFrame("QTranslate") {
+) : JFrame("LazyLang") {
 
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default + CoroutineName("MainAppFrame"))
 
@@ -404,7 +404,7 @@ class MainAppFrame(
     }
 
     /** Returns true when the active Swing window belongs to this process. */
-    private fun isQTranslateWindowActive(): Boolean {
+    private fun isLazyLangWindowActive(): Boolean {
         val activeWindow = KeyboardFocusManager.getCurrentKeyboardFocusManager().activeWindow
             ?: return isActive
         return Window.getWindows().any { it === activeWindow && it.isShowing }
@@ -467,7 +467,7 @@ class MainAppFrame(
         onSelectionDetected = { text, location ->
             runOnUi {
                 val behavior = settingsStore.state.value.originalConfiguration.selectionBehavior
-                when (SelectionBehaviorRouter.decide(behavior, isQTranslateWindowActive())) {
+                when (SelectionBehaviorRouter.decide(behavior, isLazyLangWindowActive())) {
                     SelectionAction.NONE -> Unit
                     SelectionAction.SHOW_ICON -> selectionTranslateButton.showAt(location, text)
                     SelectionAction.TRANSLATE ->
@@ -483,7 +483,7 @@ class MainAppFrame(
                 dismissPopupsPressedOutside(location)
             }
         },
-        shouldTrackSelectionAt = { SelectionBehaviorRouter.shouldTrackSelection(isQTranslateWindowActive()) }
+        shouldTrackSelectionAt = { SelectionBehaviorRouter.shouldTrackSelection(isLazyLangWindowActive()) }
     )
 
     internal var pasteInjector: PasteInjector =
@@ -1153,7 +1153,7 @@ class MainAppFrame(
 
     /**
      * Registers LOCAL-scope hotkeys via Swing InputMap/ActionMap.
-     * These only fire when QTranslate has focus — they never intercept keys
+     * These only fire when LazyLang has focus — they never intercept keys
      * from other applications. Called after globalKeyListener.initialize() and
      * whenever bindings change (Dinar's per-action scope request).
      */
@@ -1451,9 +1451,9 @@ class MainAppFrame(
             onShowHistory = { showHistoryDialog() },
             onTranslateDocument = { documentTranslationDialog.open() },
             onShowSettings = { openSettingsDialog() },
-            onShowHowToUse = { openUrl("https://github.com/ahatem/QTranslate/wiki") },
-            onShowAboutQTranslate = { onShowAboutDialog() },
-            onContactUs = { openUrl("https://github.com/ahatem/QTranslate/issues/new") },
+            onShowHowToUse = { openUrl("https://github.com/mahdi-omidi22/QTranslate/tree/develop/wiki") },
+            onShowAboutLazyLang = { onShowAboutDialog() },
+            onContactUs = { openUrl("https://github.com/mahdi-omidi22/QTranslate/issues/new") },
             onToggleAutoCheckForUpdates = { enabled ->
                 settingsStore.dispatch(
                     SettingsIntent.ToggleSetting { it.copy(autoCheckForUpdates = enabled) }
@@ -1500,7 +1500,7 @@ class MainAppFrame(
             settings = localizer.getString("main_window_main_menu.settings"),
             help = localizer.getString("main_window_main_menu.help_submenu"),
             howToUse = localizer.getString("main_window_main_menu.how_to_use"),
-            aboutQTranslate = localizer.getString("main_window_main_menu.about_qtranslate"),
+            aboutLazyLang = localizer.getString("main_window_main_menu.about_lazylang"),
             contactUs = localizer.getString("main_window_main_menu.contact_us"),
             autoCheckForUpdates = localizer.getString("main_window_main_menu.auto_check_for_updates"),
             checkForUpdates = localizer.getString("main_window_main_menu.check_for_updates"),
@@ -2003,10 +2003,10 @@ class MainAppFrame(
         val state = InfoDialogState(
             isVisible = true,
             title = localizer.getString("about_dialog.title"),
-            appName = "QTranslate",
+            appName = "LazyLang",
             versionText = localizer.getString("common.version", AppConstants.APP_VERSION),
             descriptionHtml = localizer.getString("about_dialog.description"),
-            websiteUrl = "https://github.com/ahatem/qtranslate",
+            websiteUrl = "https://github.com/mahdi-omidi22/QTranslate",
             icon = iconManager.getIcon("icons/app/icon-64.png", 64, 64),
             closeButtonText = localizer.getString("common.close"),
             supportUrl = "https://buymeacoffee.com/ahmedhatem",

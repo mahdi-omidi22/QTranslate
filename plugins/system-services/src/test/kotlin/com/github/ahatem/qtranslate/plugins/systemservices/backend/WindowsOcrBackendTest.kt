@@ -275,8 +275,8 @@ class WindowsOcrBackendTest {
               {"text":"الترمنال يعشق من الا قيمته يعرف لن رهييييب","words":[
                 {"t":"الترمنال","x":0},{"t":"يعشق","x":10},{"t":"من","x":20},{"t":"الا","x":30},
                 {"t":"قيمته","x":40},{"t":"يعرف","x":50},{"t":"لن","x":60},{"t":"رهييييب","x":70}]},
-              {"text":"QTranslate OCR Test","words":[
-                {"t":"QTranslate","x":0},{"t":"OCR","x":10},{"t":"Test","x":20}]}
+              {"text":"LazyLang OCR Test","words":[
+                {"t":"LazyLang","x":0},{"t":"OCR","x":10},{"t":"Test","x":20}]}
             ]}
         """.trimIndent()
         val backend = backend(helper(recognitionJson = json))
@@ -284,7 +284,7 @@ class WindowsOcrBackendTest {
         val text = backend.recognize(imageData(), LanguageCode("ar")).unwrap()
 
         assertEquals(
-            "رهييييب لن يعرف قيمته الا من يعشق الترمنال\nQTranslate OCR Test",
+            "رهييييب لن يعرف قيمته الا من يعشق الترمنال\nLazyLang OCR Test",
             text,
         )
     }

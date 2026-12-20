@@ -87,7 +87,7 @@ import javax.swing.text.JTextComponent
  * The raw window paint is never the published image. [ScreenshotCompositor] lands every capture
  * on one shared 2000×1250 canvas — warm gradient matched to the scene's theme, the window drawn
  * square as the app paints it, soft shadow — so the gallery is uniform while the app inside the
- * shot stays at its own natural, flattering size. Set `QTRANSLATE_SCREENSHOT_RAW=1` to also write each uncomposited capture
+ * shot stays at its own natural, flattering size. Set `LAZYLANG_SCREENSHOT_RAW=1` to also write each uncomposited capture
  * next to the final image; useful when tuning scene sizes.
  *
  * ### Scaling
@@ -125,26 +125,26 @@ fun main(args: Array<String>): Unit = runBlocking {
     } ?: logger.warn("No services became available; shots will show the empty state.")
 
     with(Shots(deps, outputDir, logger)) {
-        if (System.getenv("QTRANSLATE_SCREENSHOT_SCENES") == "ocr-preview") {
+        if (System.getenv("LAZYLANG_SCREENSHOT_SCENES") == "ocr-preview") {
             ocrPreview()
-        } else if (System.getenv("QTRANSLATE_SCREENSHOT_SCENES") == "document") {
+        } else if (System.getenv("LAZYLANG_SCREENSHOT_SCENES") == "document") {
             documentTranslation()
-        } else if (System.getenv("QTRANSLATE_SCREENSHOT_SCENES") == "selector") {
+        } else if (System.getenv("LAZYLANG_SCREENSHOT_SCENES") == "selector") {
             selectorAudit()
             selectorDensityAudit()
-        } else if (System.getenv("QTRANSLATE_SCREENSHOT_SCENES") == "compact-toolbar") {
+        } else if (System.getenv("LAZYLANG_SCREENSHOT_SCENES") == "compact-toolbar") {
             compactToolbar()
-        } else if (System.getenv("QTRANSLATE_SCREENSHOT_SCENES") == "layout-slots") {
+        } else if (System.getenv("LAZYLANG_SCREENSHOT_SCENES") == "layout-slots") {
             layoutSlots()
-        } else if (System.getenv("QTRANSLATE_SCREENSHOT_SCENES") == "settings-outline") {
+        } else if (System.getenv("LAZYLANG_SCREENSHOT_SCENES") == "settings-outline") {
             settingsOutline()
-        } else if (System.getenv("QTRANSLATE_SCREENSHOT_SCENES") == "settings-matrix") {
+        } else if (System.getenv("LAZYLANG_SCREENSHOT_SCENES") == "settings-matrix") {
             settingsMatrix()
-        } else if (System.getenv("QTRANSLATE_SCREENSHOT_SCENES") == "settings-showcase") {
+        } else if (System.getenv("LAZYLANG_SCREENSHOT_SCENES") == "settings-showcase") {
             // Two pages, one theme: for checking a change to one of them without re-rendering the
             // whole gallery, which is a couple of minutes of work for a single screenshot.
             settingsShowcase()
-        } else if (System.getenv("QTRANSLATE_SCREENSHOT_SCENES") == "presentation") {
+        } else if (System.getenv("LAZYLANG_SCREENSHOT_SCENES") == "presentation") {
             mainWindow()
             layouts()
             selectorAudit()
@@ -249,20 +249,20 @@ private class Shots(
             sample.createGraphics().apply {
                 color = java.awt.Color.WHITE; fillRect(0, 0, 500, 180)
                 color = java.awt.Color.DARK_GRAY; font = java.awt.Font("SansSerif", java.awt.Font.PLAIN, 26)
-                drawString("Welcome to QTranslate", 25, 60); drawString("Translate text from images", 25, 115); dispose()
+                drawString("Welcome to LazyLang", 25, 60); drawString("Translate text from images", 25, 115); dispose()
             }
             val bytes = java.io.ByteArrayOutputStream().apply { ImageIO.write(sample, "png", this) }.toByteArray()
             onUi {
                 dialog.openImage(com.github.ahatem.qtranslate.api.ocr.ImageData(bytes, "png", 500, 180), "Sample",
-                    "Welcome to QTranslate\nTranslate text from images", listOf(
-                        com.github.ahatem.qtranslate.api.ocr.OCRTextRegion("Welcome to QTranslate", 20, 32, 310, 68),
+                    "Welcome to LazyLang\nTranslate text from images", listOf(
+                        com.github.ahatem.qtranslate.api.ocr.OCRTextRegion("Welcome to LazyLang", 20, 32, 310, 68),
                         com.github.ahatem.qtranslate.api.ocr.OCRTextRegion("Translate text from images", 20, 87, 360, 122),
                     ))
             }
             delay(1000)
             onUi {
                 val field = dialog.javaClass.getDeclaredField("translationArea").apply { isAccessible = true }
-                (field.get(dialog) as javax.swing.JTextArea).text = "Bienvenue dans QTranslate\nTraduire le texte des images"
+                (field.get(dialog) as javax.swing.JTextArea).text = "Bienvenue dans LazyLang\nTraduire le texte des images"
             }
             onUi {
                 val field = dialog.javaClass.getDeclaredField("ocrTextArea").apply { isAccessible = true }
@@ -335,20 +335,20 @@ private class Shots(
         rtlSample.createGraphics().apply {
             color = java.awt.Color.WHITE; fillRect(0, 0, 500, 180)
             color = java.awt.Color.DARK_GRAY; font = java.awt.Font("SansSerif", java.awt.Font.PLAIN, 26)
-            drawString("Welcome to QTranslate", 25, 60); drawString("Translate text from images", 25, 115); dispose()
+            drawString("Welcome to LazyLang", 25, 60); drawString("Translate text from images", 25, 115); dispose()
         }
         val rtlBytes = java.io.ByteArrayOutputStream().apply { ImageIO.write(rtlSample, "png", this) }.toByteArray()
         onUi {
             rtlDialog.openImage(com.github.ahatem.qtranslate.api.ocr.ImageData(rtlBytes, "png", 500, 180), "Sample",
-                "Welcome to QTranslate\nTranslate text from images", listOf(
-                    com.github.ahatem.qtranslate.api.ocr.OCRTextRegion("Welcome to QTranslate", 20, 32, 310, 68),
+                "Welcome to LazyLang\nTranslate text from images", listOf(
+                    com.github.ahatem.qtranslate.api.ocr.OCRTextRegion("Welcome to LazyLang", 20, 32, 310, 68),
                     com.github.ahatem.qtranslate.api.ocr.OCRTextRegion("Translate text from images", 20, 87, 360, 122),
                 ))
         }
         delay(1000)
         onUi {
             val field = rtlDialog.javaClass.getDeclaredField("translationArea").apply { isAccessible = true }
-            (field.get(rtlDialog) as javax.swing.JTextArea).text = "مرحبًا بك في QTranslate\nترجمة النص من الصور"
+            (field.get(rtlDialog) as javax.swing.JTextArea).text = "مرحبًا بك في LazyLang\nترجمة النص من الصور"
         }
         write("ocr-rtl-result", paintAfterLayout("ocr-rtl-result", rtlDialog.rootPane))
         onUi { rtlDialog.dispose() }
@@ -609,7 +609,7 @@ private class Shots(
      * controls share one row instead of taking one each.
      *
      * Part of the layout set, and selectable on its own with
-     * `QTRANSLATE_SCREENSHOT_SCENES=compact-toolbar` when only this chrome is being checked.
+     * `LAZYLANG_SCREENSHOT_SCENES=compact-toolbar` when only this chrome is being checked.
      */
     suspend fun compactToolbar() {
         for ((theme, suffix) in Scenes.THEMES) {
@@ -750,10 +750,10 @@ private class Shots(
     }
 
     suspend fun documentTranslation() {
-        // The path is visible in the capture, so QTRANSLATE_SCREENSHOT_DOCS can point it at a
+        // The path is visible in the capture, so LAZYLANG_SCREENSHOT_DOCS can point it at a
         // neutral folder; without it the default is the machine's public documents folder, which
         // reads as a real user path without leaking the harness's own directories.
-        val sampleDir = System.getenv("QTRANSLATE_SCREENSHOT_DOCS")?.let(::File)?.also(File::mkdirs)
+        val sampleDir = System.getenv("LAZYLANG_SCREENSHOT_DOCS")?.let(::File)?.also(File::mkdirs)
             ?: File(System.getenv("PUBLIC"), "Documents")
         val sample = File(sampleDir, "Research notes.txt").apply {
             writeText("Peristalsis moves food through the digestive tract by rhythmic contraction of smooth muscle.\n")
@@ -1280,11 +1280,11 @@ private class Shots(
 
     /**
      * Lands the raw capture on the composite canvas ([ScreenshotCompositor]) and writes the
-     * published PNG. With `QTRANSLATE_SCREENSHOT_RAW=1` the uncomposited capture is written
+     * published PNG. With `LAZYLANG_SCREENSHOT_RAW=1` the uncomposited capture is written
      * alongside it, which is how scene sizes get tuned without squinting through the gradient.
      */
     private fun write(name: String, shot: BufferedImage) {
-        if (System.getenv("QTRANSLATE_SCREENSHOT_RAW") == "1") {
+        if (System.getenv("LAZYLANG_SCREENSHOT_RAW") == "1") {
             ImageIO.write(shot, "png", File(outputDir, "$name-raw.png"))
         }
         ScreenshotCompositor.write(name, shot, sceneIsDark, outputDir)
@@ -1364,8 +1364,8 @@ private fun splitsOf(root: Container): List<JSplitPane> {
 private val screenshotOcrTranslator =
     com.github.ahatem.qtranslate.core.ocr.workspace.OcrWorkspaceTranslator { text, _, _ ->
         com.github.michaelbull.result.Ok(
-            if (text.startsWith("Welcome to QTranslate")) {
-                "Bienvenue dans QTranslate\nTraduisez le texte des images"
+            if (text.startsWith("Welcome to LazyLang")) {
+                "Bienvenue dans LazyLang\nTraduisez le texte des images"
             } else {
                 text
             }

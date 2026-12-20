@@ -306,7 +306,7 @@ class MainGlobalKeyListener(
 
     /**
      * The single reconciliation path: derives the native registration set and raw subscriptions
-     * from current QTranslate state and applies both together. Must only be called while
+     * from current LazyLang state and applies both together. Must only be called while
      * holding [reconcileLock].
      *
      * Ordering is load-bearing: tokens are planned, the native set applied, and only a
@@ -515,7 +515,7 @@ class MainGlobalKeyListener(
 
     /**
      * Dispatches a hotkey event by its registration token, or ignores it when the token is not
-     * one QTranslate currently accepts.
+     * one LazyLang currently accepts.
      */
     private fun handleHotkey(rawToken: Long) {
         val token = HotkeyRegistrationToken(rawToken)
@@ -606,7 +606,7 @@ class MainGlobalKeyListener(
                     gestureTracker.onPressed(event.location, mouseEventTimeMs(event))
                 } else {
                     // A disallowed press must not leave an older gesture armed. The release
-                    // event may arrive outside the QTranslate window after a resize or drag.
+                    // event may arrive outside the LazyLang window after a resize or drag.
                     gestureTracker.reset()
                 }
             }

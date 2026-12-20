@@ -14,6 +14,14 @@ import kotlin.test.assertTrue
  */
 class ReleaseAssetsTest {
 
+    @Test
+    fun `upstream packages are never LazyLang updates`() {
+        val upstream = listOf("QTranslate-2.0.0-windows-x64.zip", "QTranslate-2.0.0.zip", "QTranslate-App-2.0.0.jar")
+        for (windows in listOf(true, false)) {
+            assertNull(ReleaseAssets.selectDownload(upstream, onWindows = windows))
+        }
+    }
+
     private val v140 = listOf(
         "ai-plugin-2.0.0.jar",
         "bing-services-1.0.0.jar",
@@ -23,9 +31,9 @@ class ReleaseAssetsTest {
         "libretranslate-services-1.0.0.jar",
         "mozhi-services-1.0.0.jar",
         "mymemory-services-1.0.0.jar",
-        "QTranslate-1.4.0-windows-x64.zip",
-        "QTranslate-1.4.0.zip",
-        "QTranslate-App-1.4.0.jar",
+        "LazyLang-1.4.0-windows-x64.zip",
+        "LazyLang-1.4.0.zip",
+        "LazyLang-App-1.4.0.jar",
         "release-metadata.json",
         "reverso-services-1.0.0.jar",
         "SHA256SUMS.txt",
@@ -36,12 +44,12 @@ class ReleaseAssetsTest {
 
     @Test
     fun `Windows is offered the packaged build`() {
-        assertEquals("QTranslate-1.4.0-windows-x64.zip", ReleaseAssets.selectDownload(v140, onWindows = true))
+        assertEquals("LazyLang-1.4.0-windows-x64.zip", ReleaseAssets.selectDownload(v140, onWindows = true))
     }
 
     @Test
     fun `everywhere else is offered the portable archive`() {
-        assertEquals("QTranslate-1.4.0.zip", ReleaseAssets.selectDownload(v140, onWindows = false))
+        assertEquals("LazyLang-1.4.0.zip", ReleaseAssets.selectDownload(v140, onWindows = false))
     }
 
     @Test
@@ -51,7 +59,7 @@ class ReleaseAssetsTest {
         listOf(true, false).forEach { onWindows ->
             val chosen = ReleaseAssets.selectDownload(v140, onWindows)
             assertTrue(
-                chosen != null && chosen.startsWith("QTranslate", ignoreCase = true),
+                chosen != null && chosen.startsWith("LazyLang", ignoreCase = true),
                 "Chose '$chosen', which is not the application"
             )
         }
@@ -59,12 +67,12 @@ class ReleaseAssetsTest {
 
     @Test
     fun `the portable archive is not mistaken for the Windows package`() {
-        // Both begin QTranslate- and end .zip. Only the absence of a further hyphenated part
+        // Both begin LazyLang- and end .zip. Only the absence of a further hyphenated part
         // separates them, which is the fiddliest part of the matching.
-        val portableOnly = listOf("ai-plugin-2.0.0.jar", "QTranslate-1.4.0.zip")
-        assertEquals("QTranslate-1.4.0.zip", ReleaseAssets.selectDownload(portableOnly, onWindows = true))
+        val portableOnly = listOf("ai-plugin-2.0.0.jar", "LazyLang-1.4.0.zip")
+        assertEquals("LazyLang-1.4.0.zip", ReleaseAssets.selectDownload(portableOnly, onWindows = true))
 
-        val windowsOnly = listOf("ai-plugin-2.0.0.jar", "QTranslate-1.4.0-windows-x64.zip")
+        val windowsOnly = listOf("ai-plugin-2.0.0.jar", "LazyLang-1.4.0-windows-x64.zip")
         assertNull(
             ReleaseAssets.selectDownload(windowsOnly, onWindows = false),
             "A non-Windows user must not be handed the Windows package with its bundled runtime"
@@ -73,11 +81,11 @@ class ReleaseAssetsTest {
 
     @Test
     fun `the app-only jar is the last resort, not the first choice`() {
-        val everything = listOf("QTranslate-App-1.4.0.jar", "QTranslate-1.4.0.zip")
-        assertEquals("QTranslate-1.4.0.zip", ReleaseAssets.selectDownload(everything, onWindows = false))
+        val everything = listOf("LazyLang-App-1.4.0.jar", "LazyLang-1.4.0.zip")
+        assertEquals("LazyLang-1.4.0.zip", ReleaseAssets.selectDownload(everything, onWindows = false))
 
-        val jarOnly = listOf("ai-plugin-2.0.0.jar", "QTranslate-App-1.4.0.jar")
-        assertEquals("QTranslate-App-1.4.0.jar", ReleaseAssets.selectDownload(jarOnly, onWindows = false))
+        val jarOnly = listOf("ai-plugin-2.0.0.jar", "LazyLang-App-1.4.0.jar")
+        assertEquals("LazyLang-App-1.4.0.jar", ReleaseAssets.selectDownload(jarOnly, onWindows = false))
     }
 
     @Test

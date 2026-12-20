@@ -173,7 +173,7 @@ class CompareEmptyStateTest {
     }
 
     private val localizer by lazy {
-        LocalizationManager(Files.createTempDirectory("qtranslate-empty-state").toFile(), LanguageTomlParser(), SilentLogger)
+        LocalizationManager(Files.createTempDirectory("lazylang-empty-state").toFile(), LanguageTomlParser(), SilentLogger)
     }
 
     private fun config(primary: String, comparisons: List<String>, disabled: Set<String> = emptySet()) =

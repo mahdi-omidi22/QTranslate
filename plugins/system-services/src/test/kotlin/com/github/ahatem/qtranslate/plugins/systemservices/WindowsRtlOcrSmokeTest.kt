@@ -47,7 +47,7 @@ class WindowsRtlOcrSmokeTest {
         const val MIXED = "افتح Windows Terminal واضغط Ctrl + C"
 
         /** A left-to-right line, recognized on the same page. */
-        const val ENGLISH = "QTranslate OCR Test"
+        const val ENGLISH = "LazyLang OCR Test"
 
         /** Arabic with a Latin word and a number. */
         const val MIXED_NUMBER = "افتح Windows 11 الآن"

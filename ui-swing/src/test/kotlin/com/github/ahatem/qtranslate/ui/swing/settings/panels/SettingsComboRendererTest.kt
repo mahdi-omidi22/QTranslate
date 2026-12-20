@@ -43,7 +43,7 @@ class SettingsComboRendererTest {
     }
 
     private val localizer by lazy {
-        LocalizationManager(Files.createTempDirectory("qtranslate-combo-test").toFile(), LanguageTomlParser(), logger)
+        LocalizationManager(Files.createTempDirectory("lazylang-combo-test").toFile(), LanguageTomlParser(), logger)
     }
 
     @AfterTest
@@ -52,7 +52,7 @@ class SettingsComboRendererTest {
     }
 
     private fun newStore(configuration: Configuration = Configuration.DEFAULT): SettingsStore = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-combo-store").toFile()
+        val directory = Files.createTempDirectory("lazylang-combo-store").toFile()
         val repository = SettingsRepository(directory, Json { ignoreUnknownKeys = true }, logger)
         repository.updateConfiguration(configuration)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)

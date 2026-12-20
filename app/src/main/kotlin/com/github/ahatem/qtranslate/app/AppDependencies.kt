@@ -202,8 +202,8 @@ suspend fun buildDependencies(
     )
 
     val updater = Updater(
-        repoOwner  = "ahatem",
-        repoName   = "qtranslate",
+        repoOwner  = "mahdi-omidi22",
+        repoName   = "QTranslate",
         httpClient = httpClient,
         logger     = loggerFactory.getLogger("Updater")
     )

@@ -65,7 +65,7 @@ class PluginSettingsManagerTest {
 
     @Test
     fun `password values are persisted to the secret store only`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-settings-secret-save").toFile()
+        val directory = Files.createTempDirectory("lazylang-settings-secret-save").toFile()
         try {
             val store = PluginKeyValueStore(directory)
             val plugin = FakePlugin()
@@ -86,7 +86,7 @@ class PluginSettingsManagerTest {
 
     @Test
     fun `blank password edit keeps the current secret`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-settings-secret-keep").toFile()
+        val directory = Files.createTempDirectory("lazylang-settings-secret-keep").toFile()
         try {
             val store = PluginKeyValueStore(directory)
             val secrets = secretsFor(store)
@@ -115,7 +115,7 @@ class PluginSettingsManagerTest {
 
     @Test
     fun `legacy password in the normal store migrates to the secret store once`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-settings-secret-migration").toFile()
+        val directory = Files.createTempDirectory("lazylang-settings-secret-migration").toFile()
         try {
             val store = PluginKeyValueStore(directory)
             store.storeValue(pluginId, "apiKey", "legacy-key-3")
@@ -144,7 +144,7 @@ class PluginSettingsManagerTest {
             "exception" to { throw IllegalStateException("synthetic provider failure") }
         )
         for ((label, onChanged) in cases) {
-            val directory = Files.createTempDirectory("qtranslate-settings-secret-reject").toFile()
+            val directory = Files.createTempDirectory("lazylang-settings-secret-reject").toFile()
             try {
                 val store = PluginKeyValueStore(directory)
                 val plugin = FakePlugin().apply { this.onChanged = { onChanged() } }
@@ -167,7 +167,7 @@ class PluginSettingsManagerTest {
 
     @Test
     fun `cancellation from the plugin is never converted into an error result`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-settings-secret-cancel").toFile()
+        val directory = Files.createTempDirectory("lazylang-settings-secret-cancel").toFile()
         try {
             val store = PluginKeyValueStore(directory)
             val plugin = FakePlugin().apply {
@@ -188,7 +188,7 @@ class PluginSettingsManagerTest {
 
     @Test
     fun `an explicitly cleared secret is removed and the plugin sees an empty value`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-settings-secret-clear").toFile()
+        val directory = Files.createTempDirectory("lazylang-settings-secret-clear").toFile()
         try {
             val store = PluginKeyValueStore(directory)
             val plugin = FakePlugin()
@@ -216,7 +216,7 @@ class PluginSettingsManagerTest {
 
     @Test
     fun `a clear that the plugin rejects leaves the stored secret in place`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-settings-secret-clear-reject").toFile()
+        val directory = Files.createTempDirectory("lazylang-settings-secret-clear-reject").toFile()
         try {
             val store = PluginKeyValueStore(directory)
             val plugin = FakePlugin()

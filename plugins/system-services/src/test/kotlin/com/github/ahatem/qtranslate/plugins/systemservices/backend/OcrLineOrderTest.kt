@@ -40,16 +40,16 @@ class OcrLineOrderTest {
 
     @Test
     fun `pure English is left exactly as the engine reported it`() {
-        val line = visualLine("QTranslate", "OCR", "Test")
+        val line = visualLine("LazyLang", "OCR", "Test")
 
-        assertEquals("QTranslate OCR Test", OcrLineOrder.lineText(line, english))
+        assertEquals("LazyLang OCR Test", OcrLineOrder.lineText(line, english))
     }
 
     @Test
     fun `English is not reversed even when the requested language is Arabic`() {
-        val line = visualLine("QTranslate", "OCR", "Test")
+        val line = visualLine("LazyLang", "OCR", "Test")
 
-        assertEquals("QTranslate OCR Test", OcrLineOrder.lineText(line, arabic))
+        assertEquals("LazyLang OCR Test", OcrLineOrder.lineText(line, arabic))
     }
 
     @Test

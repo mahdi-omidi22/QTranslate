@@ -37,6 +37,6 @@ class AppSecretStore(private val store: PluginKeyValueStore) {
          * Plugin ids are package-shaped, so the `@` cannot collide with one. A bare name like
          * "app" could, and the collision would be silent: two owners writing to one file.
          */
-        const val STORE_ID = "@qtranslate.secrets"
+        const val STORE_ID = "@lazylang.secrets"
     }
 }

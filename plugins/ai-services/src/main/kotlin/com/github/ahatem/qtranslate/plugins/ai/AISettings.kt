@@ -157,12 +157,12 @@ data class AISettings(
                 "The defaults below add OpenRouter site-attribution headers (harmless with other providers). " +
                 "Leave blank to send no extra headers.",
         type         = SettingType.TEXTAREA,
-        defaultValue = """{"HTTP-Referer": "https://github.com/ahatem/QTranslate", "X-Title": "QTranslate", "X-OpenRouter-Title": "QTranslate"}""",
+        defaultValue = """{"HTTP-Referer": "https://github.com/mahdi-omidi22/QTranslate", "X-Title": "LazyLang", "X-OpenRouter-Title": "LazyLang"}""",
         rows         = 4,
         group        = "default",
         order        = 70
     )
-    var customHeaders: String = """{"HTTP-Referer": "https://github.com/ahatem/QTranslate", "X-Title": "QTranslate", "X-OpenRouter-Title": "QTranslate"}""",
+    var customHeaders: String = """{"HTTP-Referer": "https://github.com/mahdi-omidi22/QTranslate", "X-Title": "LazyLang", "X-OpenRouter-Title": "LazyLang"}""",
 
     // -------------------------------------------------------------------------
     // Translation

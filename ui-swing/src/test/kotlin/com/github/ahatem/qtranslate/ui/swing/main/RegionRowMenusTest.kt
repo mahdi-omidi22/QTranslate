@@ -61,7 +61,7 @@ class RegionRowMenusTest {
     private val writes = mutableListOf<SettingsIntent>()
 
     private fun localizer(rtl: Boolean = false): LocalizationManager {
-        val localizer = LocalizationManager(Files.createTempDirectory("qtranslate-rows").toFile(), LanguageTomlParser(), logger)
+        val localizer = LocalizationManager(Files.createTempDirectory("lazylang-rows").toFile(), LanguageTomlParser(), logger)
         if (rtl) {
             File(localizer.languagesDirectory, "ar-SA.toml").writeText(
                 "[meta]\nname = \"Test\"\nnative_name = \"Test\"\nlocale = \"ar-SA\"\nrtl = true\n"

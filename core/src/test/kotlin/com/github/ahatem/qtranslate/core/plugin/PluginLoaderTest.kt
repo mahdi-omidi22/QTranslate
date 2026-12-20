@@ -51,7 +51,7 @@ class PluginLoaderTest {
 
     @Test
     fun `approved loader rejects provider from parent classpath`() {
-        val directory = Files.createTempDirectory("qtranslate-plugin-origin").toFile()
+        val directory = Files.createTempDirectory("lazylang-plugin-origin").toFile()
         try {
             val jar = writeJar(directory, "plugin.jar", "test", ConstructorSentinel::class.java.name)
             val loader = PluginLoader(SilentLogger, directory.resolve("cache"))
@@ -67,7 +67,7 @@ class PluginLoaderTest {
 
     @Test
     fun `approved loader constructs provider from assessed snapshot after source changes`() {
-        val directory = Files.createTempDirectory("qtranslate-plugin-approved").toFile()
+        val directory = Files.createTempDirectory("lazylang-plugin-approved").toFile()
         try {
             val jar = writeJar(directory, "plugin.jar", "original", FixturePlugin::class.java.name, includeProviderClass = true)
             val loader = PluginLoader(SilentLogger, directory.resolve("cache"))
@@ -91,7 +91,7 @@ class PluginLoaderTest {
 
     @Test
     fun `user jar shadows bundled jar before either provider is constructed`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-plugin-shadow").toFile()
+        val directory = Files.createTempDirectory("lazylang-plugin-shadow").toFile()
         try {
             directory.resolve("datastore").mkdirs()
             val userJar = writeJar(directory.resolve("plugins").apply { mkdirs() }, "user.jar", "shared", FixturePlugin::class.java.name, true)
@@ -132,7 +132,7 @@ class PluginLoaderTest {
     }
     @Test
     fun `directory scan retains malformed jar failure for the plugin manager`() {
-        val directory = Files.createTempDirectory("qtranslate-plugin-loader").toFile()
+        val directory = Files.createTempDirectory("lazylang-plugin-loader").toFile()
         try {
             val jar = directory.resolve("broken-plugin.jar")
             JarOutputStream(jar.outputStream()).use { }
@@ -152,10 +152,10 @@ class PluginLoaderTest {
 }
 
 /** Harmless test provider copied into a fixture JAR to verify approved byte origin. */
-private const val FIXTURE_PROBE_KEY = "qtranslate.plugin.loader.fixture.constructed"
+private const val FIXTURE_PROBE_KEY = "lazylang.plugin.loader.fixture.constructed"
 
 class FixturePlugin : Plugin<PluginSettings.None> {
-    init { System.setProperty("qtranslate.plugin.loader.fixture.constructed", "constructed") }
+    init { System.setProperty("lazylang.plugin.loader.fixture.constructed", "constructed") }
     override suspend fun initialize(context: PluginContext): Result<Unit, ServiceError> = Ok(Unit)
     override fun getServices(): List<Service> = emptyList()
     override fun getSettings(): PluginSettings.None = PluginSettings.None

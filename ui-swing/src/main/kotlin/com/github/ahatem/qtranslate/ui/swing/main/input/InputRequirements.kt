@@ -3,7 +3,7 @@ package com.github.ahatem.qtranslate.ui.swing.main.input
 import com.github.ahatem.qtranslate.core.settings.data.HotkeyBinding
 
 /**
- * Pure derivation of required native input state from QTranslate state.
+ * Pure derivation of required native input state from LazyLang state.
  *
  * There is exactly one reconciliation path ([MainGlobalKeyListener] calls this after every
  * relevant change), so the native mask and the registration set can never drift apart.

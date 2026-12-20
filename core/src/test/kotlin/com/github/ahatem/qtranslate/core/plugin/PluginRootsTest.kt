@@ -15,7 +15,7 @@ import kotlin.test.assertTrue
 /** Reading plugins from the user's folder alongside a bundled one, and which folder a JAR may be removed from. */
 class PluginRootsTest {
 
-    private val sandbox = Files.createTempDirectory("qtranslate-plugin-roots").toFile()
+    private val sandbox = Files.createTempDirectory("lazylang-plugin-roots").toFile()
 
 
     /** Writes a plugin JAR declaring [id], with no implementation, so the loader reports a load failure. */

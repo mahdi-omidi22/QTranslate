@@ -428,7 +428,7 @@ class KeyboardPanel(
             }
         )
         // "Global" reads like "all": a user who turns it off to stop shortcuts firing in other
-        // applications would otherwise believe the shortcuts inside QTranslate are gone too.
+        // applications would otherwise believe the shortcuts inside LazyLang are gone too.
         addHint(localizationManager.getString("settings_hotkeys.global_scope_hint"))
 
         addSeparator(localizationManager.getString("settings_hotkeys.show_main_group"))
@@ -940,7 +940,7 @@ class KeyboardPanel(
     /**
      * Whether the binding of [action] can be changed right now.
      *
-     * A LOCAL binding is installed on QTranslate's own InputMap and fires inside the window with
+     * A LOCAL binding is installed on LazyLang's own InputMap and fires inside the window with
      * no OS-level registration at all, so it stays configurable whatever the global switch says.
      * A GLOBAL binding is one the global input backend registers system-wide, and the switch
      * turns that registration off. Recording a key for it needs no registration, but a global

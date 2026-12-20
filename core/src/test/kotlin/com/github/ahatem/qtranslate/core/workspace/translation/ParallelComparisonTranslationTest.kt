@@ -366,7 +366,7 @@ class ParallelComparisonTranslationTest {
         val services = mapOf<String, Service>(primary.key to primary, comparison.key to comparison)
         val manager = ActiveServiceManager(MutableStateFlow(services), settings)
         val loggerFactory = SilentLoggerFactory
-        val directory = Files.createTempDirectory("qtranslate-comparison").toFile()
+        val directory = Files.createTempDirectory("lazylang-comparison").toFile()
         directories += directory
         val history = HistoryRepository(directory, SilentLogger, Json)
         val comparisonUseCase = ParallelComparisonUseCase(scope, manager, loggerFactory)
@@ -406,7 +406,7 @@ class ParallelComparisonTranslationTest {
             settings
         )
         val loggerFactory = SilentLoggerFactory
-        val directory = Files.createTempDirectory("qtranslate-quick-comparison").toFile()
+        val directory = Files.createTempDirectory("lazylang-quick-comparison").toFile()
         directories += directory
         val history = HistoryRepository(directory, SilentLogger, Json)
         val comparisonUseCase = ParallelComparisonUseCase(scope, manager, loggerFactory)

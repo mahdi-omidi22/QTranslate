@@ -14,7 +14,7 @@ import javax.swing.plaf.basic.BasicSplitPaneUI
  *
  * The gutter itself paints nothing; only the grip marks at its centre do, and they take their hover
  * colour while the pointer is anywhere over the gutter, not only over the marks, because the whole
- * gutter is the drag target. One-touch expand arrows are switched off unconditionally: QTranslate
+ * gutter is the drag target. One-touch expand arrows are switched off unconditionally: LazyLang
  * already owns whether a region is visible, and the arrows are dated, unused chrome on top of that.
  */
 class ModernSplitPaneUI : FlatSplitPaneUI() {

@@ -5,7 +5,7 @@ package com.github.ahatem.qtranslate.core.settings.data
  *
  * GLOBAL: dispatches system-wide through the global input backend (requires the
  * global-hotkey switch, see [CommandAvailability]).
- * MAIN_WINDOW: dispatches through the window's local InputMap while QTranslate has focus.
+ * MAIN_WINDOW: dispatches through the window's local InputMap while LazyLang has focus.
  * CAPTURE_OVERLAY: dispatches only on the screen-capture overlay's root pane.
  */
 enum class CommandSurface {

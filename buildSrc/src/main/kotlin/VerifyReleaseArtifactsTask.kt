@@ -52,8 +52,8 @@ abstract class VerifyReleaseArtifactsTask : DefaultTask() {
                 }
             }
         }
-        val app = "QTranslate-App-$version.jar"
-        val portable = "QTranslate-$version.zip"
+        val app = "LazyLang-App-$version.jar"
+        val portable = "LazyLang-$version.zip"
         check(variants.single { it["id"] == "app-only" }["file"] == app)
         check(variants.single { it["id"] == "portable" }["file"] == portable)
         check(variants.single { it["id"] == "portable" }["plugins"] == expectedPlugins.map { it["id"] })
@@ -66,25 +66,25 @@ abstract class VerifyReleaseArtifactsTask : DefaultTask() {
         }
         ZipFile(root.resolve(portable)).use { zip ->
             val entries = zip.entries().asSequence().filterNot { it.isDirectory }.map { it.name }.toList()
-            val bundled = entries.filter { it.startsWith("QTranslate/plugins/") && it.endsWith(".jar") }
+            val bundled = entries.filter { it.startsWith("LazyLang/plugins/") && it.endsWith(".jar") }
             check(bundled.size == expectedPlugins.size && bundled.toSet() == expectedPlugins.map {
-                "QTranslate/plugins/${it["bundledFile"]}"
+                "LazyLang/plugins/${it["bundledFile"]}"
             }.toSet()) { "Portable plugin JAR inventory differs from bundled manifests" }
-            listOf("QTranslate/QTranslate.jar", "QTranslate/portable-plugin-ids.txt", "QTranslate/LICENSE",
-                "QTranslate/NOTICE.md").forEach { check(it in entries) { "Portable ZIP lacks $it" } }
+            listOf("LazyLang/LazyLang.jar", "LazyLang/portable-plugin-ids.txt", "LazyLang/LICENSE",
+                "LazyLang/NOTICE.md").forEach { check(it in entries) { "Portable ZIP lacks $it" } }
             // The marker is what makes this archive portable rather than merely extractable; without
             // it the app would store its data in the OS user location and a moved copy would abandon it.
-            check("QTranslate/portable.flag" in entries) { "Portable ZIP lacks portable.flag" }
+            check("LazyLang/portable.flag" in entries) { "Portable ZIP lacks portable.flag" }
             listOf("languages", "themes", "icons", "LICENSES", "THIRD_PARTY_LICENSES").forEach { dir ->
-                check(entries.any { it.startsWith("QTranslate/$dir/") }) { "Portable ZIP lacks $dir" }
+                check(entries.any { it.startsWith("LazyLang/$dir/") }) { "Portable ZIP lacks $dir" }
             }
-            val inventory = zip.getInputStream(zip.getEntry("QTranslate/portable-plugin-ids.txt"))
+            val inventory = zip.getInputStream(zip.getEntry("LazyLang/portable-plugin-ids.txt"))
                 .bufferedReader().readLines().filter(String::isNotBlank)
             check(inventory.size == expectedPlugins.size && inventory.toSet() == expectedPlugins.map { it["id"] }.toSet())
             if (requireMacHelpers.get()) {
-                val systemJar = zip.getInputStream(zip.getEntry("QTranslate/plugins/system-services-plugin.jar"))
+                val systemJar = zip.getInputStream(zip.getEntry("LazyLang/plugins/system-services-plugin.jar"))
                     .readBytes()
-                val temp = File.createTempFile("qtranslate-system-services-", ".jar")
+                val temp = File.createTempFile("lazylang-system-services-", ".jar")
                 try {
                     temp.writeBytes(systemJar)
                     ZipFile(temp).use { pluginZip ->
@@ -100,7 +100,7 @@ abstract class VerifyReleaseArtifactsTask : DefaultTask() {
         val expectedFiles = buildSet {
             add(app); add(portable); add("release-metadata.json"); add("SIZE_REPORT.md")
             expectedPlugins.forEach { add(it["file"] as String) }
-            if (requireWindows.get()) add("QTranslate-$version-windows-x64.zip")
+            if (requireWindows.get()) add("LazyLang-$version-windows-x64.zip")
         }
         val checksums = root.resolve("SHA256SUMS.txt").readLines().filter(String::isNotBlank).map { line ->
             val match = Regex("([0-9a-f]{64})  (.+)").matchEntire(line) ?: error("Malformed SHA256SUMS entry: $line")

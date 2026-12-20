@@ -70,7 +70,7 @@ class LocalizationFormatSafetyTest {
 
     /** A manager whose active language holds [translation] for [key], plus the warnings it logs. */
     private fun managerWith(translation: String): Pair<LocalizationManager, List<String>> {
-        val dir = createTempDirectory("qtranslate-loc").toFile().apply { deleteOnExit() }
+        val dir = createTempDirectory("lazylang-loc").toFile().apply { deleteOnExit() }
         File(dir, "languages").apply { mkdirs() }
             .resolve("fr-FR.toml")
             .writeText(

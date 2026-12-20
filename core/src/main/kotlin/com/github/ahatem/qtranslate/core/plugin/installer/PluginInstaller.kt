@@ -79,7 +79,7 @@ internal class PluginInstaller(
      */
     suspend fun installPlugin(sourceJar: File): Result<Unit, String> {
         val assessment = withContext(Dispatchers.IO) { loader.assessFile(sourceJar) }
-            ?: return Err("The selected file is not a valid QTranslate plugin.")
+            ?: return Err("The selected file is not a valid LazyLang plugin.")
         val manifest = assessment.manifest
 
         return try {

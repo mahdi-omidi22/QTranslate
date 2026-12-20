@@ -1,6 +1,6 @@
 # Building from Source
 
-This guide walks you through compiling QTranslate from source and running it locally.
+This guide walks you through compiling LazyLang from source and running it locally.
 
 ---
 
@@ -21,8 +21,8 @@ You do not need to install Gradle — the project includes a Gradle wrapper (`./
 ## Clone the repository
 
 ```bash
-git clone https://github.com/ahatem/qtranslate.git
-cd qtranslate
+git clone https://github.com/mahdi-omidi22/QTranslate.git
+cd lazylang
 ```
 
 If you want to contribute, fork first and clone your fork instead.
@@ -48,14 +48,14 @@ This compiles `:api`, `:core`, `:ui-swing`, `:app`, and the bundled plugins. On 
 For ordinary development with the app module only:
 
 ```bash
-./gradlew :app:run -DappData="C:/Users/you/QTranslateData"
+./gradlew :app:run -DappData="C:/Users/you/LazyLangData"
 ```
 
-Replace the path with wherever you want QTranslate to store its data (plugins, settings, history). The directory will be created if it does not exist.
+Replace the path with wherever you want LazyLang to store its data (plugins, settings, history). The directory will be created if it does not exist.
 
 On macOS/Linux:
 ```bash
-./gradlew :app:run -DappData="/home/you/QTranslateData"
+./gradlew :app:run -DappData="/home/you/LazyLangData"
 ```
 
 For release-style manual QA with every bundled plugin staged and loaded:
@@ -68,7 +68,7 @@ For release-style manual QA with every bundled plugin staged and loaded:
 gradlew.bat runWithPlugins
 ```
 
-The QA launcher uses an isolated directory under `app/build/manual-qa/`, prints plugin load failures to the console, and leaves your normal QTranslate settings untouched.
+The QA launcher uses an isolated directory under `app/build/lazylang-qa/`, prints plugin load failures to the console, and leaves your normal LazyLang settings untouched.
 
 ---
 
@@ -87,8 +87,8 @@ and Gradle fails with `Task '.3.0' not found`:
 
 Artifacts are written to `build/release/`:
 
-- `QTranslate-App-1.3.0.jar` — app only
-- `QTranslate-1.3.0.zip` — portable build with every bundled plugin
+- `LazyLang-App-1.3.0.jar` — app only
+- `LazyLang-1.3.0.zip` — portable build with every bundled plugin
 - `plugins/*.jar` — independently versioned plugin artifacts
 - `release-metadata.json`, `SIZE_REPORT.md`, and `SHA256SUMS.txt`
 
@@ -105,14 +105,14 @@ Each plugin is a separate Gradle subproject under `plugins/`:
 ./gradlew assembleIndividualPlugins -PreleaseVersion=1.3.0   # quote on PowerShell
 ```
 
-Single-plugin JARs are written to `plugins/<name>/build/libs/`. The aggregate task writes normalized, versioned JARs to `build/release/plugins/`. Install them through the QTranslate UI as described in [Installing Plugins](Installing-Plugins.md).
+Single-plugin JARs are written to `plugins/<name>/build/libs/`. The aggregate task writes normalized, versioned JARs to `build/release/plugins/`. Install them through the LazyLang UI as described in [Installing Plugins](Installing-Plugins.md).
 
 ---
 
 ## Module structure
 
 ```
-qtranslate/
+lazylang/
   api/           ← interfaces, no implementations (plugins depend on this)
   core/          ← business logic, MVI stores, use cases, repositories
   ui-swing/      ← Swing UI components
@@ -136,11 +136,11 @@ qtranslate/
 
 ## IntelliJ IDEA setup
 
-1. **File → Open** and select the `qtranslate` directory
+1. **File → Open** and select the `lazylang` directory
 2. Wait for Gradle sync to complete
 3. Create a Run Configuration:
    - Type: **Gradle**
-   - Gradle project: `qtranslate`
+   - Gradle project: `lazylang`
    - Tasks: `runWithPlugins` for full manual QA, or `:app:run` for app-only development
    - VM options for `:app:run`: `-DappData=C:/path/to/your/test/data`
 

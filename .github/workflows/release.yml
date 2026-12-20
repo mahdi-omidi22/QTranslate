@@ -116,7 +116,7 @@ jobs:
 
       - name: Assemble portable Windows app image
         shell: pwsh
-        run: ./.github/scripts/package-windows.ps1 -Version "${{ steps.version.outputs.version }}" -PortableArchive "build/release/QTranslate-${{ steps.version.outputs.version }}.zip" -OutputDirectory windows-candidate
+        run: ./.github/scripts/package-windows.ps1 -Version "${{ steps.version.outputs.version }}" -PortableArchive "build/release/LazyLang-${{ steps.version.outputs.version }}.zip" -OutputDirectory windows-candidate
 
       - name: Verify bundled runtime and packaged launcher
         shell: pwsh
@@ -129,8 +129,8 @@ jobs:
       - name: Upload Windows package
         uses: actions/upload-artifact@v7
         with:
-          name: qtranslate-windows-x64
-          path: windows-candidate/QTranslate-${{ steps.version.outputs.version }}-windows-x64.zip
+          name: lazylang-windows-x64
+          path: windows-candidate/LazyLang-${{ steps.version.outputs.version }}-windows-x64.zip
           if-no-files-found: error
 
       # The unsigned MSI stays an internal Actions artifact on tag builds too. It is not added
@@ -138,8 +138,8 @@ jobs:
       - name: Upload Windows MSI candidate
         uses: actions/upload-artifact@v7
         with:
-          name: qtranslate-windows-msi-candidate
-          path: windows-candidate/QTranslate-${{ steps.version.outputs.version }}-windows-x64.msi
+          name: lazylang-windows-msi-candidate
+          path: windows-candidate/LazyLang-${{ steps.version.outputs.version }}-windows-x64.msi
           if-no-files-found: error
 
   release:
@@ -188,13 +188,13 @@ jobs:
       - name: Download Windows package
         uses: actions/download-artifact@v8
         with:
-          name: qtranslate-windows-x64
+          name: lazylang-windows-x64
           path: build/release
 
       - name: Add Windows checksum
         run: |
           cd build/release
-          sha256sum "QTranslate-${{ steps.version.outputs.version }}-windows-x64.zip" >> SHA256SUMS.txt
+          sha256sum "LazyLang-${{ steps.version.outputs.version }}-windows-x64.zip" >> SHA256SUMS.txt
 
       - name: Verify release inventory and checksums before publishing
         run: ./gradlew verifyReleaseArtifacts "-PreleaseVersion=${{ steps.version.outputs.version }}" -PrequireWindowsArtifact=true -PrequireMacHelpers=true --no-daemon
@@ -239,7 +239,7 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          name: QTranslate ${{ steps.version.outputs.version }}
+          name: LazyLang ${{ steps.version.outputs.version }}
           body: |
             ## What's changed
 
@@ -253,9 +253,9 @@ jobs:
 
             | Download | Who it is for | Java needed |
             |---|---|---|
-            | **[⬇ Windows (.exe)](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/QTranslate-${{ steps.version.outputs.version }}-windows-x64.zip)** | **Start here on Windows.** Extract and run `QTranslate.exe`. | No — runtime included |
-            | **[⬇ Portable (all platforms)](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/QTranslate-${{ steps.version.outputs.version }}.zip)** | macOS, Linux, or Windows without an installer. Extract and run `QTranslate.jar`. | Java 17+ |
-            | **[⬇ App only (.jar)](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/QTranslate-App-${{ steps.version.outputs.version }}.jar)** | No plugins. For custom setups and plugin development. | Java 17+ |
+            | **[⬇ Windows (.exe)](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/LazyLang-${{ steps.version.outputs.version }}-windows-x64.zip)** | **Start here on Windows.** Extract and run `LazyLang.exe`. | No — runtime included |
+            | **[⬇ Portable (all platforms)](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/LazyLang-${{ steps.version.outputs.version }}.zip)** | macOS, Linux, or Windows without an installer. Extract and run `LazyLang.jar`. | Java 17+ |
+            | **[⬇ App only (.jar)](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/LazyLang-App-${{ steps.version.outputs.version }}.jar)** | No plugins. For custom setups and plugin development. | Java 17+ |
 
             The portable ZIP already contains every bundled plugin. The individual
             plugin JARs in the assets below are only needed to add or update a single
@@ -270,9 +270,9 @@ jobs:
             ```
 
           files: |
-            build/release/QTranslate-App-${{ steps.version.outputs.version }}.jar
-            build/release/QTranslate-${{ steps.version.outputs.version }}.zip
-            build/release/QTranslate-${{ steps.version.outputs.version }}-windows-x64.zip
+            build/release/LazyLang-App-${{ steps.version.outputs.version }}.jar
+            build/release/LazyLang-${{ steps.version.outputs.version }}.zip
+            build/release/LazyLang-${{ steps.version.outputs.version }}-windows-x64.zip
             build/release/plugins/*.jar
             build/release/release-metadata.json
             build/release/SIZE_REPORT.md

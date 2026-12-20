@@ -25,7 +25,7 @@ import java.nio.file.Files
  */
 class FakePluginContext(
     override val logger: Logger = SilentLogger,
-    private val dataDirectory: File = Files.createTempDirectory("qtranslate-plugin-test").toFile(),
+    private val dataDirectory: File = Files.createTempDirectory("lazylang-plugin-test").toFile(),
     httpClient: HttpClient = UnreachableHttpClient
 ) : PluginContext {
 

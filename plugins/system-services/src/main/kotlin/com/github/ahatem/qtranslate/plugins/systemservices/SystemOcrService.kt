@@ -20,7 +20,7 @@ import com.github.michaelbull.result.fold
 import com.github.michaelbull.result.map
 
 /**
- * The OCR service QTranslate sees, delegating recognition to whichever [SystemOcrBackend] the
+ * The OCR service LazyLang sees, delegating recognition to whichever [SystemOcrBackend] the
  * platform provides. Text the engine found is returned as-is, including an empty result; engine and
  * environment failures are errors.
  */

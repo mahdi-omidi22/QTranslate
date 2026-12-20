@@ -1,5 +1,5 @@
 <#
-    QTranslate System OCR - Windows backend helper.
+    LazyLang System OCR - Windows backend helper.
 
     Runs Windows.Media.Ocr out of process and writes the result as JSON. Everything is local; the
     image never leaves the machine.
@@ -100,12 +100,39 @@ try {
         Write-Failure 'invalid_input' "Image file was not found: '$ImagePath'."
     }
 
-    $file = Await ([Windows.Storage.StorageFile]::GetFileFromPathAsync($ImagePath)) ([Windows.Storage.StorageFile])
+    $fullPath = (Get-Item -LiteralPath $ImagePath).FullName
+    $file = Await ([Windows.Storage.StorageFile]::GetFileFromPathAsync($fullPath)) ([Windows.Storage.StorageFile])
     $stream = Await ($file.OpenAsync([Windows.Storage.FileAccessMode]::Read)) ([Windows.Storage.Streams.IRandomAccessStream])
     try {
         $decoder = Await ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($stream)) ([Windows.Graphics.Imaging.BitmapDecoder])
         $bitmap = Await ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
         $ocr = Await ($engine.RecognizeAsync($bitmap)) ([Windows.Media.Ocr.OcrResult])
+        $scale = 1
+        # Small screen crops can be below the recognizer's text-size threshold.
+        # Retry only empty results, keeping the decoded image under 12 megapixels.
+        if (@($ocr.Lines).Count -eq 0) {
+            $width = $bitmap.PixelWidth
+            $height = $bitmap.PixelHeight
+            $limit = [Windows.Media.Ocr.OcrEngine]::MaxImageDimension
+            foreach ($factor in 3, 2) {
+                if ($width * $factor -gt $limit -or $height * $factor -gt $limit -or
+                    $width * $height * $factor * $factor -gt 12000000) { continue }
+                $transform = New-Object Windows.Graphics.Imaging.BitmapTransform
+                $transform.ScaledWidth = $width * $factor
+                $transform.ScaledHeight = $height * $factor
+                $transform.InterpolationMode = [Windows.Graphics.Imaging.BitmapInterpolationMode]::Cubic
+                $scaled = Await ($decoder.GetSoftwareBitmapAsync(
+                    [Windows.Graphics.Imaging.BitmapPixelFormat]::Bgra8,
+                    [Windows.Graphics.Imaging.BitmapAlphaMode]::Ignore,
+                    $transform,
+                    [Windows.Graphics.Imaging.ExifOrientationMode]::IgnoreExifOrientation,
+                    [Windows.Graphics.Imaging.ColorManagementMode]::DoNotColorManage
+                )) ([Windows.Graphics.Imaging.SoftwareBitmap])
+                $ocr = Await ($engine.RecognizeAsync($scaled)) ([Windows.Media.Ocr.OcrResult])
+                $scale = $factor
+                break
+            }
+        }
 
         # Each line is reported with its words and their geometry. Words come back in visual order,
         # which is reversed for right-to-left text, so the plugin rebuilds the reading order from
@@ -117,10 +144,10 @@ try {
                 $rect = $word.BoundingRect
                 $words += @{
                     t = $word.Text
-                    x = [math]::Round($rect.X, 1)
-                    y = [math]::Round($rect.Y, 1)
-                    w = [math]::Round($rect.Width, 1)
-                    h = [math]::Round($rect.Height, 1)
+                    x = [math]::Round($rect.X / $scale, 1)
+                    y = [math]::Round($rect.Y / $scale, 1)
+                    w = [math]::Round($rect.Width / $scale, 1)
+                    h = [math]::Round($rect.Height / $scale, 1)
                 }
             }
             $lines += @{
@@ -132,7 +159,7 @@ try {
         Write-Result @{
             ok        = $true
             lines     = $lines
-            text      = [string]::Join("`n", ($lines | ForEach-Object { $_.text }))
+            text      = ($lines | ForEach-Object { $_.text }) -join "`n"
             language  = $engine.RecognizerLanguage.LanguageTag
             textAngle = $ocr.TextAngle
         }

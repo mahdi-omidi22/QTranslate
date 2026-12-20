@@ -7,7 +7,7 @@ import kotlin.test.assertEquals
 class SelectionBehaviorRouterTest {
 
     @Test
-    fun `selection inside QTranslate is suppressed for every behavior`() {
+    fun `selection inside LazyLang is suppressed for every behavior`() {
         SelectionBehavior.entries.forEach { behavior ->
             assertEquals(SelectionAction.NONE, SelectionBehaviorRouter.decide(behavior, true), "$behavior")
         }

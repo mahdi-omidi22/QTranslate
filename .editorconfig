@@ -1,4 +1,4 @@
-# Editor settings for QTranslate.
+# Editor settings for LazyLang.
 #
 # These match what the codebase already does, measured rather than assumed: four-space indents,
 # no tabs anywhere, UTF-8. Line endings are deliberately not set here — git normalises them (see

@@ -43,7 +43,7 @@ class OcrImageMaterializerTest {
             override fun isDataFlavorSupported(flavor: DataFlavor) = flavor == DataFlavor.imageFlavor
             override fun getTransferData(flavor: DataFlavor): Any = image
         }
-        val file = Files.createTempFile("qtranslate-ocr-image", ".png").toFile()
+        val file = Files.createTempFile("lazylang-ocr-image", ".png").toFile()
         try {
             ImageIO.write(image, "png", file)
             val cases = listOf<Pair<String, suspend (CoroutineDispatcher) -> String?>>(

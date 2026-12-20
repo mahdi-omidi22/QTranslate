@@ -69,7 +69,7 @@ class ScopedPluginContextHttpTest {
 
     // ── helpers ───────────────────────────────────────────────────────────────
 
-    private fun tempDir() = Files.createTempDirectory("qtranslate-context-test").toFile()
+    private fun tempDir() = Files.createTempDirectory("lazylang-context-test").toFile()
 
     private fun context(
         pluginId: String = "test-plugin",

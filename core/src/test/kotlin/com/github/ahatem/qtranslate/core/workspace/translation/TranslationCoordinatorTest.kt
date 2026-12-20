@@ -123,7 +123,7 @@ class TranslationCoordinatorTest {
             MutableStateFlow(mapOf(translator.key to translator)),
             settings
         )
-        val directory = Files.createTempDirectory("qtranslate-coordinator").toFile()
+        val directory = Files.createTempDirectory("lazylang-coordinator").toFile()
         directories += directory
         val holder = FixtureHolder(
             MainState(inputText = "hello", sourceLanguage = LanguageCode.ENGLISH, targetLanguage = LanguageCode.ARABIC)

@@ -17,19 +17,19 @@ fun main(args: Array<String>) = runBlocking { runReleaseArtifactProbe(args) }
 
 /** Also invoked through the packaged launcher, before the desktop UI starts. */
 suspend fun runReleaseArtifactProbe(args: Array<String>) {
-    require(args.size == 1) { "Expected extracted QTranslate directory" }
+    require(args.size == 1) { "Expected extracted LazyLang directory" }
     val distribution = File(args[0]).canonicalFile
     val expectedIds = File(distribution, "portable-plugin-ids.txt").readLines().filter(String::isNotBlank).toSet()
     require(expectedIds.isNotEmpty()) { "Bundled plugin inventory is empty" }
-    val portableJar = File(distribution, "QTranslate.jar")
-    val packagedJar = File(distribution, "app/QTranslate.jar")
+    val portableJar = File(distribution, "LazyLang.jar")
+    val packagedJar = File(distribution, "app/LazyLang.jar")
     val appJar = when {
         portableJar.isFile -> portableJar
         packagedJar.isFile -> packagedJar
-        else -> error("QTranslate.jar is missing from the release distribution")
+        else -> error("LazyLang.jar is missing from the release distribution")
     }.canonicalFile
     val runningJar = File(ProbeLocation::class.java.protectionDomain.codeSource.location.toURI()).canonicalFile
-    check(appJar == runningJar) { "Readiness check must run from the extracted QTranslate.jar" }
+    check(appJar == runningJar) { "Readiness check must run from the extracted LazyLang.jar" }
     val focusRequested = CountDownLatch(1)
     check(SingleInstanceGuard.tryLock { focusRequested.countDown() }) { "Could not acquire packaged instance lock" }
     try {
@@ -60,10 +60,10 @@ suspend fun runReleaseArtifactProbe(args: Array<String>) {
     // Resolved from the distribution's own marker, with the code source pointed at the distribution
     // root — which is what the packaged launcher reports through jpackage.app-path. Without this the
     // JAR's own parent is used, and in a packaged layout that is app/, where no marker lives.
-    val launcher = File(distribution, "QTranslate.exe").takeIf { it.isFile }
+    val launcher = File(distribution, "LazyLang.exe").takeIf { it.isFile }
     System.setProperty(
         AppDataLayout.LAUNCHER_PATH_PROPERTY,
-        (launcher ?: File(distribution, "QTranslate.jar")).absolutePath
+        (launcher ?: File(distribution, "LazyLang.jar")).absolutePath
     )
     System.clearProperty(AppDataLayout.EXPLICIT_DATA_DIR_PROPERTY)
 

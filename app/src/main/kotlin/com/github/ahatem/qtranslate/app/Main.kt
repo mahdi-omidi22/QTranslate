@@ -94,7 +94,7 @@ fun main(args: Array<String>) = runBlocking {
     val logFactory = LogbackLoggerFactory()
     val logger     = logFactory.getLogger("Main")
 
-    logger.info("QTranslate ${AppConstants.APP_VERSION} starting...")
+    logger.info("LazyLang ${AppConstants.APP_VERSION} starting...")
     logger.info("Data mode: ${dataLayout.mode}")
     logger.info("Installation root: ${dataLayout.installationRoot?.absolutePath ?: "(none)"}")
     logger.info("App data directory: ${appData.absolutePath}")
@@ -191,7 +191,7 @@ fun main(args: Array<String>) = runBlocking {
                 type = NotificationType.WARNING,
                 code = NotificationCode.Custom(
                     title = "Settings took too long to load",
-                    body = "QTranslate started with default settings so it would not hang. " +
+                    body = "LazyLang started with default settings so it would not hang. " +
                         "Your saved settings are still on disk — restarting may load them."
                 )
             )

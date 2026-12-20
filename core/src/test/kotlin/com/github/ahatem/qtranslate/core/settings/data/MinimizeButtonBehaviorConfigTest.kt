@@ -22,7 +22,7 @@ class MinimizeButtonBehaviorConfigTest {
 
     @Test
     fun `an installation with no stored configuration starts on taskbar minimize`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-fresh-install").toFile()
+        val directory = Files.createTempDirectory("lazylang-fresh-install").toFile()
         val repository = SettingsRepository(directory, json, logger)
         try {
             assertEquals(

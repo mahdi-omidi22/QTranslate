@@ -80,7 +80,7 @@ class DocumentTranslationUseCase(
         val parent = request.outputFile.absoluteFile.parentFile
             ?: throw DocumentTranslationException("The output folder is invalid.")
         parent.mkdirs()
-        val temporary = Files.createTempFile(parent.toPath(), ".qtranslate-", ".tmp").toFile()
+        val temporary = Files.createTempFile(parent.toPath(), ".lazylang-", ".tmp").toFile()
 
         try {
             logger.info("Translating ${request.inputFile.name} with '${translator.name}'")

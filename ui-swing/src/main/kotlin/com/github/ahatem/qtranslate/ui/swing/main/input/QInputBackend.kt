@@ -116,7 +116,7 @@ internal class QInputBackend(
 
     companion object {
         fun toGlobalEvent(event: QInputEvent): GlobalInputEvent? = when (event.kind()) {
-            // QTranslate actions are edge-triggered on press; releases carry no action.
+            // LazyLang actions are edge-triggered on press; releases carry no action.
             QInputEvent.Kind.HOTKEY -> if (event.isPressed) GlobalInputEvent.Hotkey(event.id()) else null
             QInputEvent.Kind.KEY -> GlobalInputEvent.Key(
                 keyClass = when (event.keyClass()) {

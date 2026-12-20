@@ -29,8 +29,8 @@ import com.github.ahatem.qtranslate.core.settings.data.withWindowLayout
  */
 internal object Scenes {
 
-    const val DARK = "custom:qtranslate_dark"
-    const val LIGHT = "custom:qtranslate_light"
+    const val DARK = "custom:lazylang_dark"
+    const val LIGHT = "custom:lazylang_light"
 
     /**
      * The theme and filename suffix of every paired capture. A scene that appears on the website
@@ -108,7 +108,7 @@ internal object Scenes {
             "muscle. The wave continues through the stomach and intestines."
 
     const val PITCH =
-        "QTranslate puts a translator one shortcut away. Select text anywhere, press the " +
+        "LazyLang puts a translator one shortcut away. Select text anywhere, press the " +
             "shortcut, and read the translation without leaving what you were doing."
 
     const val LIBRARY =
@@ -174,7 +174,7 @@ internal object Scenes {
     /** The Modern classic card: the v1.5.0 window, which is also the default. */
     val MODERN_CLASSIC_CARD: WindowLayout = WindowPreset.MODERN_CLASSIC.applyTo(WindowLayout.DEFAULT)
 
-    /** The Classic card (QTranslate 6): a bottom strip of service tabs and dense spacing. */
+    /** The Classic card (LazyLang 6): a bottom strip of service tabs and dense spacing. */
     val CLASSIC_CARD: WindowLayout = WindowPreset.CLASSIC.applyTo(WindowLayout.DEFAULT)
 
     /** The Focus card: one shared row, no service row, no status bar. */

@@ -102,7 +102,7 @@ how_to_use = "사용 방법"
 contact_us = "문의하기"
 auto_check_for_updates = "업데이트 자동 확인"
 check_for_updates = "업데이트 확인"
-about_qtranslate = "QTranslate 정보"
+about_lazylang = "LazyLang 정보"
 exit = "종료"
 layout_preset_comparison = "비교"
 keep_on_top = "창 항상 위에 유지"
@@ -160,7 +160,7 @@ error_detail_copied = "복사됨!"
 # ===================================================================
 
 [system_tray_menu]
-show_application = "QTranslate 보이기"
+show_application = "LazyLang 보이기"
 recognize_text = "글자 인식(OCR)"
 dictionary = "사전"
 image_search = "이미지 검색"
@@ -235,7 +235,7 @@ selection_behavior_off = "끄기"
 selection_behavior_icon = "번역 아이콘 표시"
 selection_behavior_translate = "즉시 번역"
 selection_behavior_read = "번역하고 읽어주기"
-selection_behavior_hint = "다른 애플리케이션에서 마우스로 텍스트를 선택한 후 QTranslate가 수행할 동작을 선택하세요."
+selection_behavior_hint = "다른 애플리케이션에서 마우스로 텍스트를 선택한 후 LazyLang가 수행할 동작을 선택하세요."
 selection_read_aloud = "읽어주기"
 selection_read_original = "원문 텍스트"
 launch_on_startup_windows_only = "Windows에서만 사용할 수 있습니다."
@@ -271,7 +271,7 @@ translation_incomplete = "%s%%는 번역되었으나, %s 문자열은 여전히 
 theme_group = "테마"
 theme_label = "테마:"
 icon_set = "Icons:"
-icon_set_hint = "어떤 아이콘 세트로 그릴지 선택합니다. 특정 아이콘이 포함되지 않은 세트의 경우 Lucide로 대체되므로, 일부 아이콘만 포함된 세트도 정상적으로 작동합니다. 화면에 이미 표시된 아이콘을 변경하려면 QTranslate를 다시 시작하세요."
+icon_set_hint = "어떤 아이콘 세트로 그릴지 선택합니다. 특정 아이콘이 포함되지 않은 세트의 경우 Lucide로 대체되므로, 일부 아이콘만 포함된 세트도 정상적으로 작동합니다. 화면에 이미 표시된 아이콘을 변경하려면 LazyLang를 다시 시작하세요."
 theme_sync_os = "OS 설정과 동기화 (시스템 다크/라이트 모드 따름)"
 theme_group_light = "라이트 테마"
 theme_group_dark = "다크 테마"
@@ -289,7 +289,7 @@ loading_fonts = "<글꼴 불러오는 중...>"
 font_preview_text = "다람쥐 헌 쳇바퀴에 탑승됐다 ? 커다란 갈색 여우가 게으른 개 위로 뛰어넘었다"
 automatic_fallback = "자동 (권장)"
 language_files_immediate = "번역 파일의 생성, 편집, 가져오기, 삭제는 즉시 적용됩니다. [적용]과 [취소]의 영향을 받지 않습니다."
-language_restart = "모든 창을 새 언어로 표시하려면 QTranslate를 다시 시작하세요."
+language_restart = "모든 창을 새 언어로 표시하려면 LazyLang를 다시 시작하세요."
 ui_font_size_note = "인터페이스 글꼴은 글꼴 모음을 설정합니다. 글자 크기는 위의 [인터페이스 배율]을 따르며, 저장된 글꼴 크기는 이 구성에 계속 적용됩니다."
 
 [settings_services]
@@ -374,7 +374,7 @@ tip_accept_update = "기존 데이터를 유지하고 플러그인을 다시 활
 tip_clean_install = "플러그인을 다시 활성화하기 전에 모든 데이터를 삭제합니다"
 # Dialogs
 install_dialog_title = "플러그인 JAR 선택"
-install_dialog_filter = "QTranslate 플러그인 (*.jar)"
+install_dialog_filter = "LazyLang 플러그인 (*.jar)"
 install_success_title = "플러그인 설치 완료"
 install_success_msg = "플러그인을 성공적으로 설치했습니다."
 install_fail_title = "설치 실패"
@@ -429,7 +429,7 @@ recorder_modifier_hint = "이제 문자, 숫자 또는 기능 키를 누르세�
 recorder_hint_confirm = "변경하려면 다른 조합을 누르세요 · 지우려면 Esc"
 recorder_invalid_key = "이 키는 단축키로 사용할 수 없습니다"
 preset_label = "단축키 프리셋"
-preset_legacy = "레거시 QTranslate"
+preset_legacy = "레거시 LazyLang"
 preset_modern = "모던"
 preset_custom = "사용자 지정"
 show_main_group = "메인 창 표시"
@@ -520,7 +520,7 @@ column_actions = "작업"
 command_list_accessible_name = "키보드 단축키"
 row_actions_accessible_name = "단축키 작업"
 row_actions_accessible_description = "%s의 단축키 작업"
-global_scope_hint = "전역 단축키를 끄면 QTranslate 밖에서 동작하는 단축키만 비활성화됩니다. QTranslate가 활성 상태일 때 동작하는 단축키는 계속 사용할 수 있습니다."
+global_scope_hint = "전역 단축키를 끄면 LazyLang 밖에서 동작하는 단축키만 비활성화됩니다. LazyLang가 활성 상태일 때 동작하는 단축키는 계속 사용할 수 있습니다."
 recorder_reserved_capture_key = "Enter와 Esc는 캡처 대화 상자용으로 예약되어 있습니다. Ctrl+Enter처럼 보조 키를 함께 사용하세요"
 
 [settings_translation]
@@ -710,10 +710,10 @@ saved = "저장됨"
 # ===================================================================
 
 [about_dialog]
-title = "QTranslate 정보"
-description = "원본 QTranslate 프로젝트는 중단되었습니다. 이 프로그램은 동일한 개념을 바탕으로 앱이 구식이 되지 않도록 플러그인 기반으로 완전히 새로 작성된 버전입니다."
+title = "LazyLang 정보"
+description = "LazyLang — 플러그인을 지원하는 데스크톱 번역기"
 support_button = "이 프로젝트 후원하기 ♥"
-donation_nudge = "QTranslate를 활발히 사용해 주셔서 감사합니다! 프로그램이 유용하셨다면 프로젝트 후원을 고려해 주세요 (정보 → 후원하기 ♥)"
+donation_nudge = "LazyLang를 활발히 사용해 주셔서 감사합니다! 프로그램이 유용하셨다면 프로젝트 후원을 고려해 주세요 (정보 → 후원하기 ♥)"
 
 [history_dialog]
 title = "번역 기록"
@@ -755,7 +755,7 @@ manage_presets = "사전 설정 관리..."
 
 [update_dialog]
 title = "업데이트 가능"
-header = "QTranslate의 새 버전이 출시되었습니다!"
+header = "LazyLang의 새 버전이 출시되었습니다!"
 # %1$s = new version number, %2$s = current version number
 details_format = "버전 %s가 출시되었습니다 (현재 사용 중인 버전은 %s입니다). 업데이트하시겠습니까?"
 skip_button = "이 버전 건너뛰기"
@@ -767,7 +767,7 @@ view_on_github_button = "GitHub에서 보기"
 # ===================================================================
 
 [close_dialog]
-title = "QTranslate 닫기"
+title = "LazyLang 닫기"
 message = "어떻게 하시겠습니까?"
 minimize_to_tray = "시스템 트레이로 최소화"
 exit = "종료"
@@ -966,7 +966,7 @@ per_host_connections = "한 번에 하나의 서비스에:"
 total_connections = "총:"
 connections_hint = "하나의 서비스에 많은 연결을 열어두더라도 속도가 빨라지지는 않으며, 속도 제한을 받을 수 있습니다. 제한 수치는 대략적인 것입니다."
 applies_group = "변경 사항 적용"
-applies_hint = "네트워크 설정은 저장된 후 이루어지는 요청에 적용됩니다. 특정 서비스가 이전 설정을 계속 사용하는 것으로 보이면 QTranslate를 다시 시작하십시오."
+applies_hint = "네트워크 설정은 저장된 후 이루어지는 요청에 적용됩니다. 특정 서비스가 이전 설정을 계속 사용하는 것으로 보이면 LazyLang를 다시 시작하십시오."
 proxy_password_clear = "저장된 암호 지우기"
 proxy_password_hint = "암호는 설정 파일이 아닌 보안 저장소에 보관됩니다. 비워 두면 암호를 사용하지 않으며, [저장된 암호 지우기]를 누르면 저장된 암호가 삭제됩니다."
 advanced_group = "고급 네트워크 설정"

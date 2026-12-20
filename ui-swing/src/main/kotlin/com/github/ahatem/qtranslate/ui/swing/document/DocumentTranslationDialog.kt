@@ -184,7 +184,7 @@ class DocumentTranslationDialog(
     // Spacing follows UISpacing, which is what the rest of the application lays out with. This
     // dialog is the only MigLayout in the app and had grown its own vocabulary — wider insets,
     // wider gaps — which is a large part of why it read as a separate tool rather than part of
-    // QTranslate. MigLayout's units are scaled by FlatLaf, so these are logical pixels like
+    // LazyLang. MigLayout's units are scaled by FlatLaf, so these are logical pixels like
     // everywhere else.
     //
     // Nothing here forces a control's height. An exact height such as `h 32!` is taller than the
@@ -419,7 +419,7 @@ class DocumentTranslationDialog(
 
     // No minimum width override. This was the only button in the application asking for one, at
     // 96 against the look and feel's own 72, which made these read as a third larger than every
-    // other button in QTranslate.
+    // other button in LazyLang.
     private fun filePickerButton(tooltip: String) = JButton(
         strings.browse,
         themeIcon(Icons.DOCUMENT)

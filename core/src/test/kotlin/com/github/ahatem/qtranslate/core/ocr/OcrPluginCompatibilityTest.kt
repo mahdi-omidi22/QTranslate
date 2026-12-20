@@ -40,7 +40,7 @@ class OcrPluginCompatibilityTest {
 
     @Test
     fun `a text-only plugin declaring the older API still loads and recognizes`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-legacy-ocr").toFile()
+        val directory = Files.createTempDirectory("lazylang-legacy-ocr").toFile()
         try {
             val jar = directory.resolve("legacy-ocr.jar")
             JarOutputStream(jar.outputStream()).use { out ->

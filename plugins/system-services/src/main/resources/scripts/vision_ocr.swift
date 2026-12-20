@@ -1,4 +1,4 @@
-// QTranslate System OCR - macOS backend helper.
+// LazyLang System OCR - macOS backend helper.
 //
 // Runs Apple's Vision text recognition (VNRecognizeTextRequest) on device and writes the result as
 // JSON. Nothing is uploaded and no network access is performed.

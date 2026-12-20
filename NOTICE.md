@@ -1,4 +1,4 @@
-# QTranslate notices
+# LazyLang notices
 
 Copyright (c) 2023-2026 Ahmed Hatem and QTranslate contributors.
 
@@ -10,7 +10,7 @@ This Source Code Form is subject to the terms of the Mozilla Public
 License, v. 2.0. If a copy of the MPL was not distributed with this
 file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-The corresponding source code is available at https://github.com/ahatem/QTranslate.
+LazyLang is a fork of https://github.com/ahatem/QTranslate. Its repository is https://github.com/mahdi-omidi22/QTranslate.
 
 ## Earlier revisions
 

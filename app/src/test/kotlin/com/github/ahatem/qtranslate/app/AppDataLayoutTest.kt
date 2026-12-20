@@ -16,9 +16,19 @@ import kotlin.test.assertTrue
  */
 class AppDataLayoutTest {
 
-    private val sandbox = Files.createTempDirectory("qtranslate-layout").toFile()
-    private val installedRoot = File(sandbox, "AppData/Roaming/QTranslate")
-    private val distributionRoot = File(sandbox, "QTranslate")
+    private val sandbox = Files.createTempDirectory("lazylang-layout").toFile()
+    private val installedRoot = File(sandbox, "AppData/Roaming/LazyLang")
+    private val distributionRoot = File(sandbox, "LazyLang")
+
+    @Test
+    fun `existing upstream settings stay separate from a fresh LazyLang install`() {
+        val upstream = File(sandbox, "AppData/Roaming/QTranslate/datastore").apply { mkdirs() }
+        val original = File(upstream, "settings").apply { writeText("original") }
+        val layout = resolve(windowsEnvironment(launcherPath = File(distributionRoot, "LazyLang.exe").path))
+        assertEquals(installedRoot, layout.userDataRoot)
+        assertFalse(File(installedRoot, "datastore/settings").exists())
+        assertEquals("original", original.readText())
+    }
 
     private fun windowsEnvironment(
         explicitDataDir: String? = null,
@@ -50,7 +60,7 @@ class AppDataLayoutTest {
     /** Creates the distribution folder with a JAR in it, the plain portable-ZIP shape. */
     private fun distributionWithJar(): File {
         distributionRoot.mkdirs()
-        File(distributionRoot, "QTranslate.jar").writeText("jar")
+        File(distributionRoot, "LazyLang.jar").writeText("jar")
         return distributionRoot
     }
 
@@ -99,7 +109,7 @@ class AppDataLayoutTest {
     @Test
     fun `a marker beside the launcher declares the distribution portable`() {
         distributionWithMarker()
-        val layout = resolve(windowsEnvironment(launcherPath = File(distributionRoot, "QTranslate.exe").path))
+        val layout = resolve(windowsEnvironment(launcherPath = File(distributionRoot, "LazyLang.exe").path))
 
         assertEquals(AppDataMode.PORTABLE, layout.mode)
         assertEquals(distributionRoot.canonicalFile, layout.userDataRoot.canonicalFile)
@@ -113,7 +123,7 @@ class AppDataLayoutTest {
         // copy portable.
         distributionRoot.mkdirs()
         File(distributionRoot, "portable.flag").mkdirs()
-        val layout = resolve(windowsEnvironment(launcherPath = File(distributionRoot, "QTranslate.exe").path))
+        val layout = resolve(windowsEnvironment(launcherPath = File(distributionRoot, "LazyLang.exe").path))
 
         assertEquals(AppDataMode.INSTALLED, layout.mode)
     }
@@ -124,8 +134,8 @@ class AppDataLayoutTest {
     fun `an elevated writable Program Files style directory does not relocate user data`() {
         // The defect this replaces: running elevated made canWrite() true under Program Files, so the
         // same installation stored data beside itself for an admin and in %APPDATA% for everyone else.
-        val programFiles = File(sandbox, "Program Files/QTranslate").apply { mkdirs() }
-        val layout = resolve(windowsEnvironment(launcherPath = File(programFiles, "QTranslate.exe").path))
+        val programFiles = File(sandbox, "Program Files/LazyLang").apply { mkdirs() }
+        val layout = resolve(windowsEnvironment(launcherPath = File(programFiles, "LazyLang.exe").path))
 
         assertEquals(AppDataMode.INSTALLED, layout.mode)
         assertEquals(installedRoot.canonicalFile, layout.userDataRoot.canonicalFile)
@@ -138,7 +148,7 @@ class AppDataLayoutTest {
         // Writability must not take part in choosing where data goes. Both answers are fed through
         // the same decision, and the location named in each outcome is identical — so an elevated
         // launch and a normal one cannot end up storing data in different places.
-        val launcher = File(distributionRoot, "QTranslate.exe").path
+        val launcher = File(distributionRoot, "LazyLang.exe").path
         val base = windowsEnvironment(launcherPath = launcher)
 
         val chosenWhenWritable = AppDataLayout
@@ -160,7 +170,7 @@ class AppDataLayoutTest {
     @Test
     fun `an unwritable portable distribution fails instead of becoming installed`() {
         distributionWithMarker()
-        val launcher = File(distributionRoot, "QTranslate.exe").path
+        val launcher = File(distributionRoot, "LazyLang.exe").path
 
         val chosen = AppDataLayout.resolve(
             windowsEnvironment(launcherPath = launcher).copy(writable = { true }),
@@ -186,7 +196,7 @@ class AppDataLayoutTest {
         // to say where the user's settings are and how to reach them.
         distributionWithMarker()
         writeMutableState(installedRoot)
-        val launcher = File(distributionRoot, "QTranslate.exe").path
+        val launcher = File(distributionRoot, "LazyLang.exe").path
 
         val failure = assertFailsWith<AppDataLayoutException> {
             AppDataLayout.resolve(
@@ -205,7 +215,7 @@ class AppDataLayoutTest {
         // The rule the old code broke: it asked canWrite() and then chose a mode. Here the answer is
         // only ever a complaint about the directory already chosen, so it cannot influence which
         // directory that is.
-        val launcher = File(distributionRoot, "QTranslate.exe").path
+        val launcher = File(distributionRoot, "LazyLang.exe").path
         val asked = mutableListOf<File>()
         val environment = windowsEnvironment(launcherPath = launcher).copy(
             writable = { directory -> asked += directory; true }
@@ -235,7 +245,7 @@ class AppDataLayoutTest {
     fun `legacy data beside the app is adopted and marked rather than relocated`() {
         writeMutableState(distributionRoot)
 
-        val layout = resolve(windowsEnvironment(launcherPath = File(distributionRoot, "QTranslate.exe").path))
+        val layout = resolve(windowsEnvironment(launcherPath = File(distributionRoot, "LazyLang.exe").path))
 
         assertEquals(AppDataMode.PORTABLE, layout.mode)
         assertTrue(layout.adoptedLegacyPortableData)
@@ -255,7 +265,7 @@ class AppDataLayoutTest {
             File(distributionRoot, "$name/sample").writeText("bundled")
         }
 
-        val layout = resolve(windowsEnvironment(launcherPath = File(distributionRoot, "QTranslate.exe").path))
+        val layout = resolve(windowsEnvironment(launcherPath = File(distributionRoot, "LazyLang.exe").path))
 
         assertEquals(AppDataMode.INSTALLED, layout.mode)
         assertFalse(layout.adoptedLegacyPortableData)
@@ -281,7 +291,7 @@ class AppDataLayoutTest {
 
         var asked = false
         val layout = resolve(
-            windowsEnvironment(launcherPath = File(distributionRoot, "QTranslate.exe").path),
+            windowsEnvironment(launcherPath = File(distributionRoot, "LazyLang.exe").path),
             LegacyDataConflictResolver { legacy, installed ->
                 asked = true
                 assertTrue(File(legacy, "datastore").isDirectory)
@@ -305,7 +315,7 @@ class AppDataLayoutTest {
         writeMutableState(installedRoot)
 
         val layout = resolve(
-            windowsEnvironment(launcherPath = File(distributionRoot, "QTranslate.exe").path),
+            windowsEnvironment(launcherPath = File(distributionRoot, "LazyLang.exe").path),
             LegacyDataConflictResolver { legacy, _ -> legacy }
         )
 
@@ -316,7 +326,7 @@ class AppDataLayoutTest {
 
     @Test
     fun `a fresh copy with no data at all is installed`() {
-        val layout = resolve(windowsEnvironment(launcherPath = File(distributionRoot, "QTranslate.exe").path))
+        val layout = resolve(windowsEnvironment(launcherPath = File(distributionRoot, "LazyLang.exe").path))
 
         assertEquals(AppDataMode.INSTALLED, layout.mode)
         assertFalse(layout.adoptedLegacyPortableData)
@@ -332,7 +342,7 @@ class AppDataLayoutTest {
         var asked = false
 
         val first = resolve(
-            windowsEnvironment(launcherPath = File(distributionRoot, "QTranslate.exe").path),
+            windowsEnvironment(launcherPath = File(distributionRoot, "LazyLang.exe").path),
             LegacyDataConflictResolver { legacy, _ -> asked = true; legacy }
         )
         assertTrue(asked)
@@ -341,7 +351,7 @@ class AppDataLayoutTest {
         // Second launch: the marker written by the first settles it without asking.
         asked = false
         val second = resolve(
-            windowsEnvironment(launcherPath = File(distributionRoot, "QTranslate.exe").path),
+            windowsEnvironment(launcherPath = File(distributionRoot, "LazyLang.exe").path),
             LegacyDataConflictResolver { _, _ -> asked = true; error("must not be asked again") }
         )
 
@@ -357,7 +367,7 @@ class AppDataLayoutTest {
         var asked = false
 
         val first = resolve(
-            windowsEnvironment(launcherPath = File(distributionRoot, "QTranslate.exe").path),
+            windowsEnvironment(launcherPath = File(distributionRoot, "LazyLang.exe").path),
             LegacyDataConflictResolver { _, installed -> asked = true; installed }
         )
         assertTrue(asked)
@@ -372,7 +382,7 @@ class AppDataLayoutTest {
 
         asked = false
         val second = resolve(
-            windowsEnvironment(launcherPath = File(distributionRoot, "QTranslate.exe").path),
+            windowsEnvironment(launcherPath = File(distributionRoot, "LazyLang.exe").path),
             LegacyDataConflictResolver { _, _ -> asked = true; error("must not be asked again") }
         )
 
@@ -390,7 +400,7 @@ class AppDataLayoutTest {
         val before = distributionRoot.list()!!.toSet()
 
         resolve(
-            windowsEnvironment(launcherPath = File(distributionRoot, "QTranslate.exe").path),
+            windowsEnvironment(launcherPath = File(distributionRoot, "LazyLang.exe").path),
             LegacyDataConflictResolver { _, installed -> installed }
         )
 
@@ -404,7 +414,7 @@ class AppDataLayoutTest {
         writeMutableState(installedRoot)
 
         resolve(
-            windowsEnvironment(launcherPath = File(distributionRoot, "QTranslate.exe").path),
+            windowsEnvironment(launcherPath = File(distributionRoot, "LazyLang.exe").path),
             LegacyDataConflictResolver { _, installed -> installed }
         )
 
@@ -416,7 +426,7 @@ class AppDataLayoutTest {
     fun `deleting the recorded decision lets the user change their mind`() {
         writeMutableState(distributionRoot)
         writeMutableState(installedRoot)
-        val environment = windowsEnvironment(launcherPath = File(distributionRoot, "QTranslate.exe").path)
+        val environment = windowsEnvironment(launcherPath = File(distributionRoot, "LazyLang.exe").path)
 
         resolve(environment, LegacyDataConflictResolver { _, installed -> installed })
         assertEquals(
@@ -436,7 +446,7 @@ class AppDataLayoutTest {
     @Test
     fun `the recorded choice is honoured even when the legacy data is gone`() {
         writeMutableState(installedRoot)
-        val environment = windowsEnvironment(launcherPath = File(distributionRoot, "QTranslate.exe").path)
+        val environment = windowsEnvironment(launcherPath = File(distributionRoot, "LazyLang.exe").path)
         resolve(environment, LegacyDataConflictResolver { _, installed -> installed })
 
         File(distributionRoot, "datastore").deleteRecursively()
@@ -467,8 +477,8 @@ class AppDataLayoutTest {
     fun `a build directory named in the path is still an installation`() {
         // The previous implementation read a `build` path segment as "development". That is wrong:
         // CI extracts releases under paths containing it, and a user may unpack anywhere.
-        val unpacked = File(sandbox, "build/release/QTranslate").apply { mkdirs() }
-        val jar = File(unpacked, "QTranslate.jar").apply { writeText("jar") }
+        val unpacked = File(sandbox, "build/release/LazyLang").apply { mkdirs() }
+        val jar = File(unpacked, "LazyLang.jar").apply { writeText("jar") }
 
         val layout = resolve(windowsEnvironment(codeSource = jar))
 
@@ -480,11 +490,11 @@ class AppDataLayoutTest {
     fun `legacy data in a path containing build is still recognised`() {
         // The same path mistake would have skipped migration for any user whose portable copy lives
         // under a directory named `build` or `target`.
-        val unpacked = File(sandbox, "build/QTranslate").apply { mkdirs() }
+        val unpacked = File(sandbox, "build/LazyLang").apply { mkdirs() }
         writeMutableState(unpacked)
 
         val layout = resolve(
-            windowsEnvironment(codeSource = File(unpacked, "QTranslate.jar").apply { writeText("jar") })
+            windowsEnvironment(codeSource = File(unpacked, "LazyLang.jar").apply { writeText("jar") })
         )
 
         assertEquals(AppDataMode.PORTABLE, layout.mode)
@@ -497,7 +507,7 @@ class AppDataLayoutTest {
         // The plain portable ZIP: one JAR, one marker, one folder that travels together.
         distributionWithJar()
         distributionWithMarker()
-        val layout = resolve(windowsEnvironment(codeSource = File(distributionRoot, "QTranslate.jar")))
+        val layout = resolve(windowsEnvironment(codeSource = File(distributionRoot, "LazyLang.jar")))
 
         assertEquals(AppDataMode.PORTABLE, layout.mode)
         assertEquals(distributionRoot.canonicalFile, layout.userDataRoot.canonicalFile)
@@ -509,8 +519,8 @@ class AppDataLayoutTest {
         val jarRoot = File(sandbox, "jar-root").apply { mkdirs() }
         val layout = resolve(
             windowsEnvironment(
-                launcherPath = File(launcherRoot, "QTranslate.exe").path,
-                codeSource = File(jarRoot, "QTranslate.jar").apply { writeText("jar") }
+                launcherPath = File(launcherRoot, "LazyLang.exe").path,
+                codeSource = File(jarRoot, "LazyLang.jar").apply { writeText("jar") }
             )
         )
 
@@ -534,9 +544,9 @@ class AppDataLayoutTest {
     @Test
     fun `the OS data location follows the platform`() {
         val cases = listOf(
-            Triple("Windows 11", "APPDATA" to "AppData/Roaming", "AppData/Roaming/QTranslate"),
-            Triple("Mac OS X", null to null, "Library/Application Support/QTranslate"),
-            Triple("Linux", null to null, ".config/QTranslate")
+            Triple("Windows 11", "APPDATA" to "AppData/Roaming", "AppData/Roaming/LazyLang"),
+            Triple("Mac OS X", null to null, "Library/Application Support/LazyLang"),
+            Triple("Linux", null to null, ".config/LazyLang")
         )
         for ((osName, xdg, expectedSuffix) in cases) {
             val environment = AppDataLayout.Environment(
@@ -560,7 +570,7 @@ class AppDataLayoutTest {
             environment = { key -> if (key == "XDG_CONFIG_HOME") "/custom/config" else null }
         )
         assertEquals(
-            File("/custom/config", "QTranslate").absolutePath,
+            File("/custom/config", "LazyLang").absolutePath,
             AppDataLayout.installedUserDataRoot(environment).absolutePath
         )
     }
@@ -569,7 +579,7 @@ class AppDataLayoutTest {
     fun `a marker selects portable mode on every platform`() {
         distributionWithMarker()
         val environment = AppDataLayout.Environment(
-            launcherPath = File(distributionRoot, "QTranslate.exe").path,
+            launcherPath = File(distributionRoot, "LazyLang.exe").path,
             osName = "Linux",
             userHome = "/home/tester",
             environment = { null },

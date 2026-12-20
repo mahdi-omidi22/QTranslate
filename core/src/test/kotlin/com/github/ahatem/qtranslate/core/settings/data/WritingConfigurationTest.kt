@@ -11,7 +11,7 @@ import kotlin.test.assertTrue
  * Pins the downgrade-safe persistence contract for the Batch-3 writing selection actions.
  *
  * Writing rows live under `writingHotkeys` — never under the legacy `hotkeys` list — so an older
- * QTranslate build that cannot decode [HotkeyAction.REPLACE_WITH_REWRITE] / `_SUMMARY` still reads
+ * LazyLang build that cannot decode [HotkeyAction.REPLACE_WITH_REWRITE] / `_SUMMARY` still reads
  * the legacy section without hitting an unknown enum value.
  */
 class WritingConfigurationTest {

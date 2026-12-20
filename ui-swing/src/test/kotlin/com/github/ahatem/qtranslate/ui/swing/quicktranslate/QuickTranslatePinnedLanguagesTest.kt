@@ -28,7 +28,7 @@ class QuickTranslatePinnedLanguagesTest {
 
     @Test
     fun `the quick translate popup uses the same target semantics`() {
-        val dir = java.nio.file.Files.createTempDirectory("qtranslate-pinned-test").toFile()
+        val dir = java.nio.file.Files.createTempDirectory("lazylang-pinned-test").toFile()
         val dialogState = buildQuickTranslateDialogState(
             state,
             Configuration(pinnedLanguages = listOf("en", "es")),

@@ -167,13 +167,13 @@ class OptionsPopupMenuTest {
                 onContactUs = { calls += "contact" },
                 onCheckForUpdates = { calls += "check" },
                 onToggleAutoCheckForUpdates = { calls += "auto:$it" },
-                onShowAboutQTranslate = { calls += "about" },
+                onShowAboutLazyLang = { calls += "about" },
             ),
         )
         val help = menu.components.filterIsInstance<JMenu>().single { it.text == "Help" }
 
         assertEquals(
-            listOf("How to Use", "Contact Us", null, "Check for Updates", "Auto-check for Updates", null, "About QTranslate"),
+            listOf("How to Use", "Contact Us", null, "Check for Updates", "Auto-check for Updates", null, "About LazyLang"),
             help.menuComponents.map { component ->
                 when (component) {
                     is JMenuItem -> component.text
@@ -187,7 +187,7 @@ class OptionsPopupMenuTest {
         help.item("Contact Us").doClick()
         help.item("Check for Updates").doClick()
         help.item("Auto-check for Updates").doClick()
-        help.item("About QTranslate").doClick()
+        help.item("About LazyLang").doClick()
         assertEquals(listOf("how", "contact", "check", "auto:false", "about"), calls)
     }
 
@@ -249,7 +249,7 @@ class OptionsPopupMenuTest {
             settings = "Settings...",
             help = "Help",
             howToUse = "How to Use",
-            aboutQTranslate = "About QTranslate",
+            aboutLazyLang = "About LazyLang",
             contactUs = "Contact Us",
             autoCheckForUpdates = "Auto-check for Updates",
             checkForUpdates = "Check for Updates",
@@ -272,7 +272,7 @@ class OptionsPopupMenuTest {
         onTranslateDocument: () -> Unit = {},
         onShowSettings: () -> Unit = {},
         onShowHowToUse: () -> Unit = {},
-        onShowAboutQTranslate: () -> Unit = {},
+        onShowAboutLazyLang: () -> Unit = {},
         onContactUs: () -> Unit = {},
         onToggleAutoCheckForUpdates: (Boolean) -> Unit = {},
         onCheckForUpdates: () -> Unit = {},
@@ -291,7 +291,7 @@ class OptionsPopupMenuTest {
         onTranslateDocument,
         onShowSettings,
         onShowHowToUse,
-        onShowAboutQTranslate,
+        onShowAboutLazyLang,
         onContactUs,
         onToggleAutoCheckForUpdates,
         onCheckForUpdates,

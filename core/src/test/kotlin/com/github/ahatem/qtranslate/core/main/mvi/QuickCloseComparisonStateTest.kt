@@ -289,7 +289,7 @@ class QuickCloseComparisonStateTest {
             MutableStateFlow(mapOf<String, Service>(primary.key to primary, comparison.key to comparison)),
             settings
         )
-        val directory = Files.createTempDirectory("qtranslate-quick-close").toFile()
+        val directory = Files.createTempDirectory("lazylang-quick-close").toFile()
         directories += directory
         return TranslateTextUseCase(
             scope = scope,

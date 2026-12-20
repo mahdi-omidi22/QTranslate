@@ -28,7 +28,7 @@ class OutputSurfaceTest {
     }
 
     private val localizer by lazy {
-        LocalizationManager(Files.createTempDirectory("qtranslate-output-test").toFile(), LanguageTomlParser(), logger)
+        LocalizationManager(Files.createTempDirectory("lazylang-output-test").toFile(), LanguageTomlParser(), logger)
     }
 
     private fun blindIconManager(): IconManager {

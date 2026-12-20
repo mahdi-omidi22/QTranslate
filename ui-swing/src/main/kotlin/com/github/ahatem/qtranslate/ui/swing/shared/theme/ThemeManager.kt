@@ -29,8 +29,8 @@ class ThemeManager(
     // @formatter:off
     private val builtInThemes: List<Theme> = listOf(
         // ── Custom bundled themes ─────────────────────────────────────────────
-        createCustomTheme("qtranslate_light",    "QTranslate Light",     false, "themes/qtranslate-light.theme.json"),
-        createCustomTheme("qtranslate_dark",     "QTranslate Dark",      true,  "themes/qtranslate-dark.theme.json"),
+        createCustomTheme("lazylang_light",    "LazyLang Light",     false, "themes/lazylang-light.theme.json"),
+        createCustomTheme("lazylang_dark",     "LazyLang Dark",      true,  "themes/lazylang-dark.theme.json"),
         createCustomTheme("ioskeley_dark",       "Ioskeley Dark",        true,  "themes/ioskeley-dark.theme.json"),
         createCustomTheme("ioskeley_light",      "Ioskeley Light",       false, "themes/ioskeley-light.theme.json"),
         createCustomTheme("ioskeley_dark_proof", "Ioskeley Dark Proof",  true,  "themes/ioskeley-dark-proof.theme.json"),
@@ -77,8 +77,8 @@ class ThemeManager(
 
     private var currentTheme: Theme? = null
 
-    val defaultDarkThemeId  = "custom:qtranslate_dark"
-    val defaultLightThemeId = "custom:qtranslate_light"
+    val defaultDarkThemeId  = "custom:lazylang_dark"
+    val defaultLightThemeId = "custom:lazylang_light"
 
     private val emergencyDarkThemeId  = "builtin:darcula"
     private val emergencyLightThemeId = "builtin:intellij"
@@ -288,15 +288,15 @@ class ThemeManager(
 
         /**
          * Platform-aware dark theme default:
-         * All platforms use the branded QTranslate dark theme by default.
+         * All platforms use the branded LazyLang dark theme by default.
          */
-        fun platformDefaultDarkThemeId(): String = "custom:qtranslate_dark"
+        fun platformDefaultDarkThemeId(): String = "custom:lazylang_dark"
 
         /**
          * Platform-aware light theme default:
-         * All platforms use the branded QTranslate light theme by default.
+         * All platforms use the branded LazyLang light theme by default.
          */
-        fun platformDefaultLightThemeId(): String = "custom:qtranslate_light"
+        fun platformDefaultLightThemeId(): String = "custom:lazylang_light"
 
         /**
          * Loaded once, on first use. Null when `advapi32` cannot be loaded, in which case the app

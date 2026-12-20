@@ -42,7 +42,7 @@ class PluginUninstallPurgeTest {
 
     @Test
     fun `uninstall purges settings and secrets while disable preserves them`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-plugin-purge").toFile()
+        val directory = Files.createTempDirectory("lazylang-plugin-purge").toFile()
         try {
             writePluginJar(directory.resolve("plugins"), "plugin.jar", id, RecordingPlugin::class.java)
             val keyValue = PluginKeyValueStore(directory)

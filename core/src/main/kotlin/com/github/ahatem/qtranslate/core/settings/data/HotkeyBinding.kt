@@ -55,10 +55,10 @@ enum class HotkeyAction {
 
 /**
  * Whether a hotkey fires globally (system-wide via the global input backend) or
- * locally (only when QTranslate has focus, via Swing InputMap).
+ * locally (only when LazyLang has focus, via Swing InputMap).
  *
  * Global hotkeys intercept keys from any application — use sparingly.
- * Local hotkeys only fire inside QTranslate — safe for common shortcuts.
+ * Local hotkeys only fire inside LazyLang — safe for common shortcuts.
  *
  * Dinar's request: allow per-action control so e.g. Ctrl+Tab isn't
  * stolen from the browser while still keeping Ctrl+Q global.
@@ -66,7 +66,7 @@ enum class HotkeyAction {
 @Serializable
 enum class HotkeyScope {
     GLOBAL,  // Registered with the global input backend — fires system-wide
-    LOCAL,   // Registered via Swing InputMap — fires only inside QTranslate
+    LOCAL,   // Registered via Swing InputMap — fires only inside LazyLang
     CAPTURE  // Installed only on the screen-capture overlay's root pane
 }
 

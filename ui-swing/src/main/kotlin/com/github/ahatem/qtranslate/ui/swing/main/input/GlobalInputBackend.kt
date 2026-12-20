@@ -4,7 +4,7 @@ import java.awt.Point
 import java.io.Closeable
 
 /**
- * Sole global-input backend contract for QTranslate.
+ * Sole global-input backend contract for LazyLang.
  *
  * Implementations translate platform global input into [GlobalInputEvent]s. Production uses
  * [QInputBackend] (QInput native runtime); tests substitute a fake. LOCAL Swing shortcuts are

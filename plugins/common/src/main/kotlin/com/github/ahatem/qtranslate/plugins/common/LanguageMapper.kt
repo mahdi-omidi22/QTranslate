@@ -5,16 +5,16 @@ import com.github.ahatem.qtranslate.api.plugin.ServiceError
 import com.github.michaelbull.result.Result
 
 /**
- * Maps QTranslate LanguageCode to provider-specific language codes.
+ * Maps LazyLang LanguageCode to provider-specific language codes.
  */
 interface LanguageMapper {
     /**
-     * Converts a QTranslate LanguageCode to a provider-specific code.
+     * Converts a LazyLang LanguageCode to a provider-specific code.
      */
     fun toProviderCode(code: LanguageCode): String
 
     /**
-     * Converts a provider-specific code to a QTranslate LanguageCode.
+     * Converts a provider-specific code to a LazyLang LanguageCode.
      */
     fun fromProviderCode(providerCode: String): LanguageCode
 

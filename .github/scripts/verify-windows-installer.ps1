@@ -1,7 +1,7 @@
 # Exercises the real Windows Installer lifecycle of the MSI candidate:
 # metadata, silent install, installed-mode probe, in-place upgrade against a
 # synthetic higher version built from the same app-image, and uninstall - with
-# QTranslate user data kept in an isolated APPDATA and verified byte-for-byte
+# LazyLang user data kept in an isolated APPDATA and verified byte-for-byte
 # across both upgrade and uninstall.
 
 param(
@@ -21,17 +21,17 @@ New-Item -ItemType Directory -Path $logDirectory -Force | Out-Null
 
 # Per-user products register under HKCU on older Windows; Windows 11 24H2 / Server 2025
 # moved per-user ARP entries to HKLM, so both hives are always scanned.
-function Get-QTranslateRegistration {
+function Get-LazyLangRegistration {
     @('HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*',
         'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*',
         'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*') |
         Get-ItemProperty -ErrorAction SilentlyContinue |
-        Where-Object { $_.DisplayName -eq 'QTranslate' }
+        Where-Object { $_.DisplayName -eq 'LazyLang' }
 }
 
-function Wait-QTranslateRegistration([int] $Attempts = 20) {
+function Wait-LazyLangRegistration([int] $Attempts = 20) {
     for ($i = 0; $i -lt $Attempts; $i++) {
-        $entries = @(Get-QTranslateRegistration)
+        $entries = @(Get-LazyLangRegistration)
         if ($entries.Count -gt 0) { return $entries }
         Start-Sleep -Seconds 1
     }
@@ -46,10 +46,10 @@ function Resolve-InstallDirectory($Entry) {
         $icon = ($Entry.DisplayIcon -replace '^"|"$', '') -replace ',\d+$', ''
         if (Test-Path -LiteralPath $icon -PathType Leaf) { return (Split-Path -Parent $icon) }
     }
-    foreach ($candidate in @("$env:LOCALAPPDATA\Programs\QTranslate", "$env:LOCALAPPDATA\QTranslate", "$env:ProgramFiles\QTranslate")) {
+    foreach ($candidate in @("$env:LOCALAPPDATA\Programs\LazyLang", "$env:LOCALAPPDATA\LazyLang", "$env:ProgramFiles\LazyLang")) {
         if (Test-Path -LiteralPath $candidate -PathType Container) { return $candidate }
     }
-    throw 'Could not resolve the QTranslate installation directory from the uninstall registration'
+    throw 'Could not resolve the LazyLang installation directory from the uninstall registration'
 }
 
 function Invoke-Msiexec([string] $Operation, [string] $Target, [string] $LogFile, [string] $What) {
@@ -96,16 +96,16 @@ function Clear-NonPayloadFiles([string] $Root, [string[]] $Payload) {
 }
 
 function Test-StartMenuShortcut {
-    @( (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\QTranslate\QTranslate.lnk'),
-        (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\QTranslate.lnk'),
-        (Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\QTranslate\QTranslate.lnk'),
-        (Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\QTranslate.lnk') ) |
+    @( (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\LazyLang\LazyLang.lnk'),
+        (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\LazyLang.lnk'),
+        (Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\LazyLang\LazyLang.lnk'),
+        (Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\LazyLang.lnk') ) |
         Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } |
         Select-Object -First 1
 }
 
 function Assert-InstalledPayload([string] $InstallRoot) {
-    foreach ($file in @('QTranslate.exe', 'runtime\bin\java.exe', 'app\QTranslate.jar', 'portable-plugin-ids.txt')) {
+    foreach ($file in @('LazyLang.exe', 'runtime\bin\java.exe', 'app\LazyLang.jar', 'portable-plugin-ids.txt')) {
         if (-not (Test-Path -LiteralPath (Join-Path $InstallRoot $file) -PathType Leaf)) {
             throw "Installed payload is missing $file"
         }
@@ -123,7 +123,7 @@ function Assert-InstalledPayload([string] $InstallRoot) {
     }
 }
 
-$msi = Join-Path $package "QTranslate-$Version-windows-x64.msi"
+$msi = Join-Path $package "LazyLang-$Version-windows-x64.msi"
 if (-not (Test-Path -LiteralPath $msi -PathType Leaf)) { throw "Windows installer candidate is missing: $msi" }
 $msiSize = (Get-Item -LiteralPath $msi).Length
 if ($msiSize -gt $MaxInstallerBytes) {
@@ -143,19 +143,19 @@ if ($actualUpgradeCode -ne $upgradeUuid) {
 }
 Write-Host "MSI ProductVersion $expectedVersion, UpgradeCode $actualUpgradeCode (stable UUID)"
 
-if (@(Get-QTranslateRegistration).Count -gt 0) {
-    throw 'QTranslate is already installed on this machine; uninstall it before running the installer smoke'
+if (@(Get-LazyLangRegistration).Count -gt 0) {
+    throw 'LazyLang is already installed on this machine; uninstall it before running the installer smoke'
 }
 
-$isolatedAppData = Join-Path ([System.IO.Path]::GetTempPath()) "qtranslate-msi-smoke-$([guid]::NewGuid().ToString('N'))"
-$userDataRoot = Join-Path $isolatedAppData 'QTranslate'
+$isolatedAppData = Join-Path ([System.IO.Path]::GetTempPath()) "lazylang-msi-smoke-$([guid]::NewGuid().ToString('N'))"
+$userDataRoot = Join-Path $isolatedAppData 'LazyLang'
 New-Item -ItemType Directory -Path $isolatedAppData | Out-Null
 $summary = [ordered]@{ MsiSizeBytes = $msiSize; ProductVersion = $expectedVersion; UpgradeCode = $actualUpgradeCode }
 
 try {
     $summary['InstallExitCode'] = Invoke-Msiexec '/i' $msi (Join-Path $logDirectory 'install-A.log') 'Install'
-    $registration = @(Wait-QTranslateRegistration)
-    if ($registration.Count -ne 1) { throw "Expected exactly one QTranslate uninstall registration, found $($registration.Count)" }
+    $registration = @(Wait-LazyLangRegistration)
+    if ($registration.Count -ne 1) { throw "Expected exactly one LazyLang uninstall registration, found $($registration.Count)" }
     $entry = $registration[0]
     if ($entry.DisplayVersion -ne $expectedVersion) { throw "ARP DisplayVersion $($entry.DisplayVersion) != $expectedVersion" }
     if (-not $entry.UninstallString) { throw 'ARP entry has no UninstallString' }
@@ -164,11 +164,11 @@ try {
     Write-Host "Installed per-user at $installRoot (ARP DisplayVersion $($entry.DisplayVersion), Publisher $($entry.Publisher))"
     Assert-InstalledPayload $installRoot
     $shortcut = Test-StartMenuShortcut
-    if (-not $shortcut) { throw 'Start Menu shortcut for QTranslate is missing' }
+    if (-not $shortcut) { throw 'Start Menu shortcut for LazyLang is missing' }
     Write-Host "Start Menu shortcut: $shortcut"
     $payload = @(Get-ChildItem -LiteralPath $installRoot -Recurse -File | ForEach-Object { $_.FullName.Substring($installRoot.Length) })
 
-    Invoke-BoundedProbe (Join-Path $installRoot 'QTranslate.exe') @('--release-probe', $installRoot) @{ APPDATA = $isolatedAppData }
+    Invoke-BoundedProbe (Join-Path $installRoot 'LazyLang.exe') @('--release-probe', $installRoot) @{ APPDATA = $isolatedAppData }
     if (-not (Test-Path -LiteralPath $userDataRoot -PathType Container)) {
         throw "Installed probe did not resolve the OS per-user data root $userDataRoot"
     }
@@ -183,7 +183,7 @@ try {
     $userDataBefore = Get-TreeFingerprint $userDataRoot
 
     if (-not $SkipUpgradeSmoke) {
-        $appImage = Join-Path $package 'app-image\QTranslate'
+        $appImage = Join-Path $package 'app-image\LazyLang'
         if (-not (Test-Path -LiteralPath $appImage -PathType Container)) {
             throw "Upgrade smoke needs the canonical app image at $appImage"
         }
@@ -193,15 +193,15 @@ try {
         # yields an in-place upgrade, not a side-by-side install. No source or MSI rewriting.
         $upgradeStaging = Join-Path $package 'msi-upgrade-staging'
         New-Item -ItemType Directory -Path $upgradeStaging | Out-Null
-        & jpackage --type msi --app-image $appImage --name QTranslate --app-version $candidateVersion `
-            --dest $upgradeStaging --vendor 'QTranslate contributors' `
+        & jpackage --type msi --app-image $appImage --name LazyLang --app-version $candidateVersion `
+            --dest $upgradeStaging --vendor 'LazyLang contributors' `
             --description 'Select text in any application, press Ctrl+Q, and understand it without leaving what you are doing.' `
-            --about-url 'https://github.com/ahatem/QTranslate' `
-            --win-help-url 'https://github.com/ahatem/QTranslate/issues' `
-            --win-menu --win-menu-group QTranslate --win-per-user-install `
+            --about-url 'https://github.com/mahdi-omidi22/QTranslate' `
+            --win-help-url 'https://github.com/mahdi-omidi22/QTranslate/issues' `
+            --win-menu --win-menu-group LazyLang --win-per-user-install `
             --win-upgrade-uuid $upgradeUuid
         if ($LASTEXITCODE -ne 0) { throw "jpackage upgrade-candidate build failed with exit code $LASTEXITCODE" }
-        $candidateMsi = @(Get-ChildItem -LiteralPath $upgradeStaging -Filter 'QTranslate-*.msi')[0].FullName
+        $candidateMsi = @(Get-ChildItem -LiteralPath $upgradeStaging -Filter 'LazyLang-*.msi')[0].FullName
         $candidateMetadata = Get-MsiProperty $candidateMsi @('ProductVersion', 'ProductCode', 'UpgradeCode')
         if ($candidateMetadata['ProductVersion'] -ne $candidateVersion) {
             throw "Upgrade candidate ProductVersion $($candidateMetadata['ProductVersion']) != $candidateVersion"
@@ -213,9 +213,9 @@ try {
         $summary['UpgradeFrom'] = $expectedVersion
         $summary['UpgradeTo'] = $candidateVersion
         $summary['UpgradeExitCode'] = Invoke-Msiexec '/i' $candidateMsi (Join-Path $logDirectory 'install-B.log') 'Upgrade install'
-        $afterUpgrade = @(Wait-QTranslateRegistration)
+        $afterUpgrade = @(Wait-LazyLangRegistration)
         if ($afterUpgrade.Count -ne 1) {
-            throw "Upgrade must leave exactly one QTranslate registered, found $($afterUpgrade.Count) (side-by-side install)"
+            throw "Upgrade must leave exactly one LazyLang registered, found $($afterUpgrade.Count) (side-by-side install)"
         }
         if ($afterUpgrade[0].DisplayVersion -ne $candidateVersion) {
             throw "ARP DisplayVersion after upgrade is $($afterUpgrade[0].DisplayVersion), expected $candidateVersion"
@@ -225,16 +225,16 @@ try {
         }
         $installRoot = Resolve-InstallDirectory $afterUpgrade[0]
         Assert-InstalledPayload $installRoot
-        Invoke-BoundedProbe (Join-Path $installRoot 'QTranslate.exe') @('--release-probe', $installRoot) @{ APPDATA = $isolatedAppData }
+        Invoke-BoundedProbe (Join-Path $installRoot 'LazyLang.exe') @('--release-probe', $installRoot) @{ APPDATA = $isolatedAppData }
         Clear-NonPayloadFiles $installRoot $payload
         Assert-TreeEqual $userDataBefore (Get-TreeFingerprint $userDataRoot) 'User data across upgrade'
         Write-Host "In-place upgrade $expectedVersion -> ${candidateVersion}: one product registered, user data intact"
     }
 
-    $finalEntry = @(Get-QTranslateRegistration)[0]
+    $finalEntry = @(Get-LazyLangRegistration)[0]
     $summary['UninstallExitCode'] = Invoke-Msiexec '/x' $finalEntry.PSChildName (Join-Path $logDirectory 'uninstall.log') 'Uninstall'
     Start-Sleep -Seconds 2
-    foreach ($file in @('QTranslate.exe', 'app\QTranslate.jar', 'runtime\bin\java.exe')) {
+    foreach ($file in @('LazyLang.exe', 'app\LazyLang.jar', 'runtime\bin\java.exe')) {
         if (Test-Path -LiteralPath (Join-Path $installRoot $file)) { throw "Uninstall left $file behind" }
     }
     foreach ($directory in @('plugins', 'app', 'runtime')) {
@@ -243,7 +243,7 @@ try {
     if ((Test-Path -LiteralPath $installRoot) -and @(Get-ChildItem -LiteralPath $installRoot -Recurse -Force).Count -gt 0) {
         throw "Uninstall left files under $installRoot"
     }
-    if (@(Get-QTranslateRegistration).Count -ne 0) { throw 'Uninstall left the ARP registration behind' }
+    if (@(Get-LazyLangRegistration).Count -ne 0) { throw 'Uninstall left the ARP registration behind' }
     if (Test-StartMenuShortcut) { throw 'Uninstall left the Start Menu shortcut behind' }
     Assert-TreeEqual $userDataBefore (Get-TreeFingerprint $userDataRoot) 'User data across uninstall'
     if ((Get-Content -Raw -LiteralPath $canary).Length -eq 0) { throw 'User data canary lost its content' }
@@ -251,7 +251,7 @@ try {
 
     $summary['Result'] = 'PASS'
 } finally {
-    foreach ($leftover in @(Get-QTranslateRegistration)) {
+    foreach ($leftover in @(Get-LazyLangRegistration)) {
         Write-Host "Cleanup: uninstalling leftover product $($leftover.PSChildName)"
         try {
             Invoke-Msiexec '/x' $leftover.PSChildName (Join-Path $logDirectory 'cleanup.log') 'Cleanup uninstall' | Out-Null

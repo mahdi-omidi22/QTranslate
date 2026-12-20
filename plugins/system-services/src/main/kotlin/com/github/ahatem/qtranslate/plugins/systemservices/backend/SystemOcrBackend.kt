@@ -26,7 +26,7 @@ internal data class SystemOcrRecognition(
 )
 
 /**
- * A platform's on-device OCR engine, internal to the plugin. The object QTranslate sees is
+ * A platform's on-device OCR engine, internal to the plugin. The object LazyLang sees is
  * [com.github.ahatem.qtranslate.plugins.systemservices.SystemOcrService].
  */
 internal interface SystemOcrBackend {

@@ -1,6 +1,6 @@
 # Creating a Plugin
 
-Plugins add translation engines, OCR, TTS, spell checkers, or dictionaries to QTranslate — without touching the app. You write a few classes, build a fat JAR, install it through the UI. That's the whole process.
+Plugins add translation engines, OCR, TTS, spell checkers, or dictionaries to LazyLang — without touching the app. You write a few classes, build a fat JAR, install it through the UI. That's the whole process.
 
 ---
 
@@ -77,7 +77,7 @@ rootProject.name = "my-plugin"
 dependencyResolutionManagement {
     repositories {
         mavenCentral()
-        maven("https://jitpack.io")  // QTranslate API is published here
+        maven("https://jitpack.io")  // Compatible upstream plugin API
     }
 }
 ```
@@ -94,7 +94,7 @@ version = "1.0.0"
 
 dependencies {
     // compileOnly — available at compile time, NOT bundled in your JAR.
-    // QTranslate provides this at runtime. Never use "implementation" here —
+    // LazyLang provides this at runtime. Never use "implementation" here —
     // it causes classloader conflicts and bloats your JAR.
     compileOnly("com.github.ahatem:qtranslate-api:2.2.0")
 
@@ -264,7 +264,7 @@ class MyPlugin : Plugin<MySettings> {
 }
 ```
 
-`@field:Setting` on a `var` property is enough — QTranslate builds the settings dialog automatically. No UI code needed.
+`@field:Setting` on a `var` property is enough — LazyLang builds the settings dialog automatically. No UI code needed.
 
 **Setting types** (`SettingType`):
 
@@ -283,7 +283,7 @@ class MyPlugin : Plugin<MySettings> {
 
 **Grouping** — add `@SettingGroups(...)` to the settings class and reference the group `key` in each `@field:Setting`. Groups with `collapsible = true` can be collapsed by the user.
 
-**Actions** — annotate a `suspend fun methodName(): String?` in your settings class with `@PluginAction`. QTranslate renders it as a button in the group's action strip. Return a non-null string to show a result message.
+**Actions** — annotate a `suspend fun methodName(): String?` in your settings class with `@PluginAction`. LazyLang renders it as a button in the group's action strip. Return a non-null string to show a result message.
 
 **Conditional visibility** — use `showIf = "propertyName=value"` to show a field only when another field has a specific value.
 
@@ -417,7 +417,7 @@ Contents — just your Plugin class fully qualified:
 com.example.myplugin.MyPlugin
 ```
 
-This is how QTranslate finds your plugin. No reflection, no scanning, just this one file.
+This is how LazyLang finds your plugin. No reflection, no scanning, just this one file.
 
 ---
 
@@ -442,7 +442,7 @@ JAR is at `build/libs/my-plugin-1.0.0.jar`.
 ./gradlew jar && copy build\libs\my-plugin-1.0.0.jar "C:\path\to\appdata\plugins\"
 ```
 
-Then restart QTranslate. Much faster than reinstalling through the UI every time.
+Then restart LazyLang. Much faster than reinstalling through the UI every time.
 
 ---
 
@@ -521,21 +521,21 @@ import com.github.michaelbull.result.Result  // for the return type
 
 ## Publishing on GitHub
 
-Once your plugin works, publish its source and release JAR on GitHub so users can inspect and install it. QTranslate's signed in-app catalog and independent updater are planned but are not available yet.
+Once your plugin works, publish its source and release JAR on GitHub so users can inspect and install it. LazyLang's signed in-app catalog and independent updater are planned but are not available yet.
 
 ### Step 1 — Create a public GitHub repository
 
-Any name works, but `qtranslate-{plugin-id}` is the convention:
+Any name works, but `lazylang-{plugin-id}` is the convention:
 
 ```
-github.com/your-username/qtranslate-my-plugin
+github.com/your-username/lazylang-my-plugin
 ```
 
-### Step 2 — Add the `qtranslate-plugin` topic
+### Step 2 — Add the `lazylang-plugin` topic
 
-In your repo's **Settings → Topics**, add `qtranslate-plugin`. This makes plugins easier to find on GitHub and prepares the repository for future catalog discovery.
+In your repo's **Settings → Topics**, add `lazylang-plugin`. This makes plugins easier to find on GitHub and prepares the repository for future catalog discovery.
 
-### Step 3 — Add `qtranslate-plugin.json` to your repo root
+### Step 3 — Add `lazylang-plugin.json` to your repo root
 
 This forward-compatible file records metadata that a future catalog can consume:
 
@@ -561,7 +561,7 @@ This forward-compatible file records metadata that a future catalog can consume:
 
 ### Step 4 — Create a GitHub Release with the JAR as an asset
 
-Attach exactly one installable plugin JAR to each release and name it `{plugin-id}-{version}.jar`. Document its minimum QTranslate API version and SHA-256 checksum in the release notes.
+Attach exactly one installable plugin JAR to each release and name it `{plugin-id}-{version}.jar`. Document its minimum LazyLang API version and SHA-256 checksum in the release notes.
 
 Here is a full `release.yml` GitHub Actions workflow you can paste into `.github/workflows/release.yml`:
 
@@ -615,14 +615,14 @@ jobs:
           files: ${{ steps.sha256.outputs.jar }}
 ```
 
-> **Tip:** After each release, copy the computed `sha256` value into `qtranslate-plugin.json` and commit it. Until the catalog ships, users can compare that value manually before installing the JAR.
+> **Tip:** After each release, copy the computed `sha256` value into `lazylang-plugin.json` and commit it. Until the catalog ships, users can compare that value manually before installing the JAR.
 
 ### Step 5 — Add README badges (optional)
 
 ```markdown
-[![Latest Release](https://img.shields.io/github/v/release/your-username/qtranslate-my-plugin?style=flat-square)](https://github.com/your-username/qtranslate-my-plugin/releases/latest)
-[![QTranslate Plugin](https://img.shields.io/badge/QTranslate-plugin-4A90D9?style=flat-square)](https://github.com/ahatem/qtranslate)
-[![License](https://img.shields.io/github/license/your-username/qtranslate-my-plugin?style=flat-square)](LICENSE)
+[![Latest Release](https://img.shields.io/github/v/release/your-username/lazylang-my-plugin?style=flat-square)](https://github.com/your-username/lazylang-my-plugin/releases/latest)
+[![LazyLang Plugin](https://img.shields.io/badge/LazyLang-plugin-4A90D9?style=flat-square)](https://github.com/mahdi-omidi22/QTranslate)
+[![License](https://img.shields.io/github/license/your-username/lazylang-my-plugin?style=flat-square)](LICENSE)
 ```
 
 ---

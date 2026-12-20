@@ -19,7 +19,7 @@ import kotlin.test.assertEquals
 class SystemThemeWatcherTest {
 
     private val osDefault = ThemeManager.OS_DEFAULT_THEME_ID
-    private val fixedTheme = "custom:qtranslate_dark"
+    private val fixedTheme = "custom:lazylang_dark"
 
     /**
      * Runs the watcher in the test's background scope and answers each detection request from

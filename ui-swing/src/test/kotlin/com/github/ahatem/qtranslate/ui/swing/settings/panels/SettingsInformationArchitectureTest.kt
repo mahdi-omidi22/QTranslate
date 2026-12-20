@@ -41,7 +41,7 @@ class SettingsInformationArchitectureTest {
 
     private val localizer by lazy {
         LocalizationManager(
-            Files.createTempDirectory("qtranslate-settings-ia").toFile(),
+            Files.createTempDirectory("lazylang-settings-ia").toFile(),
             LanguageTomlParser(),
             logger,
         )
@@ -53,7 +53,7 @@ class SettingsInformationArchitectureTest {
     }
 
     private fun store(): SettingsStore = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-settings-ia-store").toFile()
+        val directory = Files.createTempDirectory("lazylang-settings-ia-store").toFile()
         val repository = SettingsRepository(directory, Json { ignoreUnknownKeys = true }, logger)
         repository.updateConfiguration(Configuration.FRESH_INSTALL)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)

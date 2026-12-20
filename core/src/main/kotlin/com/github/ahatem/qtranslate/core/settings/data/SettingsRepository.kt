@@ -97,7 +97,7 @@ class SettingsRepository(
                 backupFile = backup,
                 reason = buildString {
                     append("Your settings file could not be read (${e.javaClass.simpleName}) ")
-                    append("and QTranslate has started with defaults. ")
+                    append("and LazyLang has started with defaults. ")
                     append(
                         backup?.let { "A copy of the unreadable file was saved as ${it.name}." }
                             ?: "The file could not be copied aside."
@@ -160,7 +160,7 @@ class SettingsRepository(
             backupFile = backup,
             reason = buildString {
                 append("Your settings could not be read (${error.javaClass.simpleName}) ")
-                append("and QTranslate has started with defaults. ")
+                append("and LazyLang has started with defaults. ")
                 append(
                     backup?.let { "A copy of the previous settings was saved to ${it.name}." }
                         ?: "The previous settings could not be backed up."

@@ -43,9 +43,9 @@ class CheckForUpdatesUseCaseTest {
     private fun releaseJson() = """
         {
           "tag_name": "v1.0.0",
-          "name": "QTranslate 1.0.0",
+          "name": "LazyLang 1.0.0",
           "body": "notes",
-          "html_url": "https://github.com/ahatem/QTranslate/releases/tag/v1.0.0",
+          "html_url": "https://github.com/mahdi-omidi22/QTranslate/releases/tag/v1.0.0",
           "assets": []
         }
     """.trimIndent()
@@ -62,7 +62,7 @@ class CheckForUpdatesUseCaseTest {
         val client = HttpClient(engine) {
             install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true; isLenient = true }) }
         }
-        val updater = Updater("ahatem", "qtranslate", client, silentLogger)
+        val updater = Updater("mahdi-omidi22", "QTranslate", client, silentLogger)
         val settingsState = MutableStateFlow(Configuration.DEFAULT.copy(autoCheckForUpdates = autoCheckForUpdates))
         return CheckForUpdatesUseCase(
             currentVersion = "1.0.0",

@@ -248,7 +248,7 @@ class TranslateTextDiagnosticsPrivacyTest {
             MutableStateFlow(mapOf<String, Service>(translator.key to translator)),
             settings
         )
-        val directory = Files.createTempDirectory("qtranslate-diag").toFile()
+        val directory = Files.createTempDirectory("lazylang-diag").toFile()
         directories += directory
         val history = HistoryRepository(directory, logger, Json)
         val factory = CapturingLoggerFactory(logger)

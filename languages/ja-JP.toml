@@ -106,7 +106,7 @@ how_to_use = "使い方"
 contact_us = "お問い合わせ"
 auto_check_for_updates = "更新を自動確認"
 check_for_updates = "更新を確認"
-about_qtranslate = "QTranslate について"
+about_lazylang = "LazyLang について"
 exit = "終了"
 layout_preset_comparison = "比較"
 keep_on_top = "ウィンドウを常に手前に表示"
@@ -164,7 +164,7 @@ error_detail_copied = "コピーしました！"
 # SYSTEM TRAY MENU
 # ===================================================================
 [system_tray_menu]
-show_application = "QTranslate を表示"
+show_application = "LazyLang を表示"
 recognize_text = "テキスト認識 (OCR)"
 dictionary = "辞書"
 image_search = "画像検索"
@@ -240,7 +240,7 @@ selection_behavior_off = "オフ"
 selection_behavior_icon = "翻訳アイコンを表示"
 selection_behavior_translate = "すぐに翻訳"
 selection_behavior_read = "翻訳して読み上げ"
-selection_behavior_hint = "他のアプリでマウスを使ってテキストを選択した後に QTranslate が行う動作を選択してください。"
+selection_behavior_hint = "他のアプリでマウスを使ってテキストを選択した後に LazyLang が行う動作を選択してください。"
 selection_read_aloud = "読み上げ"
 selection_read_original = "元のテキスト"
 launch_on_startup_windows_only = "Windows でのみ利用できます。"
@@ -286,10 +286,10 @@ translated_by = "GitHub の %s による翻訳"
 name_separator = ", "
 translation_incomplete = "%s%% 翻訳済み、%s 件がまだ英語表示"
 icon_set = "アイコン:"
-icon_set_hint = "描画に使用するアイコンセット。特定のアイコンを含まないセットは Lucide にフォールバックするため、部分的なセットでも動作します。画面上のアイコンを変更するには QTranslate を再起動してください。"
+icon_set_hint = "描画に使用するアイコンセット。特定のアイコンを含まないセットは Lucide にフォールバックするため、部分的なセットでも動作します。画面上のアイコンを変更するには LazyLang を再起動してください。"
 automatic_fallback = "自動 (推奨)"
 language_files_immediate = "翻訳ファイルの作成、編集、インポート、削除はすぐに反映されます。[適用] と [キャンセル] の影響は受けません。"
-language_restart = "すべてのウィンドウを新しい言語で表示するには、QTranslate を再起動してください。"
+language_restart = "すべてのウィンドウを新しい言語で表示するには、LazyLang を再起動してください。"
 ui_font_size_note = "インターフェイスのフォントではフォントファミリーを設定します。文字サイズは上の [インターフェイスのスケール] に従いますが、保存されているフォントサイズはこの構成に引き続き適用されます。"
 
 [settings_services]
@@ -374,7 +374,7 @@ tip_accept_update = "既存のデータを保持してプラグインを再有�
 tip_clean_install = "再有効化する前にすべてのプラグインデータを消去"
 # Dialogs
 install_dialog_title = "プラグイン JAR を選択"
-install_dialog_filter = "QTranslate プラグイン (*.jar)"
+install_dialog_filter = "LazyLang プラグイン (*.jar)"
 install_success_title = "インストール完了"
 install_success_msg = "プラグインが正常にインストールされました。"
 install_fail_title = "インストール失敗"
@@ -431,7 +431,7 @@ recorder_modifier_hint = "今度は文字、数字、またはファンクショ
 recorder_hint_confirm = "別の組み合わせを押して変更 · Escでクリア"
 recorder_invalid_key = "このキーはショートカットとして使用できません"
 preset_label = "ホットキー プリセット"
-preset_legacy = "従来の QTranslate"
+preset_legacy = "従来の LazyLang"
 preset_modern = "モダン"
 preset_custom = "カスタム"
 show_main_group = "メインウィンドウの表示"
@@ -522,7 +522,7 @@ column_actions = "操作"
 command_list_accessible_name = "キーボード ショートカット"
 row_actions_accessible_name = "ショートカットの操作"
 row_actions_accessible_description = "%s のショートカットの操作"
-global_scope_hint = "グローバル ホットキーをオフにすると、QTranslate の外で動作するショートカットのみが無効になります。QTranslate がアクティブなときに動作するショートカットは引き続き有効です。"
+global_scope_hint = "グローバル ホットキーをオフにすると、LazyLang の外で動作するショートカットのみが無効になります。LazyLang がアクティブなときに動作するショートカットは引き続き有効です。"
 recorder_reserved_capture_key = "Enter と Esc はキャプチャ ダイアログ用に予約されています。Ctrl+Enter のように修飾キーと組み合わせてください"
 
 
@@ -713,10 +713,10 @@ saved = "保存しました"
 # OTHER DIALOGS
 # ===================================================================
 [about_dialog]
-title = "QTranslate について"
-description = "オリジナルの QTranslate は開発が終了しました。これはフルスクラッチによる再開発版です。プラグイン駆動により、アプリが古くなることはありません。"
+title = "LazyLang について"
+description = "LazyLang — プラグインに対応したデスクトップ翻訳アプリ"
 support_button = "このプロジェクトを支援 ♥"
-donation_nudge = "QTranslate でたくさん翻訳しましたね！役に立ったなら、プロジェクトの支援をご検討ください (About → 支援 ♥)"
+donation_nudge = "LazyLang でたくさん翻訳しましたね！役に立ったなら、プロジェクトの支援をご検討ください (About → 支援 ♥)"
 
 [history_dialog]
 title = "翻訳履歴"
@@ -758,7 +758,7 @@ manage_presets  = "プリセットを管理..."
 
 [update_dialog]
 title = "アップデートが利用可能"
-header = "QTranslate の新しいバージョンが利用可能です！"
+header = "LazyLang の新しいバージョンが利用可能です！"
 # %1$s = new version number, %2$s = current version number
 details_format = "バージョン %s が利用可能です (現在 %s)。更新しますか？"
 skip_button = "このバージョンをスキップ"
@@ -770,7 +770,7 @@ view_on_github_button = "GitHubで表示"
 # CLOSE DIALOG
 # ===================================================================
 [close_dialog]
-title           = "QTranslate を閉じる"
+title           = "LazyLang を閉じる"
 message         = "実行するアクションを選択してください:"
 minimize_to_tray = "トレイに最小化"
 exit            = "終了"
@@ -958,7 +958,7 @@ per_host_connections = "1サービスへの同時接続:"
 total_connections = "合計:"
 connections_hint = "1つのサービスに多数の接続を開いても速くならず、レート制限されることがあります。制限は概算です。"
 applies_group = "変更の適用"
-applies_hint = "ネットワーク設定は保存後に行われるリクエストに適用されます。古い設定が使われているようなら QTranslate を再起動してください。"
+applies_hint = "ネットワーク設定は保存後に行われるリクエストに適用されます。古い設定が使われているようなら LazyLang を再起動してください。"
 proxy_password_clear = "保存されたパスワードをクリア"
 proxy_password_hint = "パスワードは設定ファイルではなく、シークレット ストアに保管されます。空欄の場合はパスワードなしになり、[保存されたパスワードをクリア] で保存済みのパスワードが削除されます。"
 advanced_group = "ネットワークの詳細設定"

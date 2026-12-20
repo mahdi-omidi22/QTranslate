@@ -1333,7 +1333,7 @@ class OcrWorkspaceDialog(
 }
 
 private const val NOTICE_MILLIS = 5_000
-private const val FIXES_KEY = "qtranslate.ocr.bannerFixes"
+private const val FIXES_KEY = "lazylang.ocr.bannerFixes"
 
 /**
  * A section title at the leading edge and its status at the trailing edge. When the row is short

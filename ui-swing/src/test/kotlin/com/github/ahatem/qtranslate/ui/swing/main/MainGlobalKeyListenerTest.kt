@@ -788,16 +788,16 @@ class MainGlobalKeyListenerTest {
         assertEquals(0, harness.selections)
     }
 
-    private fun TestScope.assertForegroundSelectionTracking(qTranslateWindowActive: Boolean, expected: Int) {
+    private fun TestScope.assertForegroundSelectionTracking(LazyLangWindowActive: Boolean, expected: Int) {
         val harness = Harness(
             scope = this,
-            selectionGestureAllowedAt = { SelectionBehaviorRouter.shouldTrackSelection(qTranslateWindowActive) },
+            selectionGestureAllowedAt = { SelectionBehaviorRouter.shouldTrackSelection(LazyLangWindowActive) },
             captureFactory = successCapture("word")
         )
         harness.set(InputRuntimeState(selectionCaptureEnabled = true))
         harness.listener.initialize()
 
-        // Both points overlap where a QTranslate window could be behind the foreground app.
+        // Both points overlap where a LazyLang window could be behind the foreground app.
         val backgroundBounds = java.awt.Rectangle(0, 0, 800, 600)
         val start = Point(100, 100)
         val end = Point(150, 150)
@@ -813,28 +813,28 @@ class MainGlobalKeyListenerTest {
     }
 
     @Test
-    fun `external app active tracks selection over a background QTranslate window`() = runTest {
-        assertForegroundSelectionTracking(qTranslateWindowActive = false, expected = 1)
+    fun `external app active tracks selection over a background LazyLang window`() = runTest {
+        assertForegroundSelectionTracking(LazyLangWindowActive = false, expected = 1)
     }
 
     @Test
-    fun `QTranslate main window active ignores selection`() = runTest {
-        assertForegroundSelectionTracking(qTranslateWindowActive = true, expected = 0)
+    fun `LazyLang main window active ignores selection`() = runTest {
+        assertForegroundSelectionTracking(LazyLangWindowActive = true, expected = 0)
     }
 
     @Test
-    fun `QTranslate child settings window active ignores selection`() = runTest {
-        assertForegroundSelectionTracking(qTranslateWindowActive = true, expected = 0)
+    fun `LazyLang child settings window active ignores selection`() = runTest {
+        assertForegroundSelectionTracking(LazyLangWindowActive = true, expected = 0)
     }
 
     @Test
-    fun `QTranslate hidden with external app active tracks selection`() = runTest {
-        assertForegroundSelectionTracking(qTranslateWindowActive = false, expected = 1)
+    fun `LazyLang hidden with external app active tracks selection`() = runTest {
+        assertForegroundSelectionTracking(LazyLangWindowActive = false, expected = 1)
     }
 
     @Test
-    fun `QTranslate minimized with external app active tracks selection`() = runTest {
-        assertForegroundSelectionTracking(qTranslateWindowActive = false, expected = 1)
+    fun `LazyLang minimized with external app active tracks selection`() = runTest {
+        assertForegroundSelectionTracking(LazyLangWindowActive = false, expected = 1)
     }
 
     @Test
@@ -1522,7 +1522,7 @@ class MainGlobalKeyListenerTest {
     // ---------------------------------------------------------------------------------------
     // Stale native registrations.
     //
-    // The platform can refuse to release a registration, leaving it installed after QTranslate
+    // The platform can refuse to release a registration, leaving it installed after LazyLang
     // stopped wanting it. Native identity must therefore be the accepted registration token, not
     // the action: these tests are the cases an action-keyed map got wrong.
     // ---------------------------------------------------------------------------------------

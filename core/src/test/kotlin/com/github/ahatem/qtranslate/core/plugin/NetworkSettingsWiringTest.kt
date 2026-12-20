@@ -54,7 +54,7 @@ class NetworkSettingsWiringTest {
             stored.toHttpClientConfig(proxyPassword = secrets.get(NetworkConfig.proxyPasswordKey))
         }
 
-    private fun tempDir() = Files.createTempDirectory("qtranslate-wiring-test").toFile()
+    private fun tempDir() = Files.createTempDirectory("lazylang-wiring-test").toFile()
 
     @Test
     fun `settings the user saved reach the client a plugin is handed`() {

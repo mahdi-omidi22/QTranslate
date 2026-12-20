@@ -34,7 +34,7 @@ import kotlin.test.assertTrue
 class OcrSettingsPanelTest {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val localizer by lazy {
-        LocalizationManager(Files.createTempDirectory("qtranslate-ocr-settings").toFile(), LanguageTomlParser(), SilentLogger)
+        LocalizationManager(Files.createTempDirectory("lazylang-ocr-settings").toFile(), LanguageTomlParser(), SilentLogger)
     }
 
     @AfterTest
@@ -103,7 +103,7 @@ class OcrSettingsPanelTest {
     private data class Fixture(val panel: OcrSettingsPanel, val store: SettingsStore)
 
     private fun fixture(onOpenServices: () -> Unit = {}): Fixture = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-ocr-settings-store").toFile()
+        val directory = Files.createTempDirectory("lazylang-ocr-settings-store").toFile()
         val repository = SettingsRepository(directory, Json { ignoreUnknownKeys = true }, SilentLogger)
         val preset = ServicePreset(
             id = "preset",

@@ -183,7 +183,7 @@ object BingLanguageMapper : LanguageMapper {
         "nb" -> LanguageCode.NORWEGIAN
         "pt-br", "pt-BR" -> LanguageCode.PORTUGUESE_BRAZIL
         "pt-pt", "pt-PT" -> LanguageCode.PORTUGUESE_PORTUGAL
-        // QTranslate exposes one Serbian choice.
+        // LazyLang exposes one Serbian choice.
         "sr-Cyrl", "sr-Latn" -> LanguageCode.SERBIAN
         else -> LanguageCode(providerCode)
     }

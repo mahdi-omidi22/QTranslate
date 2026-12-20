@@ -809,7 +809,7 @@ class ExtraOutputLifecycleTest {
             put(rewriter.key, rewriter)
         }
         val activeServices = ActiveServiceManager(MutableStateFlow(services), settings)
-        val directory = Files.createTempDirectory("qtranslate-extra-lifecycle").toFile()
+        val directory = Files.createTempDirectory("lazylang-extra-lifecycle").toFile()
         directories += directory
         val history = HistoryRepository(directory, SilentLogger, Json)
 

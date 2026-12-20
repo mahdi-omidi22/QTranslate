@@ -22,7 +22,7 @@ import kotlin.test.assertTrue
  */
 class ClipboardSnapshotsTest {
 
-    private val customFlavor = DataFlavor("application/x-qtranslate-test")
+    private val customFlavor = DataFlavor("application/x-lazylang-test")
 
     @Test
     fun `empty contents classify as empty`() {

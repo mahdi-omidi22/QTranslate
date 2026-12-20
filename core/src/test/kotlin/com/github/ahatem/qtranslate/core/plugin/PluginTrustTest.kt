@@ -48,7 +48,7 @@ class PluginTrustTest {
 
     @Test
     fun `assessment and manifest reading construct nothing even when the provider class is inside the jar`() {
-        val directory = Files.createTempDirectory("qtranslate-trust-inert").toFile()
+        val directory = Files.createTempDirectory("lazylang-trust-inert").toFile()
         try {
             val jar = writePluginJar(directory, "plugin.jar", "inert", RecordingPlugin::class.java)
             val loader = PluginLoader(SilentLogger, directory.resolve("cache"))
@@ -71,7 +71,7 @@ class PluginTrustTest {
 
     @Test
     fun `assessment fails closed on a file that is not a jar`() {
-        val directory = Files.createTempDirectory("qtranslate-trust-garbage").toFile()
+        val directory = Files.createTempDirectory("lazylang-trust-garbage").toFile()
         try {
             val broken = directory.resolve("broken.jar").apply { writeText("definitely not a zip archive") }
             val loader = PluginLoader(SilentLogger, directory.resolve("cache"))
@@ -89,7 +89,7 @@ class PluginTrustTest {
 
     @Test
     fun `approved loading constructs the provider exactly once from the snapshot`() {
-        val directory = Files.createTempDirectory("qtranslate-trust-once").toFile()
+        val directory = Files.createTempDirectory("lazylang-trust-once").toFile()
         try {
             val jar = writePluginJar(directory, "plugin.jar", "once", RecordingPlugin::class.java)
             val loader = PluginLoader(SilentLogger, directory.resolve("cache"))
@@ -108,7 +108,7 @@ class PluginTrustTest {
 
     @Test
     fun `approval does not survive a change to the assessed bytes`() {
-        val directory = Files.createTempDirectory("qtranslate-trust-bytes").toFile()
+        val directory = Files.createTempDirectory("lazylang-trust-bytes").toFile()
         try {
             val jar = writePluginJar(directory, "plugin.jar", "bound", RecordingPlugin::class.java)
             val loader = PluginLoader(SilentLogger, directory.resolve("cache"))
@@ -134,7 +134,7 @@ class PluginTrustTest {
 
     @Test
     fun `a first-seen external plugin is trusted on first use, constructed, and enabled`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-trust-first-seen").toFile()
+        val directory = Files.createTempDirectory("lazylang-trust-first-seen").toFile()
         try {
             val stores = Stores(directory)
             val jar = writePluginJar(directory.resolve("plugins"), "plugin.jar", "first-seen", RecordingPlugin::class.java)
@@ -153,7 +153,7 @@ class PluginTrustTest {
 
     @Test
     fun `a previously approved unchanged plugin loads and enables again`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-trust-approved").toFile()
+        val directory = Files.createTempDirectory("lazylang-trust-approved").toFile()
         try {
             val stores = Stores(directory)
             val jar = writePluginJar(directory.resolve("plugins"), "plugin.jar", "approved", RecordingPlugin::class.java)
@@ -170,7 +170,7 @@ class PluginTrustTest {
 
     @Test
     fun `changed bytes for an approved plugin pause before any construction`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-trust-changed").toFile()
+        val directory = Files.createTempDirectory("lazylang-trust-changed").toFile()
         try {
             val stores = Stores(directory)
             val plugins = directory.resolve("plugins")
@@ -195,7 +195,7 @@ class PluginTrustTest {
 
     @Test
     fun `a paused modification is still detected after a restart`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-trust-restart").toFile()
+        val directory = Files.createTempDirectory("lazylang-trust-restart").toFile()
         try {
             val stores = Stores(directory)
             val plugins = directory.resolve("plugins")
@@ -226,7 +226,7 @@ class PluginTrustTest {
 
     @Test
     fun `a clean install resolution wipes the plugin's data`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-trust-clean").toFile()
+        val directory = Files.createTempDirectory("lazylang-trust-clean").toFile()
         try {
             val stores = Stores(directory)
             val plugins = directory.resolve("plugins")
@@ -252,7 +252,7 @@ class PluginTrustTest {
 
     @Test
     fun `a disabled plugin is constructed but never enabled`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-trust-disabled").toFile()
+        val directory = Files.createTempDirectory("lazylang-trust-disabled").toFile()
         try {
             val stores = Stores(directory)
             writePluginJar(directory.resolve("plugins"), "plugin.jar", "kept-off", RecordingPlugin::class.java)
@@ -276,7 +276,7 @@ class PluginTrustTest {
 
     @Test
     fun `duplicate ids in one folder are rejected without construction`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-trust-dup").toFile()
+        val directory = Files.createTempDirectory("lazylang-trust-dup").toFile()
         try {
             val stores = Stores(directory)
             val plugins = directory.resolve("plugins")
@@ -297,7 +297,7 @@ class PluginTrustTest {
 
     @Test
     fun `a bundled plugin loads with its origin reported`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-trust-bundled").toFile()
+        val directory = Files.createTempDirectory("lazylang-trust-bundled").toFile()
         try {
             val stores = Stores(directory)
             val installationRoot = directory.resolve("distribution")
@@ -319,7 +319,7 @@ class PluginTrustTest {
 
     @Test
     fun `installation constructs from the approved bytes and copies them verbatim`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-trust-install").toFile()
+        val directory = Files.createTempDirectory("lazylang-trust-install").toFile()
         try {
             val stores = Stores(directory)
             val source = writePluginJar(directory.resolve("incoming"), "plugin.jar", "installed", RecordingPlugin::class.java)
@@ -343,7 +343,7 @@ class PluginTrustTest {
 
     @Test
     fun `installation refuses a duplicate plugin id and a filename collision`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-trust-install-dup").toFile()
+        val directory = Files.createTempDirectory("lazylang-trust-install-dup").toFile()
         try {
             val stores = Stores(directory)
             val incoming = directory.resolve("incoming")
@@ -363,7 +363,7 @@ class PluginTrustTest {
 
     @Test
     fun `installation fails closed when the provider cannot be constructed`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-trust-install-explode").toFile()
+        val directory = Files.createTempDirectory("lazylang-trust-install-explode").toFile()
         try {
             val stores = Stores(directory)
             val source = writePluginJar(directory.resolve("incoming"), "plugin.jar", "explodes", ExplodingPlugin::class.java)
@@ -383,7 +383,7 @@ class PluginTrustTest {
 
     @Test
     fun `uninstall removes the instance and releases its loader and snapshot`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-trust-uninstall").toFile()
+        val directory = Files.createTempDirectory("lazylang-trust-uninstall").toFile()
         try {
             val stores = Stores(directory)
             writePluginJar(directory.resolve("plugins"), "plugin.jar", "uninstalled", RecordingPlugin::class.java)
@@ -403,7 +403,7 @@ class PluginTrustTest {
 
     @Test
     fun `uninstalling a paused modification discards the assessment without constructing it`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-trust-uninstall-pending").toFile()
+        val directory = Files.createTempDirectory("lazylang-trust-uninstall-pending").toFile()
         try {
             val stores = Stores(directory)
             val plugins = directory.resolve("plugins")
@@ -430,7 +430,7 @@ class PluginTrustTest {
 
     @Test
     fun `a failed resolution keeps the pending row and the older baseline`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-trust-resolve-fail").toFile()
+        val directory = Files.createTempDirectory("lazylang-trust-resolve-fail").toFile()
         try {
             val stores = Stores(directory)
             val plugins = directory.resolve("plugins")
@@ -470,7 +470,7 @@ class PluginTrustTest {
 
     @Test
     fun `stale snapshots from a crashed run are swept at startup`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-trust-sweep").toFile()
+        val directory = Files.createTempDirectory("lazylang-trust-sweep").toFile()
         try {
             val stores = Stores(directory)
             val snapshots = directory.resolve("plugin-snapshots").apply { mkdirs() }
@@ -488,7 +488,7 @@ class PluginTrustTest {
 
     @Test
     fun `installation refuses a symlinked destination`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-trust-symlink").toFile()
+        val directory = Files.createTempDirectory("lazylang-trust-symlink").toFile()
         try {
             val stores = Stores(directory)
             val plugins = directory.resolve("plugins").apply { mkdirs() }

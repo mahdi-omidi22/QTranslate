@@ -73,7 +73,7 @@ class RealConfigMigrationTest {
         // reverting to 100%, is exactly the kind of loss that reads as the app being broken.
         assertEquals("ar-SA", migrated.interfaceLanguage)
         assertEquals(125, migrated.uiScale)
-        assertEquals("custom:qtranslate_light", migrated.themeId)
+        assertEquals("custom:lazylang_light", migrated.themeId)
         assertEquals("ru", migrated.preferredTargetLanguage)
         assertEquals("en", migrated.preferredSourceLanguage)
         assertEquals(686, migrated.mainWindowSize?.width)
@@ -168,7 +168,7 @@ class RealConfigMigrationTest {
             "activeServicePresetId":"72ea1742-e544-4dfb-890b-bd94a9ec406e",
             "interfaceLanguage":"ar-SA","preferredTargetLanguage":"ru","preferredSourceLanguage":"en",
             "mainWindowSize":{"width":686,"height":559},"mainWindowPosition":{"x":1077,"y":464},
-            "uiScale":125,"themeId":"custom:qtranslate_light"}
+            "uiScale":125,"themeId":"custom:lazylang_light"}
         """.trimIndent().replace("\n", "")
 
         /** An older install left at config version 2, still on Google Translate. */

@@ -1,6 +1,6 @@
 # Screen OCR and the OCR Workspace
 
-QTranslate has one OCR pipeline with several ways in. Every workflow chooses a provider through
+LazyLang has one OCR pipeline with several ways in. Every workflow chooses a provider through
 the normal service-preset system and uses the same OCR extraction and text-preprocessing code.
 Workflows differ only in where the image comes from and what happens to the text.
 
@@ -59,7 +59,7 @@ Every workflow can also be bound in **Settings → Keyboard & Hotkeys**:
 - Screen OCR — Copy Image
 
 Only Screen OCR — Default has a key out of the box (`Ctrl+I`, or `Ctrl+Shift+O` in the Modern
-preset). The others ship unassigned so QTranslate does not take system-wide key combinations from
+preset). The others ship unassigned so LazyLang does not take system-wide key combinations from
 other programs.
 
 Capture-only shortcuts fire only while the selection overlay is open and are never installed

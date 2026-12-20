@@ -12,6 +12,7 @@ import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
 import io.ktor.client.request.header
+import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerializationException
@@ -36,8 +37,8 @@ import kotlinx.serialization.SerializationException
  * }
  * ```
  *
- * @property repoOwner  GitHub repository owner (e.g. `"ahatem"`).
- * @property repoName   GitHub repository name (e.g. `"qtranslate"`).
+ * @property repoOwner  GitHub repository owner (e.g. `"mahdi-omidi22"`).
+ * @property repoName   GitHub repository name (e.g. `"QTranslate"`).
  * @property httpClient Shared Ktor [HttpClient] with JSON content negotiation configured.
  *   Must have [kotlinx.serialization] support installed.
  * @property logger     Logger scoped to this component.
@@ -66,7 +67,7 @@ class Updater(
     suspend fun checkForUpdate(currentVersion: String): Result<UpdateCheckResult, UpdaterError> =
         withContext(Dispatchers.IO) {
             fetchRelease().map { info ->
-                if (info.isNewerThan(currentVersion)) {
+                if (info != null && info.isNewerThan(currentVersion)) {
                     logger.info("Update available: ${info.versionTag} (current: $currentVersion)")
                     UpdateCheckResult.UpdateAvailable(info)
                 } else {
@@ -103,22 +104,30 @@ class Updater(
         return response.assets.first { it.name == chosen }.downloadUrl
     }
 
-    private suspend fun fetchRelease(): Result<VersionInfo, UpdaterError> =
+    private suspend fun fetchRelease(): Result<VersionInfo?, UpdaterError> =
         try {
-            val response: GitHubReleaseResponse = httpClient.get(releasesUrl) {
+            val release = httpClient.get(releasesUrl) {
                 header("Accept", "application/vnd.github+json")
                 header("X-GitHub-Api-Version", "2022-11-28")
-            }.body()
-
-            Ok(
-                VersionInfo(
-                    versionTag   = response.tagName,
-                    releaseName  = response.name,
-                    releaseNotes = response.releaseNotes,
-                    downloadUrl  = downloadUrlFor(response),
-                    releaseUrl   = response.htmlUrl.takeIf { it.isNotBlank() }
+            }
+            // GitHub returns 404 before the first published, non-prerelease build.
+            if (release.status == HttpStatusCode.NotFound) {
+                logger.info("No published release at $repoOwner/$repoName")
+                Ok(null)
+            } else if (release.status != HttpStatusCode.OK) {
+                Err(UpdaterError.NetworkError("GitHub release check returned HTTP ${release.status.value}"))
+            } else {
+                val response: GitHubReleaseResponse = release.body()
+                Ok(
+                    VersionInfo(
+                        versionTag   = response.tagName,
+                        releaseName  = response.name,
+                        releaseNotes = response.releaseNotes,
+                        downloadUrl  = downloadUrlFor(response),
+                        releaseUrl   = response.htmlUrl.takeIf { it.isNotBlank() }
+                    )
                 )
-            )
+            }
         } catch (e: io.ktor.serialization.JsonConvertException) {
             logger.error("Failed to parse GitHub release response: ${e::class.simpleName}")
             Err(UpdaterError.ParseError("Could not parse release data: ${e.message}", e))

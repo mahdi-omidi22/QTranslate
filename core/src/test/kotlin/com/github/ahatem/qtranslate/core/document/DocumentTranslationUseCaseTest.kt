@@ -48,7 +48,7 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 
 class DocumentTranslationUseCaseTest {
-    private val directory = Files.createTempDirectory("qtranslate-document-test").toFile()
+    private val directory = Files.createTempDirectory("lazylang-document-test").toFile()
 
     @AfterTest
     fun cleanUp() {
@@ -315,7 +315,7 @@ class DocumentTranslationUseCaseTest {
 
         assertEquals("First\nSecond", input.readText())
         assertEquals("previous", output.readText())
-        assertTrue(directory.listFiles().orEmpty().none { it.name.startsWith(".qtranslate-") })
+        assertTrue(directory.listFiles().orEmpty().none { it.name.startsWith(".lazylang-") })
     }
 
     private fun request(input: File, output: File) = DocumentTranslationRequest(

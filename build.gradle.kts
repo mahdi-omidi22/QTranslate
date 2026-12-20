@@ -47,7 +47,7 @@ evaluationDependsOn(":app")
 evaluationDependsOn(":ui-swing")
 val appProject = project(":app")
 val appArchive = appProject.tasks.named<AbstractArchiveTask>("shadowJar")
-val appArchiveFile = appProject.layout.buildDirectory.file("libs/QTranslate.jar")
+val appArchiveFile = appProject.layout.buildDirectory.file("libs/LazyLang.jar")
 
 val bundledPlugins = subprojects
     .filter { it.path.startsWith(":plugins:") && it.name != "common" }
@@ -153,15 +153,15 @@ tasks.register<JavaExec>("captureScreenshots") {
 
 fun Zip.configurePortableBundle(plugins: List<BundledPlugin>) {
     group = "distribution"
-    description = "Builds the portable QTranslate distribution."
+    description = "Builds the portable LazyLang distribution."
     dependsOn(appArchive)
     dependsOn("generatePortablePluginInventory")
     dependsOn("generatePortableMarker")
     dependsOn(plugins.map { "${it.projectPath}:jar" })
     destinationDirectory.set(releaseOutputDirectory)
-    archiveFileName.set("QTranslate-${releaseVersion.get()}.zip")
+    archiveFileName.set("LazyLang-${releaseVersion.get()}.zip")
 
-    into("QTranslate") {
+    into("LazyLang") {
         from(portablePluginInventoryFile)
         // What makes this a portable distribution rather than merely an extractable one: with the
         // marker present the app keeps its data here and the folder stays self-contained when moved.
@@ -169,7 +169,7 @@ fun Zip.configurePortableBundle(plugins: List<BundledPlugin>) {
         // image is the installer's payload — see .github/scripts/package-windows.ps1.
         from(generatePortableMarker)
         from(appArchiveFile) {
-            rename { "QTranslate.jar" }
+            rename { "LazyLang.jar" }
         }
         from(rootProject.file("languages")) {
             into("languages")
@@ -209,7 +209,7 @@ val assembleAppOnly by tasks.registering(Copy::class) {
     dependsOn(validateReleaseVersion)
     into(releaseOutputDirectory)
     from(appArchiveFile)
-    rename("QTranslate.jar", "QTranslate-App-${releaseVersion.get()}.jar")
+    rename("LazyLang.jar", "LazyLang-App-${releaseVersion.get()}.jar")
 }
 
 val assemblePortable by tasks.registering(Zip::class) {
@@ -245,7 +245,7 @@ tasks.register<ValidateReleaseClassVersionsTask>("validatePortableClassVersions"
     description = "Checks every class in the assembled portable ZIP against Java 17."
     dependsOn(assemblePortable)
     mustRunAfter(assembleAppOnly, assembleIndividualPlugins)
-    artifacts.from(releaseOutputDirectory.map { it.file("QTranslate-${releaseVersion.get()}.zip") })
+    artifacts.from(releaseOutputDirectory.map { it.file("LazyLang-${releaseVersion.get()}.zip") })
     maximumMajor.set(61)
 }
 
@@ -254,7 +254,7 @@ tasks.register<ValidateReleaseClassVersionsTask>("validateAppOnlyClassVersions")
     description = "Checks the assembled app-only JAR against Java 17."
     dependsOn(assembleAppOnly)
     mustRunAfter(assemblePortable, assembleIndividualPlugins)
-    artifacts.from(releaseOutputDirectory.map { it.file("QTranslate-App-${releaseVersion.get()}.jar") })
+    artifacts.from(releaseOutputDirectory.map { it.file("LazyLang-App-${releaseVersion.get()}.jar") })
     maximumMajor.set(61)
 }
 
@@ -273,8 +273,8 @@ val releaseMetadata = linkedMapOf(
     "schemaVersion" to 1,
     "appVersion" to releaseVersion.get(),
     "variants" to listOf(
-        mapOf("id" to "app-only", "file" to "QTranslate-App-${releaseVersion.get()}.jar", "plugins" to emptyList<String>()),
-        mapOf("id" to "portable", "file" to "QTranslate-${releaseVersion.get()}.zip", "plugins" to bundledPlugins.map { it.id }),
+        mapOf("id" to "app-only", "file" to "LazyLang-App-${releaseVersion.get()}.jar", "plugins" to emptyList<String>()),
+        mapOf("id" to "portable", "file" to "LazyLang-${releaseVersion.get()}.zip", "plugins" to bundledPlugins.map { it.id }),
     ),
     "plugins" to bundledPlugins.map { plugin ->
         linkedMapOf(
@@ -297,8 +297,8 @@ val generateReleaseMetadata by tasks.registering(GenerateReleaseMetadataTask::cl
     artifactFiles.from(
         releaseOutputDirectory.map { directory ->
             buildList {
-                add(directory.file("QTranslate-App-${releaseVersion.get()}.jar"))
-                add(directory.file("QTranslate-${releaseVersion.get()}.zip"))
+                add(directory.file("LazyLang-App-${releaseVersion.get()}.jar"))
+                add(directory.file("LazyLang-${releaseVersion.get()}.zip"))
                 bundledPlugins.forEach { add(directory.file("plugins/${it.releaseFileName}")) }
             }
         },
@@ -310,8 +310,8 @@ val validateReleaseSizes by tasks.registering(ValidateReleaseSizesTask::class) {
     group = "verification"
     description = "Reports release sizes and fails when portable artifacts exceed their budgets."
     dependsOn(assembleAppOnly, assemblePortable)
-    appArtifact.set(releaseOutputDirectory.map { it.file("QTranslate-App-${releaseVersion.get()}.jar") })
-    portableArtifact.set(releaseOutputDirectory.map { it.file("QTranslate-${releaseVersion.get()}.zip") })
+    appArtifact.set(releaseOutputDirectory.map { it.file("LazyLang-App-${releaseVersion.get()}.jar") })
+    portableArtifact.set(releaseOutputDirectory.map { it.file("LazyLang-${releaseVersion.get()}.zip") })
     // Raised for the bundled Inter typeface (P10-C2), a deliberate ~1.4 MiB of packaged product
     // functionality rather than accidental bloat. Budgets stay tight enough to catch a real
     // regression on top of it.

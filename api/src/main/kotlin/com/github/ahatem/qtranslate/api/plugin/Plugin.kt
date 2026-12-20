@@ -51,7 +51,7 @@ public sealed class PluginSettings {
 }
 
 /**
- * The main entry point for a QTranslate plugin, defining its complete lifecycle.
+ * The main entry point for a LazyLang plugin, defining its complete lifecycle.
  *
  * Implement this interface to create a plugin, specifying your settings class as
  * the generic type `S`:

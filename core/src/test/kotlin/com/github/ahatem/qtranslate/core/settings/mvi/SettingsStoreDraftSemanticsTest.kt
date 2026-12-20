@@ -343,7 +343,7 @@ class SettingsStoreDraftSemanticsTest {
         store.events.filterIsInstance<SettingsEvent.ShowMessage>().first()
 
     private suspend fun store(config: Configuration): SettingsStore {
-        val directory = Files.createTempDirectory("qtranslate-settings-draft").toFile()
+        val directory = Files.createTempDirectory("lazylang-settings-draft").toFile()
         directories += directory
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         scopes += scope

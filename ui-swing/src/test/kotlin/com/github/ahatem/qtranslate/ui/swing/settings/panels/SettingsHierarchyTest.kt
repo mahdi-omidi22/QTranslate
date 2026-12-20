@@ -86,7 +86,7 @@ class SettingsHierarchyTest {
     private fun builtPages(): List<Pair<String, JPanel>> {
         val store = fixture.store(Configuration.FRESH_INSTALL)
         val scope = fixture.newScope()
-        val themeManager = ThemeManager(Files.createTempDirectory("qtranslate-hierarchy-theme").toFile(), SilentLogger)
+        val themeManager = ThemeManager(Files.createTempDirectory("lazylang-hierarchy-theme").toFile(), SilentLogger)
         return onEdt {
             listOf(
                 "Popups" to PopupsPanel(store, localizer),

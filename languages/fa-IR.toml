@@ -105,7 +105,7 @@ how_to_use = "نحوه استفاده"
 contact_us = "تماس با ما"
 auto_check_for_updates = "بررسی خودکار به‌روزرسانی‌ها"
 check_for_updates = "بررسی به‌روزرسانی‌ها"
-about_qtranslate = "درباره QTranslate"
+about_lazylang = "درباره LazyLang"
 exit = "خروج"
 
 [document_translation]
@@ -141,7 +141,7 @@ error_detail_copied = "کپی شد!"
 # SYSTEM TRAY MENU
 # ===================================================================
 [system_tray_menu]
-show_application = "نمایش QTranslate"
+show_application = "نمایش LazyLang"
 recognize_text = "تشخیص متن (OCR)"
 dictionary = "فرهنگ لغت"
 image_search = "جستجوی تصویر"
@@ -195,7 +195,7 @@ selection_behavior_off = "خاموش"
 selection_behavior_icon = "نمایش آیکون ترجمه"
 selection_behavior_translate = "ترجمه فوری"
 selection_behavior_read = "ترجمه و خواندن با صدای بلند"
-selection_behavior_hint = "تعیین کنید پس از انتخاب متن با ماوس در برنامه‌های دیگر، QTranslate چه واکنشی نشان دهد."
+selection_behavior_hint = "تعیین کنید پس از انتخاب متن با ماوس در برنامه‌های دیگر، LazyLang چه واکنشی نشان دهد."
 selection_read_aloud = "خواندن با صدای بلند"
 selection_read_original = "متن اصلی"
 history_group = "تاریخچه"
@@ -233,7 +233,7 @@ translation_incomplete = "%s%% ترجمه شده، %s عبارت هنوز انگ
 theme_group = "پوسته"
 theme_label = "پوسته:"
 icon_set = "مجموعه آیکون:"
-icon_set_hint = "انتخاب مجموعه آیکون‌های رابط کاربری. اگر یک مجموعه آیکون خاصی را نداشته باشد، به آیکون‌های پیش‌فرض Lucide سوئیچ می‌کند. برای اعمال آیکون‌ها در بخش‌های در حال اجرا، QTranslate را مجدداً راه‌اندازی کنید."
+icon_set_hint = "انتخاب مجموعه آیکون‌های رابط کاربری. اگر یک مجموعه آیکون خاصی را نداشته باشد، به آیکون‌های پیش‌فرض Lucide سوئیچ می‌کند. برای اعمال آیکون‌ها در بخش‌های در حال اجرا، LazyLang را مجدداً راه‌اندازی کنید."
 theme_sync_os = "هماهنگ با سیستم‌عامل (پیروی از حالت روشن/تیره سیستم)"
 theme_group_light = "پوسته‌های روشن"
 theme_group_dark = "پوسته‌های تیره"
@@ -332,7 +332,7 @@ tip_accept_update = "نگه داشتن داده‌های موجود و فعال�
 tip_clean_install = "پاک کردن تمام داده‌های افزونه پیش از فعال‌سازی مجدد"
 # Dialogs
 install_dialog_title = "انتخاب فایل JAR افزونه"
-install_dialog_filter = "افزونه QTranslate (*.jar)"
+install_dialog_filter = "افزونه LazyLang (*.jar)"
 install_success_title = "افزونه نصب شد"
 install_success_msg = "افزونه با موفقیت نصب شد."
 install_fail_title = "نصب ناموفق بود"
@@ -600,10 +600,10 @@ test_nothing_to_check = "موردی برای بررسی وجود ندارد"
 # OTHER DIALOGS
 # ===================================================================
 [about_dialog]
-title = "درباره QTranslate"
-description = "نسخه اصلی QTranslate رها شده بود. این یک بازنویسی کامل است — همان ایده، اما مبتنی بر افزونه تا برنامه هرگز منسوخ نشود."
+title = "درباره LazyLang"
+description = "LazyLang — مترجم دسکتاپ با پشتیبانی از افزونه‌ها"
 support_button = "حمایت از این پروژه ♥"
-donation_nudge = "شما با QTranslate ترجمه‌های زیادی انجام داده‌اید! اگر آن را مفید می‌دانید، حمایت از پروژه را در نظر بگیرید (درباره ← حمایت ♥)"
+donation_nudge = "شما با LazyLang ترجمه‌های زیادی انجام داده‌اید! اگر آن را مفید می‌دانید، حمایت از پروژه را در نظر بگیرید (درباره ← حمایت ♥)"
 
 [history_dialog]
 title = "تاریخچه ترجمه"
@@ -645,7 +645,7 @@ manage_presets = "مدیریت پیش‌تنظیم‌ها..."
 
 [update_dialog]
 title = "به‌روزرسانی موجود است"
-header = "نسخه جدیدی از QTranslate در دسترس است!"
+header = "نسخه جدیدی از LazyLang در دسترس است!"
 # %1$s = new version number, %2$s = current version number
 details_format = "نسخه %s اکنون در دسترس است (نسخه شما %s است). آیا می‌خواهید به‌روزرسانی کنید؟"
 skip_button = "رد کردن این نسخه"
@@ -657,7 +657,7 @@ view_on_github_button = "مشاهده در گیت‌هاب"
 # CLOSE DIALOG
 # ===================================================================
 [close_dialog]
-title = "بستن QTranslate"
+title = "بستن LazyLang"
 message = "می‌خواهید چه کاری انجام دهید؟"
 minimize_to_tray = "کوچک کردن به سینی سیستم"
 exit = "خروج"
@@ -854,7 +854,7 @@ per_host_connections = "به یک سرویس در هر لحظه:"
 total_connections = "در مجموع:"
 connections_hint = "باز کردن اتصالات زیاد به یک سرویس سرعت را افزایش نمی‌دهد و ممکن است شما را محدود کند. این حد تقریبی است."
 applies_group = "اعمال تغییرات"
-applies_hint = "تنظیمات شبکه برای درخواست‌هایی اعمال می‌شود که پس از ذخیره ارسال شوند. اگر سرویسی همچنان از تنظیمات قدیمی استفاده می‌کند، QTranslate را مجدداً راه‌اندازی کنید."
+applies_hint = "تنظیمات شبکه برای درخواست‌هایی اعمال می‌شود که پس از ذخیره ارسال شوند. اگر سرویسی همچنان از تنظیمات قدیمی استفاده می‌کند، LazyLang را مجدداً راه‌اندازی کنید."
 
 [settings_ocr]
 workflow_group = "گردش کار"

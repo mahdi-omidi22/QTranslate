@@ -68,6 +68,6 @@ class PluginHttpConfigTest {
 
     private companion object {
         val json = Json { ignoreUnknownKeys = true; isLenient = true }
-        fun tempDir() = Files.createTempDirectory("qtranslate-http-config-test").toFile()
+        fun tempDir() = Files.createTempDirectory("lazylang-http-config-test").toFile()
     }
 }

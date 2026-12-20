@@ -12,7 +12,7 @@ import javax.swing.LayoutFocusTraversalPolicy
  * Applied to read-only selectable text: it has to be able to take focus so the keyboard shortcut
  * for copy reaches it, but it is not somewhere a reader tabs to.
  */
-const val SKIP_FOCUS_TRAVERSAL_PROPERTY = "qtranslate.skipFocusTraversal"
+const val SKIP_FOCUS_TRAVERSAL_PROPERTY = "lazylang.skipFocusTraversal"
 
 /** Marks this component as skipped by the ordinary Tab cycle. See [SKIP_FOCUS_TRAVERSAL_PROPERTY]. */
 internal fun JComponent.skipFocusTraversal() {

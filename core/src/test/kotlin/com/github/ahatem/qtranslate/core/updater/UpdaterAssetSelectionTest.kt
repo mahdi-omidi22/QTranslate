@@ -39,32 +39,39 @@ class UpdaterAssetSelectionTest {
     private fun releaseJson(tag: String = "v9.9.9") = """
         {
           "tag_name": "$tag",
-          "name": "QTranslate 9.9.9",
+          "name": "LazyLang 9.9.9",
           "body": "notes",
-          "html_url": "https://github.com/ahatem/QTranslate/releases/tag/$tag",
+          "html_url": "https://github.com/mahdi-omidi22/QTranslate/releases/tag/$tag",
           "assets": [
             {"name": "ai-plugin-2.0.0.jar", "browser_download_url": "https://example.invalid/ai-plugin-2.0.0.jar"},
             {"name": "bing-services-1.0.0.jar", "browser_download_url": "https://example.invalid/bing-services-1.0.0.jar"},
-            {"name": "QTranslate-9.9.9-windows-x64.zip", "browser_download_url": "https://example.invalid/QTranslate-9.9.9-windows-x64.zip"},
-            {"name": "QTranslate-9.9.9.zip", "browser_download_url": "https://example.invalid/QTranslate-9.9.9.zip"},
-            {"name": "QTranslate-App-9.9.9.jar", "browser_download_url": "https://example.invalid/QTranslate-App-9.9.9.jar"},
+            {"name": "LazyLang-9.9.9-windows-x64.zip", "browser_download_url": "https://example.invalid/LazyLang-9.9.9-windows-x64.zip"},
+            {"name": "LazyLang-9.9.9.zip", "browser_download_url": "https://example.invalid/LazyLang-9.9.9.zip"},
+            {"name": "LazyLang-App-9.9.9.jar", "browser_download_url": "https://example.invalid/LazyLang-App-9.9.9.jar"},
             {"name": "SHA256SUMS.txt", "browser_download_url": "https://example.invalid/SHA256SUMS.txt"}
           ]
         }
     """.trimIndent()
 
-    private fun updaterReturning(body: String): Updater {
-        val engine = MockEngine {
+    @Test
+    fun `a fork without a published release has no update to offer`() = runTest {
+        val result = updaterReturning("{}", HttpStatusCode.NotFound).checkForUpdate("1.5.0")
+        assertTrue(result.get() is UpdateCheckResult.AlreadyUpToDate)
+    }
+
+    private fun updaterReturning(body: String, status: HttpStatusCode = HttpStatusCode.OK): Updater {
+        val engine = MockEngine { request ->
+            assertTrue(request.url.toString() == "https://api.github.com/repos/mahdi-omidi22/QTranslate/releases/latest")
             respond(
                 content = body,
-                status = HttpStatusCode.OK,
+                status = status,
                 headers = headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString())
             )
         }
         val client = HttpClient(engine) {
             install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true; isLenient = true }) }
         }
-        return Updater("ahatem", "qtranslate", client, silentLogger)
+        return Updater("mahdi-omidi22", "QTranslate", client, silentLogger)
     }
 
     @Test
@@ -78,7 +85,7 @@ class UpdaterAssetSelectionTest {
         // Windows or not, it must be one of the application archives. Asserted as a property
         // because the platform decides which, and CI is not Windows.
         assertTrue(
-            url.endsWith("QTranslate-9.9.9-windows-x64.zip") || url.endsWith("QTranslate-9.9.9.zip"),
+            url.endsWith("LazyLang-9.9.9-windows-x64.zip") || url.endsWith("LazyLang-9.9.9.zip"),
             "Offered '$url', which is not the application"
         )
         assertTrue("plugin" !in url && "services" !in url, "Offered a plugin: $url")
@@ -89,9 +96,9 @@ class UpdaterAssetSelectionTest {
         val pluginsOnly = """
             {
               "tag_name": "v9.9.9",
-              "name": "QTranslate 9.9.9",
+              "name": "LazyLang 9.9.9",
               "body": "notes",
-              "html_url": "https://github.com/ahatem/QTranslate/releases/tag/v9.9.9",
+              "html_url": "https://github.com/mahdi-omidi22/QTranslate/releases/tag/v9.9.9",
               "assets": [
                 {"name": "ai-plugin-2.0.0.jar", "browser_download_url": "https://example.invalid/ai-plugin-2.0.0.jar"}
               ]
@@ -103,7 +110,7 @@ class UpdaterAssetSelectionTest {
         val available = result.get() as UpdateCheckResult.UpdateAvailable
         // The page, so a person can choose, rather than the one plugin that happens to be there.
         assertTrue(
-            available.info.downloadUrl == "https://github.com/ahatem/QTranslate/releases/tag/v9.9.9",
+            available.info.downloadUrl == "https://github.com/mahdi-omidi22/QTranslate/releases/tag/v9.9.9",
             "Expected the release page, got ${available.info.downloadUrl}"
         )
     }

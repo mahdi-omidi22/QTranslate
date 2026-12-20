@@ -36,7 +36,7 @@ class PluginDiagnosticsPrivacyTest {
 
     @Test
     fun `provider lifecycle exceptions never reach the log`() = runBlocking {
-        val directory = tempDirectory("qtranslate-diag-lifecycle")
+        val directory = tempDirectory("lazylang-diag-lifecycle")
         val logger = CapturingLogger()
         val manager = managerFor(directory, logger)
         writePluginJar(directory.resolve("plugins"), "sentinel-enable.jar", "sentinel-enable", SentinelEnableFailurePlugin::class.java)
@@ -54,7 +54,7 @@ class PluginDiagnosticsPrivacyTest {
 
     @Test
     fun `provider initialization and final teardown exceptions never reach the log`() = runBlocking {
-        val directory = tempDirectory("qtranslate-diag-init")
+        val directory = tempDirectory("lazylang-diag-init")
         val logger = CapturingLogger()
         val manager = managerFor(directory, logger)
         writePluginJar(directory.resolve("plugins"), "sentinel-init.jar", "sentinel-init", SentinelInitializeFailurePlugin::class.java)
@@ -72,7 +72,7 @@ class PluginDiagnosticsPrivacyTest {
 
     @Test
     fun `provider constructor exceptions never reach the install log`() = runBlocking {
-        val directory = tempDirectory("qtranslate-diag-install")
+        val directory = tempDirectory("lazylang-diag-install")
         val logger = CapturingLogger()
         val manager = managerFor(directory, logger)
         val source = writePluginJar(

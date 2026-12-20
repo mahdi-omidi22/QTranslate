@@ -57,7 +57,7 @@ class ServicesPanelTranslatorSetTest {
     private val scopes = mutableListOf<CoroutineScope>()
 
     private val localizer by lazy {
-        LocalizationManager(Files.createTempDirectory("qtranslate-services-test").toFile(), LanguageTomlParser(), SilentLogger)
+        LocalizationManager(Files.createTempDirectory("lazylang-services-test").toFile(), LanguageTomlParser(), SilentLogger)
     }
 
     @AfterTest
@@ -102,7 +102,7 @@ class ServicesPanelTranslatorSetTest {
     private class Page(val store: SettingsStore, val panel: ServicesPanel)
 
     private fun page(config: Configuration, installed: Map<String, Service>): Page = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-services-store").toFile()
+        val directory = Files.createTempDirectory("lazylang-services-store").toFile()
         val repository = SettingsRepository(directory, Json { ignoreUnknownKeys = true }, SilentLogger)
         repository.updateConfiguration(config)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)

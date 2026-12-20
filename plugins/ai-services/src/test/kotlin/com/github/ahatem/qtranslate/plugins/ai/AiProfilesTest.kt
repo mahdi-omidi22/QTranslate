@@ -21,7 +21,7 @@ class AiProfilesTest {
         baseUrl: String = "https://openrouter.ai/api/v1",
         apiKey: String = "sk-test",
         model: String = "openrouter/free",
-        customHeaders: String = """{"X-Title": "QTranslate"}""",
+        customHeaders: String = """{"X-Title": "LazyLang"}""",
         preset: String = "openrouter",
         temperature: Double = 0.3,
         maxTokens: Int = 4096

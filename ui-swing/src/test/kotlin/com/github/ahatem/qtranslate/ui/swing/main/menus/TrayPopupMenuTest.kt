@@ -135,7 +135,7 @@ class TrayPopupMenuTest {
     ) = TrayMenuPopup(
         actions = actions,
         strings = TrayMenuStrings(
-            showApplication = "Show QTranslate",
+            showApplication = "Show LazyLang",
             dictionary = "Dictionary",
             imageSearch = "Image Search",
             textRecognition = "Recognize Text (OCR)",

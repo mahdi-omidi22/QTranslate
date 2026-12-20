@@ -156,7 +156,7 @@ jobs:
       - name: Upload ${{ matrix.variant }}
         uses: actions/upload-artifact@v7
         with:
-          name: qtranslate-${{ matrix.variant }}
+          name: lazylang-${{ matrix.variant }}
           path: build/release/
           if-no-files-found: error
           retention-days: 7
@@ -175,7 +175,7 @@ jobs:
       - name: Download assembled portable candidate
         uses: actions/download-artifact@v8
         with:
-          name: qtranslate-portable
+          name: lazylang-portable
           path: candidate
 
       - name: Set up Java ${{ matrix.java }}
@@ -186,14 +186,14 @@ jobs:
 
       - name: Check extracted portable candidate
         run: |
-          archive=(candidate/QTranslate-*.zip)
+          archive=(candidate/LazyLang-*.zip)
           test "${#archive[@]}" -eq 1
           candidate_dir="$(mktemp -d)"
           unzip -q "${archive[0]}" -d "$candidate_dir"
-          test -f "$candidate_dir/QTranslate/portable-plugin-ids.txt"
-          timeout 120s java -Djava.awt.headless=true -cp "$candidate_dir/QTranslate/QTranslate.jar" \
+          test -f "$candidate_dir/LazyLang/portable-plugin-ids.txt"
+          timeout 120s java -Djava.awt.headless=true -cp "$candidate_dir/LazyLang/LazyLang.jar" \
             com.github.ahatem.qtranslate.app.ReleaseArtifactProbeKt \
-            "$candidate_dir/QTranslate"
+            "$candidate_dir/LazyLang"
 
   windows-candidate:
     name: Windows app image candidate
@@ -208,7 +208,7 @@ jobs:
       - name: Download assembled portable candidate
         uses: actions/download-artifact@v8
         with:
-          name: qtranslate-portable
+          name: lazylang-portable
           path: candidate
 
       - name: Set up Java 21
@@ -229,9 +229,9 @@ jobs:
       - name: Package with the release script
         shell: pwsh
         run: |
-          $archive = @(Get-ChildItem candidate/QTranslate-*.zip)
+          $archive = @(Get-ChildItem candidate/LazyLang-*.zip)
           if ($archive.Count -ne 1) { throw 'Expected exactly one portable candidate' }
-          $version = $archive[0].BaseName.Substring('QTranslate-'.Length)
+          $version = $archive[0].BaseName.Substring('LazyLang-'.Length)
           "version=$version" >> $env:GITHUB_ENV
           ./.github/scripts/package-windows.ps1 -Version $version -PortableArchive $archive[0].FullName -OutputDirectory build/windows-candidate
 
@@ -252,8 +252,8 @@ jobs:
       - name: Upload Windows candidate
         uses: actions/upload-artifact@v7
         with:
-          name: qtranslate-windows-candidate
-          path: build/windows-candidate/QTranslate-${{ env.version }}-windows-x64.zip
+          name: lazylang-windows-candidate
+          path: build/windows-candidate/LazyLang-${{ env.version }}-windows-x64.zip
           if-no-files-found: error
 
       # The unsigned MSI is an internal CI candidate for inspection only. It is deliberately not
@@ -261,8 +261,8 @@ jobs:
       - name: Upload Windows MSI candidate
         uses: actions/upload-artifact@v7
         with:
-          name: qtranslate-windows-msi-candidate
-          path: build/windows-candidate/QTranslate-${{ env.version }}-windows-x64.msi
+          name: lazylang-windows-msi-candidate
+          path: build/windows-candidate/LazyLang-${{ env.version }}-windows-x64.msi
           if-no-files-found: error
 
   release-inventory:
@@ -291,12 +291,12 @@ jobs:
         run: ./gradlew assembleReleaseVariants -PmacVisionHelper=macos-helper/vision_ocr -PmacSpellHelper=macos-helper/system_spell --no-daemon
       - uses: actions/download-artifact@v8
         with:
-          name: qtranslate-windows-candidate
+          name: lazylang-windows-candidate
           path: build/release
       - name: Verify exact artifacts and checksums
         run: |
           cd build/release
-          sha256sum QTranslate-*-windows-x64.zip >> SHA256SUMS.txt
+          sha256sum LazyLang-*-windows-x64.zip >> SHA256SUMS.txt
           cd ../..
           ./gradlew verifyReleaseArtifacts -PrequireWindowsArtifact=true -PrequireMacHelpers=true --no-daemon
 
@@ -310,7 +310,7 @@ jobs:
       - name: Download assembled portable candidate
         uses: actions/download-artifact@v8
         with:
-          name: qtranslate-portable
+          name: lazylang-portable
           path: candidate
 
       - name: Set up Java 21
@@ -323,17 +323,17 @@ jobs:
         run: |
           set -euo pipefail
           candidate_dir="$(mktemp -d)"
-          archive=(candidate/QTranslate-*.zip)
+          archive=(candidate/LazyLang-*.zip)
           test "${#archive[@]}" -eq 1
           unzip -q "${archive[0]}" -d "$candidate_dir"
-          root="$candidate_dir/QTranslate"
+          root="$candidate_dir/LazyLang"
           python3 - "$root" <<'PY'
           import os
           import subprocess
           import sys
           root = sys.argv[1]
           subprocess.run([
-              "java", "-Djava.awt.headless=true", "-cp", os.path.join(root, "QTranslate.jar"),
+              "java", "-Djava.awt.headless=true", "-cp", os.path.join(root, "LazyLang.jar"),
               "com.github.ahatem.qtranslate.app.ReleaseArtifactProbeKt", root,
           ], check=True, timeout=120)
           PY

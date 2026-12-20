@@ -19,7 +19,7 @@ import kotlin.test.assertTrue
 
 /**
  * The selection-capture orchestration: the clipboard is never left with internal content, is
- * always restored before the QTranslate action runs, and concurrent hotkeys cannot interleave.
+ * always restored before the LazyLang action runs, and concurrent hotkeys cannot interleave.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class SelectionCaptureTest {
@@ -43,7 +43,7 @@ class SelectionCaptureTest {
         capture.capture {}
 
         assertEquals(listOf("original"), clipboard.published)
-        assertTrue(clipboard.published.none { it.startsWith("qtranslate-copy-") })
+        assertTrue(clipboard.published.none { it.startsWith("lazylang-copy-") })
     }
 
     @Test

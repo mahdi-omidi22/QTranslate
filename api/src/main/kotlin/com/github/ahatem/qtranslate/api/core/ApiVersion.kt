@@ -1,7 +1,7 @@
 package com.github.ahatem.qtranslate.api.core
 
 /**
- * Defines the current version of the QTranslate Plugin API and provides
+ * Defines the current version of the LazyLang Plugin API and provides
  * compatibility checking logic for plugins at load time.
  *
  * ### Versioning Contract (Semantic Versioning)

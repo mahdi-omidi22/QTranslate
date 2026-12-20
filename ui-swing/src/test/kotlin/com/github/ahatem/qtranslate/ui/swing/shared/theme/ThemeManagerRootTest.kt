@@ -10,7 +10,7 @@ import kotlin.test.assertTrue
 /** Theme discovery when the bundled distribution and the user folder are separate roots. */
 class ThemeManagerRootTest {
 
-    private val sandbox = Files.createTempDirectory("qtranslate-theme-roots").toFile()
+    private val sandbox = Files.createTempDirectory("lazylang-theme-roots").toFile()
     private val userRoot = File(sandbox, "user-data")
     private val installRoot = File(sandbox, "install")
 

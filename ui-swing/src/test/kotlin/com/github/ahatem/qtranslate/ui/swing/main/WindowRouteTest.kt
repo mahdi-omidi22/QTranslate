@@ -73,7 +73,7 @@ class WindowRouteTest {
     private val iconManager = TestIcons.iconManager()
 
     private fun localizer(rtl: Boolean = false): LocalizationManager {
-        val directory = Files.createTempDirectory("qtranslate-route").toFile()
+        val directory = Files.createTempDirectory("lazylang-route").toFile()
         val localizer = LocalizationManager(directory, LanguageTomlParser(), logger)
         if (rtl) {
             // A synthetic right-to-left language: only its direction matters, every string falls

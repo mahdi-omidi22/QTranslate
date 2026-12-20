@@ -22,7 +22,7 @@ import kotlin.test.fail
  * Pins what the shared AI client actually puts on the wire.
  *
  * The plugin talks to whatever OpenAI-compatible endpoint the user configured, OpenRouter by
- * default, and every complaint in the wild about "QTranslate sends the wrong thing" reduces to
+ * default, and every complaint in the wild about "LazyLang sends the wrong thing" reduces to
  * one of these shapes: the URL the base URL becomes, the model in the body, or the key in the
  * header. All of them are pinned here against scripted responses — nothing in this file reaches
  * a live service.

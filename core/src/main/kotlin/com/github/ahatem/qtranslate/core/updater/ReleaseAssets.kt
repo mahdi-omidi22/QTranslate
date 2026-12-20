@@ -31,17 +31,17 @@ internal object ReleaseAssets {
         }
     }
 
-    /** `QTranslate-1.4.0-windows-x64.zip`, the build with a bundled runtime. */
-    private val WINDOWS_PACKAGE = Regex("""QTranslate-\d[^-]*-windows.*\.zip""", RegexOption.IGNORE_CASE)
+    /** `LazyLang-1.4.0-windows-x64.zip`, the build with a bundled runtime. */
+    private val WINDOWS_PACKAGE = Regex("""LazyLang-\d[^-]*-windows.*\.zip""", RegexOption.IGNORE_CASE)
 
     /**
-     * `QTranslate-1.4.0.zip`, the portable archive.
+     * `LazyLang-1.4.0.zip`, the portable archive.
      *
-     * The `[^-]*` is what separates this from the Windows package: both begin `QTranslate-` and
+     * The `[^-]*` is what separates this from the Windows package: both begin `LazyLang-` and
      * end `.zip`, and only the absence of a further hyphenated part tells them apart.
      */
-    private val PORTABLE = Regex("""QTranslate-\d[^-]*\.zip""", RegexOption.IGNORE_CASE)
+    private val PORTABLE = Regex("""LazyLang-\d[^-]*\.zip""", RegexOption.IGNORE_CASE)
 
-    /** `QTranslate-App-1.4.0.jar`, the application with no plugins. */
-    private val APP_ONLY = Regex("""QTranslate-App-\d[^-]*\.jar""", RegexOption.IGNORE_CASE)
+    /** `LazyLang-App-1.4.0.jar`, the application with no plugins. */
+    private val APP_ONLY = Regex("""LazyLang-App-\d[^-]*\.jar""", RegexOption.IGNORE_CASE)
 }

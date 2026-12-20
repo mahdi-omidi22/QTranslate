@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="docs/images/app-icon.png" alt="QTranslate" width="128" height="128">
+<img src="docs/images/app-icon.png" alt="LazyLang" width="128" height="128">
 
-# QTranslate
+# LazyLang
 
-**The translation tool that Questsoft abandoned. Rebuilt from scratch. Built to last.**
+LazyLang is an independent fork of [QTranslate](https://github.com/ahatem/QTranslate) with separate settings and releases. Screenshots from the original project may show its previous branding.
 
 **Select text in any application → press `Ctrl+Q` → understand it without leaving what you're doing.**
 
@@ -12,15 +12,15 @@ Translate with the provider you trust. Compare several translations, look up a w
 
 Free and open source · Windows, macOS, Linux · Plugins for local and cloud services
 
-[![Release](https://img.shields.io/github/v/release/ahatem/QTranslate?style=flat-square&color=4A90D9&label=latest)](https://github.com/ahatem/QTranslate/releases/latest)
-[![License](https://img.shields.io/github/license/ahatem/QTranslate?style=flat-square)](LICENSE)
-[![Build](https://img.shields.io/github/actions/workflow/status/ahatem/QTranslate/ci.yml?branch=develop&style=flat-square&label=build)](https://github.com/ahatem/QTranslate/actions)
+[![Release](https://img.shields.io/github/v/release/mahdi-omidi22/QTranslate?style=flat-square&color=4A90D9&label=latest)](https://github.com/mahdi-omidi22/QTranslate/releases/latest)
+[![License](https://img.shields.io/github/license/mahdi-omidi22/QTranslate?style=flat-square)](LICENSE)
+[![Build](https://img.shields.io/github/actions/workflow/status/mahdi-omidi22/QTranslate/ci.yml?branch=develop&style=flat-square&label=build)](https://github.com/mahdi-omidi22/QTranslate/actions)
 
-[**Download QTranslate**](https://github.com/ahatem/QTranslate/releases/latest) · [**See the features**](#what-qtranslate-does) · [**Install a plugin**](wiki/Installing-Plugins.md) · [**Wiki**](wiki/Home.md)
+[**Download LazyLang**](https://github.com/mahdi-omidi22/QTranslate/releases/latest) · [**See the features**](#what-lazylang-does) · [**Install a plugin**](wiki/Installing-Plugins.md) · [**Wiki**](wiki/Home.md)
 
 <br>
 
-<img src="docs/images/hero-dark.png" alt="QTranslate — translation, backward translation, and the docked dictionary" width="720">
+<img src="docs/images/hero-dark.png" alt="LazyLang — translation, backward translation, and the docked dictionary" width="720">
 <br><sub>One workspace for translation and reference, with a dictionary beside your text.</sub>
 
 </div>
@@ -29,10 +29,10 @@ Free and open source · Windows, macOS, Linux · Plugins for local and cloud ser
 
 ## Start with the right download
 
-| Platform | Get this from the [latest release](https://github.com/ahatem/QTranslate/releases/latest) | Run |
+| Platform | Get this from the [latest release](https://github.com/mahdi-omidi22/QTranslate/releases/latest) | Run |
 |---|---|---|
-| Windows 10 or later, x64 | `QTranslate-<version>-windows-x64.zip` | Extract and open `QTranslate.exe`. Java is included. |
-| macOS or Linux | `QTranslate-<version>.zip` | Install Java 17+, extract, and open `QTranslate.jar`. |
+| Windows 10 or later, x64 | `LazyLang-<version>-windows-x64.zip` | Extract and open `LazyLang.exe`. Java is included. |
+| macOS or Linux | `LazyLang-<version>.zip` | Install Java 17+, extract, and open `LazyLang.jar`. |
 
 The ZIP packages include the bundled plugins, languages, themes, and icon sets. The standalone app JAR is for an existing or manually assembled setup. [Installation details](#installation) · [First shortcuts](#quick-start)
 
@@ -50,7 +50,7 @@ The ZIP packages include the bundled plugins, languages, themes, and icon sets. 
 
 ---
 
-## Why QTranslate exists
+## Background from the upstream author
 
 I relied heavily on the original QTranslate while studying veterinary medicine. I was constantly reading material filled with medical terminology, anatomy, drug names, Latin terms, and unfamiliar words.
 
@@ -66,7 +66,7 @@ I built QTranslate for myself first, but I keep it free and open source because 
 
 ---
 
-## What QTranslate does
+## What LazyLang does
 
 Select text anywhere → press `Ctrl+Q` → translation appears instantly. That's the core of it.
 
@@ -121,11 +121,11 @@ For longer work, open the main window to translate text or a document, compare p
 - **Readers and language learners** — understand unfamiliar words and passages without constantly switching applications.
 - **Students and researchers** — translate terminology, documents, screenshots, and reference material with the services you choose.
 - **Professionals** — work across desktop applications and choose local or cloud services based on the material being translated.
-- **Power users and developers** — configure global hotkeys, build service presets, and extend QTranslate with plugins.
+- **Power users and developers** — configure global hotkeys, build service presets, and extend LazyLang with plugins.
 
 ### Privacy and local options
 
-QTranslate lets you choose which services receive your text. You can point AI Services at a local Ollama or LM Studio server, or use a self-hosted LibreTranslate instance. Requests sent to those configured local endpoints stay on your machine or network; requests sent to a cloud service are handled by that provider.
+LazyLang lets you choose which services receive your text. You can point AI Services at a local Ollama or LM Studio server, or use a self-hosted LibreTranslate instance. Requests sent to those configured local endpoints stay on your machine or network; requests sent to a cloud service are handled by that provider.
 
 Plugins run on your computer with access to local resources, so install third-party plugin JARs only from publishers you trust.
 
@@ -180,42 +180,42 @@ Plugins run on your computer with access to local resources, so install third-pa
 | | |
 |---|---|
 | **Three layouts** | Classic (stacked), Side-by-side (stacks when the window is narrow), Comparison (every result from your translator set, side by side) |
-| **Global hotkeys** | Every action is bindable, configurable as global or app-local. Switch the whole scheme with a **Legacy QTranslate** or **Modern** preset, or customize freely |
+| **Global hotkeys** | Every action is bindable, configurable as global or app-local. Switch the whole scheme with a **Legacy LazyLang** or **Modern** preset, or customize freely |
 | **RTL support** | Full layout mirroring for Arabic, Hebrew, Farsi, and more |
-| **QTranslate Light & Dark** | Purpose-built defaults with OS light/dark synchronization, plus 30+ FlatLaf themes and custom IntelliJ `.theme.json` support |
+| **LazyLang Light & Dark** | Purpose-built defaults with OS light/dark synchronization, plus 30+ FlatLaf themes and custom IntelliJ `.theme.json` support |
 | **Portable** | Runs from any folder, all data lives next to the JAR |
 
 ---
 
 ## Installation
 
-All downloads live on the [**latest release page**](https://github.com/ahatem/QTranslate/releases/latest).
+All downloads live on the [**latest release page**](https://github.com/mahdi-omidi22/QTranslate/releases/latest).
 
 | Your platform | Download | Java required |
 |---|---|---|
-| **Windows** | `QTranslate-<version>-windows-x64.zip` | **No** — Java is included |
-| **macOS / Linux** | `QTranslate-<version>.zip` | Java 17+ |
-| **Any (app only, no plugins)** | `QTranslate-App-<version>.jar` | Java 17+ |
+| **Windows** | `LazyLang-<version>-windows-x64.zip` | **No** — Java is included |
+| **macOS / Linux** | `LazyLang-<version>.zip` | Java 17+ |
+| **Any (app only, no plugins)** | `LazyLang-App-<version>.jar` | Java 17+ |
 
 The Windows and portable ZIP packages contain all bundled plugins, languages, themes, and icon sets. The app-only JAR contains no plugins and is intended for an existing or manually assembled setup.
 
 ### Windows
 
-1. Download `QTranslate-<version>-windows-x64.zip`
+1. Download `LazyLang-<version>-windows-x64.zip`
 2. Extract to a writable folder
-3. Run `QTranslate.exe`
+3. Run `LazyLang.exe`
 
 No Java installation needed — the package ships its own trimmed runtime. That runtime requires **Windows 10 or later (x64)**; older Windows versions such as Windows 7 or 8.1 are not supported, and the macOS/Linux packages need Java 17+, whose Windows support also starts at Windows 10.
 
 ### macOS and Linux
 
 1. Install **Java 17 or later** ([Temurin](https://adoptium.net) recommended)
-2. Download and extract `QTranslate-<version>.zip`
-3. Run `QTranslate.jar`, or `java -jar QTranslate.jar` from a terminal
+2. Download and extract `LazyLang-<version>.zip`
+3. Run `LazyLang.jar`, or `java -jar LazyLang.jar` from a terminal
 
 ```
-QTranslate/
-  ├── QTranslate.jar                  ← double-click, or: java -jar QTranslate.jar
+LazyLang/
+  ├── LazyLang.jar                  ← double-click, or: java -jar LazyLang.jar
   ├── plugins/
   │     ├── google-services-plugin.jar
   │     ├── bing-services-plugin.jar
@@ -266,7 +266,7 @@ Bundled plugins: Google, Bing, System Services, AI Services, DeepL, Mozhi, MyMem
 
 ## Quick start
 
-1. Launch `QTranslate.exe` on Windows, or `QTranslate.jar` from the portable package — it starts in the system tray
+1. Launch `LazyLang.exe` on Windows, or `LazyLang.jar` from the portable package — it starts in the system tray
 2. Select text anywhere on screen
 3. Press `Ctrl+Q` — Quick Translate popup opens with the result ready
 4. Press `Ctrl+D` — open the Dictionary for the selected word
@@ -315,9 +315,9 @@ All bundled plugins are open source under `plugins/`. They provide real-world ex
 
 ## Translate the interface
 
-QTranslate ships with 18 built-in locale files:
+LazyLang ships with 20 built-in locale files:
 
-**Arabic · Bengali · Chinese (Simplified and Traditional) · English · French · German · Hungarian · Indonesian · Italian · Japanese · Korean · Portuguese · Russian · Spanish · Turkish · Ukrainian · Vietnamese**
+**Arabic · Bengali · Chinese (Simplified and Traditional) · Czech · English · French · German · Hungarian · Indonesian · Italian · Japanese · Korean · Persian · Portuguese · Russian · Spanish · Turkish · Ukrainian · Vietnamese**
 
 Want another language? Copy `languages/en-GB.toml`, rename it to your language code, translate the values. No code needed.
 
@@ -342,37 +342,13 @@ Clean Architecture + MVI. Nothing leaks between layers:
 
 ---
 
-## Support QTranslate
+## Upstream credits
 
-QTranslate is free and open source, and I want it to stay that way.
-
-I am the primary developer behind the project. Maintenance means more than adding features: providers change APIs, operating systems change behaviour, plugins need updates, bugs need investigation, releases need testing, and users need support.
-
-If QTranslate saves you time, helps you study, or becomes one of those utilities you use every day, consider supporting its development. Even a small recurring contribution makes it easier to work on QTranslate consistently.
-
-[**GitHub Sponsors**](https://github.com/sponsors/ahatem) · [**Buy Me a Coffee**](https://www.buymeacoffee.com/ahmedhatem) · [**Supporters**](SPONSORS.md)
-
-Financial support is completely optional. You can also help by starring and sharing QTranslate, [reporting reproducible bugs](https://github.com/ahatem/QTranslate/issues/new/choose), translating the interface, improving documentation, building plugins, or contributing code.
-
-— **Ahmed**
-
-### Professional or organization use
-
-Using QTranslate in a team or organization and need something specific? I may be available for paid professional work around the project, including:
-
-- custom QTranslate plugins;
-- private translation-service or API/LLM integrations;
-- terminology and dictionary integrations;
-- deployment and organization-specific configuration;
-- technical consulting and support.
-
-This work supports development around the free, open-source application; it does not create a paid edition or give sponsors control over technical decisions. For professional inquiries, use the public contact details on [my GitHub profile](https://github.com/ahatem).
-
----
+The original project was developed by Ahmed Hatem and the QTranslate community. The [upstream sponsorship page](https://github.com/sponsors/ahatem) supports that work.
 
 ## Contributing
 
-Bug fixes, features, translations, docs, and plugins all welcome. Look for [`good first issue`](https://github.com/ahatem/QTranslate/labels/good%20first%20issue) for well-scoped starting points.
+Bug fixes, features, translations, docs, and plugins all welcome. Look for [`good first issue`](https://github.com/mahdi-omidi22/QTranslate/labels/good%20first%20issue) for well-scoped starting points.
 
 → [Contributing Guide](CONTRIBUTING.md)
 
@@ -382,7 +358,7 @@ Bug fixes, features, translations, docs, and plugins all welcome. Look for [`goo
 
 ## License
 
-QTranslate source code is available under the [Mozilla Public License 2.0](LICENSE). Earlier revisions remain available under the MIT License; see [NOTICE.md](NOTICE.md) for the transition and third-party notices.
+LazyLang source code is available under the [Mozilla Public License 2.0](LICENSE). Earlier revisions remain available under the MIT License; see [NOTICE.md](NOTICE.md) for the transition and third-party notices.
 
 <div align="center">
 <br>

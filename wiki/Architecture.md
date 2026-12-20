@@ -1,6 +1,6 @@
 # Architecture
 
-QTranslate is structured around Clean Architecture with an MVI (Model-View-Intent) pattern for the UI layer. This document explains the structure and the reasoning behind the key decisions.
+LazyLang is structured around Clean Architecture with an MVI (Model-View-Intent) pattern for the UI layer. This document explains the structure and the reasoning behind the key decisions.
 
 ---
 
@@ -315,7 +315,7 @@ feature names where they render one (`ui-swing/main/lookup` and `ui-swing/settin
 
 ## RTL support
 
-QTranslate mirrors its entire layout for RTL languages (Arabic, Hebrew, Farsi, etc.). The mechanism:
+LazyLang mirrors its entire layout for RTL languages (Arabic, Hebrew, Farsi, etc.). The mechanism:
 
 1. `LocalizationManager` exposes `isRtl: Boolean` based on the active language's `[meta] rtl = true` field
 2. On language change, `MainAppFrame` calls `applyComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT)` on the root pane — Swing propagates this down the component tree
@@ -331,8 +331,8 @@ The key rule: never use absolute constants (`WEST`, `EAST`, `LEFT`, `RIGHT`) in 
 Hotkeys are data-driven — stored in `Configuration.hotkeys` as `List<HotkeyBinding>`. Each binding holds a `keyCode`, `modifiers`, `HotkeyAction`, and `HotkeyScope`.
 
 `HotkeyScope` controls where the hotkey fires:
-- `GLOBAL` — registered with the native input backend, fires system-wide even when QTranslate is not focused
-- `LOCAL` — registered via Swing `InputMap`/`ActionMap`, fires only when QTranslate has focus
+- `GLOBAL` — registered with the native input backend, fires system-wide even when LazyLang is not focused
+- `LOCAL` — registered via Swing `InputMap`/`ActionMap`, fires only when LazyLang has focus
 
 Global input runs on **QInput** (`ui-swing/.../main/input/QInputBackend.kt`), a native runtime accessed through the `GlobalInputBackend` interface. `MainGlobalKeyListener` owns the boundary between the two scopes and the backend: it derives the desired `GLOBAL` registration set from the current bindings, reconciles it against the backend through a `HotkeyRegistrationLedger` — so a registration the platform refuses to release stays non-dispatchable instead of silently firing — and exposes `LOCAL` bindings via `getLocalBindings()` for `MainAppFrame` to register on the `rootPane`.
 

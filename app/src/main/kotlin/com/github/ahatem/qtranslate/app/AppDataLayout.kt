@@ -3,7 +3,7 @@ package com.github.ahatem.qtranslate.app
 import java.io.File
 
 /**
- * How QTranslate decided where user data lives.
+ * How LazyLang decided where user data lives.
  *
  * - [INSTALLED] — a normal installation. Data goes to the OS per-user location and does not depend on
  *   whether the install directory is writable or on the process being elevated.
@@ -15,7 +15,7 @@ import java.io.File
 enum class AppDataMode { INSTALLED, PORTABLE, CUSTOM }
 
 /**
- * The two roots QTranslate works from, and the mode that chose them.
+ * The two roots LazyLang works from, and the mode that chose them.
  *
  * [installationRoot] holds bundled, immutable distribution content: plugin JARs, language files,
  * theme files, icon sets. [userDataRoot] holds everything mutable. The two are the same directory in
@@ -83,7 +83,7 @@ object AppDataLayout {
      */
     private val MUTABLE_STATE_SENTINELS = listOf("datastore", "plugins_data", "logs")
 
-    private const val APP_DIRECTORY_NAME = "QTranslate"
+    private const val APP_DIRECTORY_NAME = "LazyLang"
 
     /**
      * Headless fallback for [LegacyDataConflictResolver]: keep the OS-standard location and leave the
@@ -270,15 +270,15 @@ object AppDataLayout {
         val path = directory.absolutePath
         if (!directory.isDirectory && !directory.mkdirs()) {
             throw AppDataLayoutException(
-                "QTranslate could not create its data directory:\n  $path\n" +
-                    "Choose a writable location, or clear the read-only flag, and start QTranslate again."
+                "LazyLang could not create its data directory:\n  $path\n" +
+                    "Choose a writable location, or clear the read-only flag, and start LazyLang again."
             )
         }
         if (!writable(directory)) {
             throw AppDataLayoutException(
-                "QTranslate's data directory is not writable:\n  $path\n" +
-                    "QTranslate will not store your data somewhere else. Move the application to a " +
-                    "writable folder, or clear the read-only flag, and start QTranslate again."
+                "LazyLang's data directory is not writable:\n  $path\n" +
+                    "LazyLang will not store your data somewhere else. Move the application to a " +
+                    "writable folder, or clear the read-only flag, and start LazyLang again."
             )
         }
         return directory
@@ -301,8 +301,8 @@ object AppDataLayout {
             if (!environment.mutableStatePresent(installedRoot)) throw failure
             throw AppDataLayoutException(
                 failure.message.orEmpty() + "\n\n" +
-                    "Settings from an earlier QTranslate are in:\n  ${installedRoot.absolutePath}\n" +
-                    "To keep using them from this folder, delete $PORTABLE_MARKER beside QTranslate " +
+                    "Settings from an earlier LazyLang are in:\n  ${installedRoot.absolutePath}\n" +
+                    "To keep using them from this folder, delete $PORTABLE_MARKER beside LazyLang " +
                     "and start it again.",
                 failure
             )
@@ -350,7 +350,7 @@ object AppDataLayout {
  * the application then started without being able to save anything.
  */
 internal fun canCreateFilesIn(directory: File): Boolean = runCatching {
-    val probe = File.createTempFile(".qtranslate-write-", ".tmp", directory)
+    val probe = File.createTempFile(".lazylang-write-", ".tmp", directory)
     probe.delete()
     true
 }.getOrDefault(false)

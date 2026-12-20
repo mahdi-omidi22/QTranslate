@@ -40,7 +40,7 @@ class LocalizationManager(
     val activeLanguage: LanguageCode get() = _activeLanguage.value
 
     /**
-     * The language the first load chose. Windows built at startup keep its text until QTranslate
+     * The language the first load chose. Windows built at startup keep its text until LazyLang
      * restarts, so Settings compares a newly chosen language against this, not the active one.
      */
     @Volatile var launchLanguage: LanguageCode? = null

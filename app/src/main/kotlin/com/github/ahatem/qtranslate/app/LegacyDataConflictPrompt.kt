@@ -24,7 +24,7 @@ class LegacyDataConflictPrompt : LegacyDataConflictResolver {
         // here, but a scheduled or service launch must still start rather than block on a dialog.
         if (GraphicsEnvironment.isHeadless()) {
             System.err.println(
-                "QTranslate found existing user data in two locations and cannot ask which to use:\n" +
+                "LazyLang found existing user data in two locations and cannot ask which to use:\n" +
                         "  beside the application: ${legacyPortableRoot.absolutePath}\n" +
                         "  user data location:  ${installedRoot.absolutePath}\n" +
                         "Using the user data location and recording that choice. " +
@@ -35,13 +35,13 @@ class LegacyDataConflictPrompt : LegacyDataConflictResolver {
 
         val choice = JOptionPane.showOptionDialog(
             null,
-            "QTranslate found existing data in two locations and cannot tell which one you want to " +
+            "LazyLang found existing data in two locations and cannot tell which one you want to " +
                     "keep using.\n\n" +
                     "Beside the application:\n${legacyPortableRoot.absolutePath}\n\n" +
                     "User data location:\n${installedRoot.absolutePath}\n\n" +
                     "Your choice is remembered, so this will not be asked again. Neither location " +
                     "will be changed or deleted — the one you do not choose is left where it is.",
-            "Choose where QTranslate should store your data",
+            "Choose where LazyLang should store your data",
             JOptionPane.DEFAULT_OPTION,
             JOptionPane.QUESTION_MESSAGE,
             null,
@@ -64,9 +64,9 @@ object AppDataFailureDialog {
         runCatching {
             JOptionPane.showMessageDialog(
                 null,
-                "${failure.message}\n\nQTranslate has stopped rather than store your data somewhere " +
+                "${failure.message}\n\nLazyLang has stopped rather than store your data somewhere " +
                         "you did not choose.",
-                "QTranslate cannot use its data folder",
+                "LazyLang cannot use its data folder",
                 JOptionPane.ERROR_MESSAGE
             )
         }

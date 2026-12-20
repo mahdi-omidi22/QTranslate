@@ -5,7 +5,7 @@ The bundled AI Services plugin works with OpenRouter by default and can also use
 ## OpenRouter quick start
 
 1. Create an account at [OpenRouter](https://openrouter.ai/) and create an API key.
-2. In QTranslate, open **Settings > Plugins > AI Services > Configure**.
+2. In LazyLang, open **Settings > Plugins > AI Services > Configure**.
 3. Keep the Base URL as `https://openrouter.ai/api/v1`.
 4. Paste the API key into **API Key**.
 5. Keep the Model as `openrouter/free` for automatic free-model routing, or copy an exact current model slug from the [OpenRouter model list](https://openrouter.ai/models).
@@ -37,7 +37,7 @@ proprietary code, client correspondence, medical or legal material.
    curl http://localhost:11434/v1/models
    ```
 
-3. In QTranslate, open **Settings > Plugins > AI Services > Configure** and set:
+3. In LazyLang, open **Settings > Plugins > AI Services > Configure** and set:
 
    | Setting | Value |
    | --- | --- |
@@ -55,7 +55,7 @@ name LM Studio shows for the model you loaded. The API key stays blank.
 
 ### Notes
 
-- **The API key field is genuinely optional here.** A local endpoint needs none, and QTranslate only
+- **The API key field is genuinely optional here.** A local endpoint needs none, and LazyLang only
   asks for one when the Base URL points somewhere off this machine. An address on your own network
   counts as local too, so a model served from another machine on the same LAN also works without a
   key.
@@ -64,7 +64,7 @@ name LM Studio shows for the model you loaded. The API key stays blank.
   wrong.
 - **The first request after starting Ollama is slow** while the model loads into memory. Later ones
   are much faster.
-- **Nothing else in QTranslate changes.** Hotkeys, the popup, the dictionary and document translation
+- **Nothing else in LazyLang changes.** Hotkeys, the popup, the dictionary and document translation
   all work the same; only where the text is sent is different.
 
 ## Troubleshooting
@@ -75,6 +75,6 @@ name LM Studio shows for the model you loaded. The API key stays blank.
 - **HTTP 429:** The provider or free tier is rate-limiting requests. Wait and retry, or choose another model.
 - **Vision OCR fails:** The selected model must support image input. `openrouter/free` automatically restricts routing according to request capabilities, but a manually selected text-only model cannot perform OCR.
 - **"No API key set" with a local endpoint:** The Base URL is not being recognised as local. Use `localhost`, `127.0.0.1`, or a private address such as `192.168.x.x` rather than a hostname that resolves off your network.
-- **Connection refused with a local endpoint:** The server is not running, or is on a different port. Confirm with `curl http://localhost:11434/v1/models` before changing anything in QTranslate.
+- **Connection refused with a local endpoint:** The server is not running, or is on a different port. Confirm with `curl http://localhost:11434/v1/models` before changing anything in LazyLang.
 
 For OpenAI, Gemini, Mistral, or another hosted server, replace the Base URL, API key, and model with the values documented by that provider.

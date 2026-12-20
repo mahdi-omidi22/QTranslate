@@ -371,7 +371,7 @@ class InstantComparisonResultsTest {
         private val testDispatcher =
             testScope.coroutineContext[ContinuationInterceptor] as CoroutineDispatcher
         private val scope = CoroutineScope(SupervisorJob() + testDispatcher)
-        private val directory = Files.createTempDirectory("qtranslate-instant-comparison").toFile()
+        private val directory = Files.createTempDirectory("lazylang-instant-comparison").toFile()
         private val httpClient = HttpClient()
         private val primary = EchoTranslator("t", fail = primaryFails)
         private val preset = ServicePreset(
@@ -410,7 +410,7 @@ class InstantComparisonResultsTest {
             checkForUpdatesUseCase = CheckForUpdatesUseCase(
                 currentVersion = "0.0.0",
                 settingsState = settings,
-                updater = Updater("ahatem", "QTranslate", httpClient, SILENT_LOGGER),
+                updater = Updater("mahdi-omidi22", "QTranslate", httpClient, SILENT_LOGGER),
                 notificationBus = NotificationBus(),
                 loggerFactory = SILENT_FACTORY,
             ),

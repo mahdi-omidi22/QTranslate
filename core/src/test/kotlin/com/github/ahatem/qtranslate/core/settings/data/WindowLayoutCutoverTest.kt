@@ -327,7 +327,7 @@ class WindowLayoutCutoverTest {
     @Test
     fun `a v11 and a v12 file on disk upgrade to 13 through the repository`() = runBlocking {
         releasedVersions.drop(1).forEach { version ->
-            val directory = Files.createTempDirectory("qtranslate-cutover").toFile()
+            val directory = Files.createTempDirectory("lazylang-cutover").toFile()
             val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
             try {
                 // The released build's file, byte for byte: the raw JSON under the key it uses.

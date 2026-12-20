@@ -26,7 +26,7 @@ import kotlin.test.assertTrue
 class MainWindowFocusOnShowTest {
 
     private val testLocalizer by lazy {
-        val dir = java.nio.file.Files.createTempDirectory("qtranslate-focus-test").toFile()
+        val dir = java.nio.file.Files.createTempDirectory("lazylang-focus-test").toFile()
         LocalizationManager(dir, LanguageTomlParser(), SilentLogger)
     }
 

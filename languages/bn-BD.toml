@@ -106,7 +106,7 @@ how_to_use = "কিভাবে ব্যবহার করবেন"
 contact_us = "আমাদের সাথে যোগাযোগ করুন"
 auto_check_for_updates = "স্বয়ংক্রিয়ভাবে আপডেট চেক করুন"
 check_for_updates = "আপডেট চেক করুন"
-about_qtranslate = "QTranslate সম্পর্কে"
+about_lazylang = "LazyLang সম্পর্কে"
 exit = "প্রস্থান"
 layout_preset_comparison = "তুলনা"
 keep_on_top = "উইন্ডো সবসময় উপরে রাখুন"
@@ -164,7 +164,7 @@ error_detail_copied = "কপি হয়েছে!"
 # SYSTEM TRAY MENU
 # ===================================================================
 [system_tray_menu]
-show_application = "QTranslate দেখান"
+show_application = "LazyLang দেখান"
 recognize_text = "লেখা শনাক্তকরণ (OCR)"
 dictionary = "অভিধান"
 image_search = "ছবি খোঁজা"
@@ -240,7 +240,7 @@ selection_behavior_off = "বন্ধ"
 selection_behavior_icon = "অনুবাদ আইকন দেখান"
 selection_behavior_translate = "অবিলম্বে অনুবাদ করুন"
 selection_behavior_read = "অনুবাদ করুন এবং জোরে পড়ুন"
-selection_behavior_hint = "অন্য অ্যাপ্লিকেশনে মাউস দিয়ে লেখা নির্বাচন করার পর QTranslate কী করবে তা বেছে নিন।"
+selection_behavior_hint = "অন্য অ্যাপ্লিকেশনে মাউস দিয়ে লেখা নির্বাচন করার পর LazyLang কী করবে তা বেছে নিন।"
 selection_read_aloud = "জোরে পড়ুন"
 selection_read_original = "মূল পাঠ্য"
 launch_on_startup_windows_only = "শুধুমাত্র Windows-এ পাওয়া যায়।"
@@ -286,10 +286,10 @@ translated_by = "GitHub-এ %s কর্তৃক অনূদিত"
 name_separator = ", "
 translation_incomplete = "%s%% অনূদিত, %sটি স্ট্রিং এখনও ইংরেজিতে দেখাচ্ছে"
 icon_set = "আইকন:"
-icon_set_hint = "কোন আইকন সেট দিয়ে আঁকা হবে। কোনো সেটে নির্দিষ্ট আইকন না থাকলে Lucide থেকে নেওয়া হয়, তাই আংশিক সেটও কাজ করে। স্ক্রিনে ইতিমধ্যে থাকা আইকন বদলাতে QTranslate রিস্টার্ট করুন।"
+icon_set_hint = "কোন আইকন সেট দিয়ে আঁকা হবে। কোনো সেটে নির্দিষ্ট আইকন না থাকলে Lucide থেকে নেওয়া হয়, তাই আংশিক সেটও কাজ করে। স্ক্রিনে ইতিমধ্যে থাকা আইকন বদলাতে LazyLang রিস্টার্ট করুন।"
 automatic_fallback = "স্বয়ংক্রিয় (প্রস্তাবিত)"
 language_files_immediate = "অনুবাদ ফাইল তৈরি, সম্পাদনা, ইমপোর্ট ও মুছে ফেলা সঙ্গে সঙ্গে কার্যকর হয়; প্রয়োগ করুন ও বাতিল এগুলোকে প্রভাবিত করে না।"
-language_restart = "সব উইন্ডো নতুন ভাষায় দেখাতে QTranslate আবার চালু করুন।"
+language_restart = "সব উইন্ডো নতুন ভাষায় দেখাতে LazyLang আবার চালু করুন।"
 ui_font_size_note = "ইন্টারফেস ফন্ট শুধু ফন্ট পরিবার ঠিক করে। লেখার আকার উপরের ইন্টারফেস স্কেল অনুসরণ করে; সংরক্ষিত ফন্ট আকার এই কনফিগারেশনে এখনো প্রযোজ্য।"
 
 [settings_services]
@@ -374,7 +374,7 @@ tip_accept_update = "বিদ্যমান ডাটা রাখুন এ�
 tip_clean_install = "পুনরায় সক্রিয় করার আগে সমস্ত প্লাগইন ডাটা মুছে ফেলুন"
 # Dialogs
 install_dialog_title = "প্লাগইন JAR নির্বাচন করুন"
-install_dialog_filter = "QTranslate প্লাগইন (*.jar)"
+install_dialog_filter = "LazyLang প্লাগইন (*.jar)"
 install_success_title = "প্লাগইন ইনস্টল করা হয়েছে"
 install_success_msg = "প্লাগইন সফলভাবে ইনস্টল করা হয়েছে।"
 install_fail_title = "ইনস্টলেশন ব্যর্থ হয়েছে"
@@ -431,7 +431,7 @@ recorder_modifier_hint = "এখন একটি অক্ষর, সংখ্�
 recorder_hint_confirm = "পরিবর্তন করতে আরেকটি সমন্বয় চাপুন · Esc মুছতে"
 recorder_invalid_key = "এই কী শর্টকাট হিসেবে ব্যবহার করা যাবে না"
 preset_label = "হটকি প্রিসেট"
-preset_legacy = "লিগ্যাসি QTranslate"
+preset_legacy = "লিগ্যাসি LazyLang"
 preset_modern = "আধুনিক"
 preset_custom = "কাস্টম"
 show_main_group = "মূল উইন্ডো দেখান"
@@ -522,7 +522,7 @@ column_actions = "কাজ"
 command_list_accessible_name = "কীবোর্ড শর্টকাট"
 row_actions_accessible_name = "শর্টকাটের কাজ"
 row_actions_accessible_description = "%s-এর শর্টকাটের কাজ"
-global_scope_hint = "গ্লোবাল হটকি বন্ধ করলে শুধু QTranslate-এর বাইরে কাজ করা শর্টকাটগুলো বন্ধ হয়। QTranslate ফোকাসে থাকাকালীন কাজ করা শর্টকাটগুলো সক্রিয় থাকে।"
+global_scope_hint = "গ্লোবাল হটকি বন্ধ করলে শুধু LazyLang-এর বাইরে কাজ করা শর্টকাটগুলো বন্ধ হয়। LazyLang ফোকাসে থাকাকালীন কাজ করা শর্টকাটগুলো সক্রিয় থাকে।"
 recorder_reserved_capture_key = "Enter ও Esc ক্যাপচার ডায়ালগের জন্য সংরক্ষিত। Ctrl+Enter-এর মতো মডিফায়ার-সহ সমন্বয় ব্যবহার করুন"
 
 
@@ -713,10 +713,10 @@ saved = "সংরক্ষিত"
 # OTHER DIALOGS
 # ===================================================================
 [about_dialog]
-title = "QTranslate সম্পর্কে"
-description = "মূল QTranslate প্রকল্পটি পরিত্যক্ত হয়েছিল। এটি একটি সম্পূর্ণ নতুন সংস্করণ — একই ধারণা, তবে প্লাগইন-ভিত্তিক যাতে অ্যাপটি সর্বদা সচল থাকে।"
+title = "LazyLang সম্পর্কে"
+description = "LazyLang — প্লাগইন সমর্থিত ডেস্কটপ অনুবাদক"
 support_button = "এই প্রকল্পটি সমর্থন করুন ♥"
-donation_nudge = "আপনি QTranslate দিয়ে অনেক অনুবাদ করেছেন! যদি এটি উপকারী মনে করেন, তাহলে প্রকল্পটি সমর্থন করার কথা বিবেচনা করুন (About → Support ♥)"
+donation_nudge = "আপনি LazyLang দিয়ে অনেক অনুবাদ করেছেন! যদি এটি উপকারী মনে করেন, তাহলে প্রকল্পটি সমর্থন করার কথা বিবেচনা করুন (About → Support ♥)"
 
 [history_dialog]
 title = "অনুবাদ ইতিহাস"
@@ -758,7 +758,7 @@ manage_presets  = "প্রিসেট পরিচালনা করুন..
 
 [update_dialog]
 title = "আপডেট উপলব্ধ"
-header = "QTranslate-এর একটি নতুন ভার্সন উপলব্ধ!"
+header = "LazyLang-এর একটি নতুন ভার্সন উপলব্ধ!"
 # %1$s = new version number, %2$s = current version number
 details_format = "ভার্সন %s এখন উপলব্ধ (আপনার কাছে %s আছে)। আপনি কি আপডেট করতে চান?"
 skip_button = "এই ভার্সনটি এড়িয়ে যান"
@@ -770,7 +770,7 @@ view_on_github_button = "GitHub-এ দেখুন"
 # CLOSE DIALOG
 # ===================================================================
 [close_dialog]
-title           = "QTranslate বন্ধ করুন"
+title           = "LazyLang বন্ধ করুন"
 message         = "আপনি কি করতে চান?"
 minimize_to_tray = "ট্রে-তে মিনিমাইজ করুন"
 exit            = "প্রস্থান করুন"
@@ -958,7 +958,7 @@ per_host_connections = "একবারে একটি পরিষেবায
 total_connections = "মোট:"
 connections_hint = "একটি পরিষেবায় অনেক সংযোগ খুললে তা দ্রুত হয় না এবং রেট সীমার কারণ হতে পারে। সীমাটি আনুমানিক।"
 applies_group = "পরিবর্তন প্রয়োগ"
-applies_hint = "নেটওয়ার্ক সেটিংস সংরক্ষণের পর করা অনুরোধে প্রযোজ্য হয়। কোনো পরিষেবা পুরনো সেটিংস ব্যবহার করছে মনে হলে QTranslate রিস্টার্ট করুন।"
+applies_hint = "নেটওয়ার্ক সেটিংস সংরক্ষণের পর করা অনুরোধে প্রযোজ্য হয়। কোনো পরিষেবা পুরনো সেটিংস ব্যবহার করছে মনে হলে LazyLang রিস্টার্ট করুন।"
 proxy_password_clear = "সংরক্ষিত পাসওয়ার্ড মুছুন"
 proxy_password_hint = "পাসওয়ার্ড সেটিংস ফাইলে নয়, সিক্রেট স্টোরে রাখা হয়। ফাঁকা মানে কোনো পাসওয়ার্ড নেই; সংরক্ষিত পাসওয়ার্ড মুছুন চাপলে সংরক্ষিত পাসওয়ার্ড মুছে যায়।"
 advanced_group = "উন্নত নেটওয়ার্ক সেটিংস"

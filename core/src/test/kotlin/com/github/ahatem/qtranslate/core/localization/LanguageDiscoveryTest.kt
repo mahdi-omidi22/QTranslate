@@ -22,7 +22,7 @@ class LanguageDiscoveryTest {
 
     @Test
     fun `every shipped language file is discovered with selector metadata`() = runTest {
-        val appData = Files.createTempDirectory("qtranslate-language-discovery").toFile()
+        val appData = Files.createTempDirectory("lazylang-language-discovery").toFile()
         val manager = LocalizationManager(
             appDataDirectory = appData,
             parser = LanguageTomlParser(),

@@ -44,7 +44,7 @@ class GeneralPanelPlatformTest {
 
     private val localizer by lazy {
         LocalizationManager(
-            Files.createTempDirectory("qtranslate-general-platform").toFile(),
+            Files.createTempDirectory("lazylang-general-platform").toFile(),
             LanguageTomlParser(),
             logger,
         )
@@ -56,7 +56,7 @@ class GeneralPanelPlatformTest {
     }
 
     private fun store(configuration: Configuration = Configuration.DEFAULT): SettingsStore = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-general-platform-store").toFile()
+        val directory = Files.createTempDirectory("lazylang-general-platform-store").toFile()
         val repository = SettingsRepository(directory, Json { ignoreUnknownKeys = true }, logger)
         repository.updateConfiguration(configuration)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)

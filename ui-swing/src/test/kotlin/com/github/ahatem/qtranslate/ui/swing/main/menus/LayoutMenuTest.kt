@@ -71,7 +71,7 @@ class LayoutMenuTest {
         extraOutputBackward = "Backward", extraOutputSummarize = "Summary", extraOutputRewrite = "Rewrite",
         viewOptions = "Options", dictionary = "Dictionary", isDictionaryPanelOpen = false, imageSearch = "Image",
         recognizeText = "OCR", history = "History", translateDocument = "Document", settings = "Settings",
-        help = "Help", howToUse = "How", aboutQTranslate = "About", contactUs = "Contact",
+        help = "Help", howToUse = "How", aboutLazyLang = "About", contactUs = "Contact",
         autoCheckForUpdates = "Auto", checkForUpdates = "Check", exit = "Exit", layoutPresets = "Layout Presets",
         layoutComparisonAvailable = comparisonAvailable, showStatusBar = "Show Status Bar",
         layoutMenu = if (layoutMenu) {

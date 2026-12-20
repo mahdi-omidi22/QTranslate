@@ -70,7 +70,7 @@ internal class MainStoreFixture(
     val scope = CoroutineScope(
         SupervisorJob() + (dispatcher ?: testScope?.coroutineContext?.get(ContinuationInterceptor) ?: Dispatchers.IO)
     )
-    private val directory = Files.createTempDirectory("qtranslate-main-store").toFile()
+    private val directory = Files.createTempDirectory("lazylang-main-store").toFile()
     private val httpClient = HttpClient()
     val settings = MutableStateFlow(configuration)
     val manager = ActiveServiceManager(MutableStateFlow(services), settings)
@@ -87,7 +87,7 @@ internal class MainStoreFixture(
         checkForUpdatesUseCase = CheckForUpdatesUseCase(
             currentVersion = "0.0.0",
             settingsState = settings,
-            updater = Updater("ahatem", "QTranslate", httpClient, SilentLogger),
+            updater = Updater("mahdi-omidi22", "QTranslate", httpClient, SilentLogger),
             notificationBus = NotificationBus(),
             loggerFactory = SilentLoggerFactory,
         ),

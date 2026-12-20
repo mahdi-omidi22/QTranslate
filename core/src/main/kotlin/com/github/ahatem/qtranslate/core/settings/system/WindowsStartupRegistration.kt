@@ -13,7 +13,7 @@ import java.io.File
  * purpose:
  * ```
  * HKCU\Software\Microsoft\Windows\CurrentVersion\Run
- *   QTranslate = "<launcher command>"
+ *   LazyLang = "<launcher command>"
  * ```
  * Only this application's own value is ever written or removed; the key and every unrelated value
  * are left alone.
@@ -21,9 +21,9 @@ import java.io.File
  * ### Launcher command
  * The Windows release is a jpackage app-image whose launcher path the runtime exposes as the
  * `jpackage.app-path` system property, so the registered command is the quoted path of the
- * running `QTranslate.exe` followed by the [STARTUP_ARGUMENT] marker — never dependent on the
+ * running `LazyLang.exe` followed by the [STARTUP_ARGUMENT] marker — never dependent on the
  * working directory. A portable
- * `java -jar QTranslate.jar` run registers `javaw -jar "<jar>" --startup` instead. Anything else (IDE runs,
+ * `java -jar LazyLang.jar` run registers `javaw -jar "<jar>" --startup` instead. Anything else (IDE runs,
  * tests, a bare classes directory) resolves to nothing and registration refuses rather than
  * writing a bogus command — ordinary development runs must not pollute the user's startup.
  *
@@ -108,13 +108,13 @@ class WindowsStartupRegistration(
         const val RUN_KEY = "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"
 
         /** This application's value under [RUN_KEY]. Only this value is ever touched. */
-        const val VALUE_NAME = "QTranslate"
+        const val VALUE_NAME = "LazyLang"
 
         /**
          * Explicit invocation marker appended to the registered startup command.
          *
          * The persisted `launchOnSystemStartup` setting alone must never decide whether this
-         * process starts hidden: a user with startup enabled may still launch QTranslate
+         * process starts hidden: a user with startup enabled may still launch LazyLang
          * manually later, and that manual launch must show the main window. Only a process
          * actually carrying this argument — i.e. one Windows started from the registration —
          * starts hidden in the tray.
@@ -136,7 +136,7 @@ class WindowsStartupRegistration(
             if (path.startsWith("\"") && path.endsWith("\"") && path.length >= 2) path
             else "\"$path\""
 
-        /** Startup command for a packaged launcher such as the jpackage `QTranslate.exe`. */
+        /** Startup command for a packaged launcher such as the jpackage `LazyLang.exe`. */
         fun startupCommandForExecutable(exePath: String): String = "${quote(exePath)} $STARTUP_ARGUMENT"
 
         /** Startup command for a portable `java -jar` run. Console-free `javaw`, quoted throughout. */
@@ -205,7 +205,7 @@ class WindowsStartupRegistration(
          *
          * A typical line looks like:
          * ```
-         *     QTranslate    REG_SZ    "C:\Program Files\QTranslate\QTranslate.exe"
+         *     LazyLang    REG_SZ    "C:\Program Files\LazyLang\LazyLang.exe"
          * ```
          */
         fun parseCurrentCommand(queryOutput: String, valueName: String = VALUE_NAME): String? {

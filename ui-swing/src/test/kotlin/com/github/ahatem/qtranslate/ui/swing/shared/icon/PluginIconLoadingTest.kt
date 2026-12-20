@@ -17,7 +17,7 @@ class PluginIconLoadingTest {
     @Test
     fun `a plugin icon loads through its own class loader while application icons resolve through the set`() {
         val path = "plugin-assets/my-service.svg"
-        val jar = File.createTempFile("qtranslate-fake-plugin", ".jar").apply { deleteOnExit() }
+        val jar = File.createTempFile("lazylang-fake-plugin", ".jar").apply { deleteOnExit() }
         JarOutputStream(jar.outputStream()).use { out ->
             out.putNextEntry(JarEntry(path))
             out.write(

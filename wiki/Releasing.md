@@ -1,4 +1,4 @@
-# Releasing QTranslate
+# Releasing LazyLang
 
 This is the maintainer procedure for a future release. A tag matching `v*.*.*` starts `.github/workflows/release.yml` and publishes a non-draft GitHub Release. Finish candidate validation before pushing a tag.
 
@@ -23,16 +23,16 @@ The complete platform evidence comes from PR CI on the same candidate commit:
 
 - Linux extracts the real portable ZIP and probes it offline with Java 17 and Java 21. The bounded readiness probe checks packaged plugin discovery, initialization, JLayer, and resource inventory.
 - macOS extracts the same portable ZIP, runs readiness, and checks both arm64 and x86_64 slices of the packaged Vision and spell helpers.
-- Windows packages that portable ZIP using `.github/scripts/package-windows.ps1`, the same recipe as the tag workflow. Download the `qtranslate-windows-candidate` PR artifact. Its verifier checks package inventory, bundled Java, plugin readiness through bundled Java, and `QTranslate.exe --release-probe` with `JAVA_HOME` cleared. Both probes are bounded and exit without opening the UI.
+- Windows packages that portable ZIP using `.github/scripts/package-windows.ps1`, the same recipe as the tag workflow. Download the `lazylang-windows-candidate` PR artifact. Its verifier checks package inventory, bundled Java, plugin readiness through bundled Java, and `LazyLang.exe --release-probe` with `JAVA_HOME` cleared. Both probes are bounded and exit without opening the UI.
 - The `Verify complete release inventory` CI job assembles all variants, includes the Windows ZIP, checks metadata and size results, and rehashes every release artifact. The tag workflow repeats the Windows package verifier and full inventory verification before its publish step.
 
 Do not tag until code/tests, plugin smoke, release variants, class-version checks, size budgets, Linux Java 17/21, Windows candidate, macOS candidate and universal helpers, metadata, checksums, exact version alignment, and required manual QA are green. A PR candidate is the first Windows package test, not a prerelease tag.
 
 ## Manual QA
 
-Run `.\gradlew.bat runWithPlugins` on a supported desktop, and test the extracted candidate on Windows by launching `QTranslate.exe` without depending on `JAVA_HOME`. Confirm a second instance hands focus to the first and exits, then restart to check settings persistence. Cover:
+Run `.\gradlew.bat runWithPlugins` on a supported desktop, and test the extracted candidate on Windows by launching `LazyLang.exe` without depending on `JAVA_HOME`. Confirm a second instance hands focus to the first and exits, then restart to check settings persistence. Cover:
 
-- QTranslate Light and Dark, OS synchronization, and a custom theme; narrow and wide service selectors; LTR and RTL visual quality, especially English and Arabic.
+- LazyLang Light and Dark, OS synchronization, and a custom theme; narrow and wide service selectors; LTR and RTL visual quality, especially English and Arabic.
 - Google, Bing, Mozhi, MyMemory, Reverso, Yandex, and DeepL translation where available; actionable errors for unavailable endpoints, rate limits, and missing credentials.
 - TTS, OCR, spell check, dictionary, Quick Translate, global hotkeys, tray, and history.
 - DOCX, PDF, TXT, SRT, and VTT translation; cancellation and responsiveness during slow requests and large documents.
@@ -58,16 +58,16 @@ Windows ships one archive and, once Authenticode signing lands, one installer. D
 |---|---|---|
 | Installer type | MSI, built with WiX 3 from a jpackage app-image | `.github/scripts/package-windows.ps1` |
 | Install scope | Per-user (no elevation, no `ALLUSERS`) | `--win-per-user-install` |
-| Install directory | `%LOCALAPPDATA%\QTranslate` (`[LocalAppDataFolder]QTranslate`) | jpackage MSI directory table |
-| Product registration | `HKCU\Software\QTranslate contributors\QTranslate\<ProductVersion>`, Add/Remove Programs entry in the user's hive (Windows 11 24H2+ surfaces per-user entries from HKLM) | generated MSI tables |
-| Start Menu shortcut | `%APPDATA%\Microsoft\Windows\Start Menu\Programs\QTranslate\QTranslate.lnk` | `--win-menu --win-menu-group QTranslate` |
+| Install directory | `%LOCALAPPDATA%\LazyLang` (`[LocalAppDataFolder]LazyLang`) | jpackage MSI directory table |
+| Product registration | `HKCU\Software\LazyLang contributors\LazyLang\<ProductVersion>`, Add/Remove Programs entry in the user's hive (Windows 11 24H2+ surfaces per-user entries from HKLM) | generated MSI tables |
+| Start Menu shortcut | `%APPDATA%\Microsoft\Windows\Start Menu\Programs\LazyLang\LazyLang.lnk` | `--win-menu --win-menu-group LazyLang` |
 | Upgrade identity | `UpgradeCode` from `.github/windows-upgrade-uuid.txt`; never regenerate it | `--win-upgrade-uuid` |
 | Product code | Derived by jpackage from vendor, name and version; changes every version, identical across scopes | jpackage `WinMsiBundler` |
-| User data | `%APPDATA%\QTranslate`; the installation directory is never written | `AppDataLayout` |
-| Published artifact today | `QTranslate-<version>-windows-x64.zip` only (portable, carries `portable.flag`) | `release.yml` |
+| User data | `%APPDATA%\LazyLang`; the installation directory is never written | `AppDataLayout` |
+| Published artifact today | `LazyLang-<version>-windows-x64.zip` only (portable, carries `portable.flag`) | `release.yml` |
 | MSI publication | Blocked on Authenticode signing; the unsigned MSI is a CI artifact only | `release.yml`, `ci.yml`, [Development](../docs/Development.md) |
 
-Per-user is the correct scope for this application: it needs no machine-wide resource. It registers no file association and no protocol handler, autostart is the per-user `HKCU` Run key (`WindowsStartupRegistration`), global hotkeys are in-session, and plugins and settings live under `%APPDATA%`. The one cross-user coupling is the single-instance socket on localhost port 49185 (`SingleInstanceGuard`): two sessions on one machine cannot both run the application. That predates the installer and is not something an install scope can fix.
+Per-user is the correct scope for this application: it needs no machine-wide resource. It registers no file association and no protocol handler, autostart is the per-user `HKCU` Run key (`WindowsStartupRegistration`), global hotkeys are in-session, and plugins and settings live under `%APPDATA%`. The one cross-user coupling is the single-instance socket on localhost port 48172 (`SingleInstanceGuard`): two sessions on one machine cannot both run the application. That predates the installer and is not something an install scope can fix.
 
 Scope rules:
 
@@ -85,23 +85,23 @@ The published ZIP is not a winget installer. It carries `portable.flag`, so the 
 
 Manifest set (schema 1.6 or later, produced and validated by `wingetcreate`):
 
-| File | Contents for QTranslate |
+| File | Contents for LazyLang |
 |---|---|
-| `QTranslate.QTranslate.yaml` | `PackageVersion`, `DefaultLocale: en-US` |
-| `QTranslate.QTranslate.installer.yaml` | `InstallerType: msi`, `Scope: user`, `Architecture: x64`, `InstallerUrl`, `InstallerSha256`, `UpgradeBehavior: install`, `InstallerSwitches` silent `/qn /norestart`, `InstallerSuccessCodes: [3010]`, and `AppsAndFeaturesEntries` with `DisplayName: QTranslate`, `Publisher: QTranslate contributors`, `UpgradeCode` from `.github/windows-upgrade-uuid.txt` |
-| `QTranslate.QTranslate.locale.en-US.yaml` | `Publisher`, `PackageName`, `License: MPL-2.0`, `ShortDescription`, `Moniker`, tags, repository and issue URLs |
+| `LazyLang.LazyLang.yaml` | `PackageVersion`, `DefaultLocale: en-US` |
+| `LazyLang.LazyLang.installer.yaml` | `InstallerType: msi`, `Scope: user`, `Architecture: x64`, `InstallerUrl`, `InstallerSha256`, `UpgradeBehavior: install`, `InstallerSwitches` silent `/qn /norestart`, `InstallerSuccessCodes: [3010]`, and `AppsAndFeaturesEntries` with `DisplayName: LazyLang`, `Publisher: LazyLang contributors`, `UpgradeCode` from `.github/windows-upgrade-uuid.txt` |
+| `LazyLang.LazyLang.locale.en-US.yaml` | `Publisher`, `PackageName`, `License: MPL-2.0`, `ShortDescription`, `Moniker`, tags, repository and issue URLs |
 
 Requirements that follow from the current MSI:
 
-- `PackageIdentifier` is fixed by the first accepted submission. `QTranslate.QTranslate` matches the product name. Winget correlates an installed product with a manifest through Add/Remove Programs, so the manifest `Publisher` and the ARP publisher (`QTranslate contributors`, from `--vendor`) must agree; `AppsAndFeaturesEntries` is the sanctioned way to record the ARP publisher when it differs from the identifier. If moderation objects to the difference, changing `--vendor` to `QTranslate` is the alternative, and it does not affect upgrade identity because the `UpgradeCode` is pinned.
+- `PackageIdentifier` is fixed by the first accepted submission. `LazyLang.LazyLang` matches the product name. Winget correlates an installed product with a manifest through Add/Remove Programs, so the manifest `Publisher` and the ARP publisher (`LazyLang contributors`, from `--vendor`) must agree; `AppsAndFeaturesEntries` is the sanctioned way to record the ARP publisher when it differs from the identifier. If moderation objects to the difference, changing `--vendor` to `LazyLang` is the alternative, and it does not affect upgrade identity because the `UpgradeCode` is pinned.
 - `PackageVersion` must be the MSI `ProductVersion` that Add/Remove Programs shows. Windows Installer allows only `major.minor.build` (255.255.65535), so a version with a prerelease or build suffix cannot be published. That is also why prereleases are not submitted: two release candidates of one base share a `ProductVersion`.
 - `InstallerSha256` and `InstallerUrl` must describe one immutable file. GitHub release asset URLs are stable and a tag is never moved, so they satisfy that; an MSI that is rebuilt or re-uploaded after the manifest is merged does not.
-- Because `UpgradeBehavior` is `install` and the MSI carries the pinned `UpgradeCode`, `winget upgrade` replaces the previous version in place rather than installing beside it. The in-place upgrade and the uninstall both keep `%APPDATA%\QTranslate`, so a winget-managed installation keeps the user's history and settings.
+- Because `UpgradeBehavior` is `install` and the MSI carries the pinned `UpgradeCode`, `winget upgrade` replaces the previous version in place rather than installing beside it. The in-place upgrade and the uninstall both keep `%APPDATA%\LazyLang`, so a winget-managed installation keeps the user's history and settings.
 
 Publishing and updating, all outside this repository:
 
 1. Sign the MSI and publish it as a release asset with its `SHA256SUMS.txt` entry.
 2. First submission: `wingetcreate new <msi-url>` in a fork of `microsoft/winget-pkgs`, review the generated manifests against the table above, run `winget validate <dir>` and a `winget install --manifest <dir>` test, then open the pull request.
-3. Each later release: `wingetcreate update QTranslate.QTranslate --version <version> --urls <msi-url> --submit` and review the pull request it opens.
+3. Each later release: `wingetcreate update LazyLang.LazyLang --version <version> --urls <msi-url> --submit` and review the pull request it opens.
 
 Known limitation to document for users: the in-application update prompt still offers the Windows ZIP. A user who follows it after installing with winget extracts a second copy instead of upgrading the installed one, and the single-instance guard then makes the second copy exit silently. Pointing the updater at the release page for installed builds is a separate change.

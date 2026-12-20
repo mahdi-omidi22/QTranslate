@@ -52,7 +52,7 @@ class LayoutPanelTest {
     }
 
     private val localizer by lazy {
-        LocalizationManager(Files.createTempDirectory("qtranslate-layout-test").toFile(), LanguageTomlParser(), logger)
+        LocalizationManager(Files.createTempDirectory("lazylang-layout-test").toFile(), LanguageTomlParser(), logger)
     }
 
     /** Scripted answers, and a record of what was asked. */
@@ -83,7 +83,7 @@ class LayoutPanelTest {
     }
 
     private fun store(config: Configuration): SettingsStore = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-layout-store").toFile()
+        val directory = Files.createTempDirectory("lazylang-layout-store").toFile()
         val repository = SettingsRepository(directory, Json { ignoreUnknownKeys = true }, logger)
         repository.updateConfiguration(config)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)

@@ -46,7 +46,7 @@ class PluginSettingsFormTest {
 
     private val localizer by lazy {
         LocalizationManager(
-            Files.createTempDirectory("qtranslate-plugin-form").toFile(),
+            Files.createTempDirectory("lazylang-plugin-form").toFile(),
             LanguageTomlParser(),
             SilentLogger,
         )

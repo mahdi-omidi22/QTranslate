@@ -1,7 +1,7 @@
 {
   "name": "Ioskeley Light",
   "dark": false,
-  "author": "QTranslate",
+  "author": "LazyLang",
   "parentTheme": "IntelliJ",
   "colors": {
     "canvas": "#F2F0EA",

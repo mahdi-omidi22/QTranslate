@@ -62,8 +62,8 @@ dependencies {
 }
 
 tasks.shadowJar {
-    // Output: QTranslate.jar — the name users will see and double-click
-    archiveBaseName.set("QTranslate")
+    // Output: LazyLang.jar — the name users will see and double-click
+    archiveBaseName.set("LazyLang")
     archiveClassifier.set("")
     archiveVersion.set("")
 
@@ -85,7 +85,7 @@ tasks.shadowJar {
 val manualQaPluginProjects = rootProject.subprojects.filter {
     it.path.startsWith(":plugins:") && it.path != ":plugins:common"
 }
-val manualQaDirectory = layout.buildDirectory.dir("manual-qa")
+val manualQaDirectory = layout.buildDirectory.dir("lazylang-qa")
 val externalPluginsDirectory = providers.gradleProperty("pluginsDir")
     .orElse(rootProject.layout.projectDirectory.dir("plugins").asFile.absolutePath)
 
@@ -113,7 +113,7 @@ val prepareManualQaPlugins by tasks.registering(Sync::class) {
 /**
  * Stages the language files and themes beside the plugins.
  *
- * The app reads both from its data directory, which for manual QA is `build/manual-qa/app-data`.
+ * The app reads both from its data directory, which for manual QA is `build/lazylang-qa/app-data`.
  * Only plugins were being staged, so the directories existed — `LocalizationManager` creates them
  * — and were empty. The interface-language list came up with nothing in it, and no theme but the
  * built-in ones was selectable, which made every manual pass on localization or theming
@@ -152,7 +152,7 @@ val prepareManualQaRuntime by tasks.registering(Delete::class) {
 
 tasks.register<JavaExec>("runWithPlugins") {
     group = "application"
-    description = "Launches the full QTranslate UI with bundled and external plugins for manual QA."
+    description = "Launches the full LazyLang UI with bundled and external plugins for manual QA."
     dependsOn(prepareManualQaRuntime)
     classpath = sourceSets.main.get().runtimeClasspath
     mainClass.set(application.mainClass)

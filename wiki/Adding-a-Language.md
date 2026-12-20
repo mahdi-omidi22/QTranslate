@@ -1,13 +1,13 @@
 # Adding a UI Language
 
-QTranslate's interface can be translated into any language using a plain TOML file. No programming knowledge required — if you can edit a text file, you can add a language.
+LazyLang's interface can be translated into any language using a plain TOML file. No programming knowledge required — if you can edit a text file, you can add a language.
 
 ---
 
 ## Bundled languages
 
 English (US) is the source language, embedded directly in the application as the fallback every
-other language completes from — it isn't a file under `languages/`. Alongside it, QTranslate ships
+other language completes from — it isn't a file under `languages/`. Alongside it, LazyLang ships
 19 `languages/*.toml` files and is always able to use any of them:
 
 | Language | File | RTL |
@@ -36,11 +36,11 @@ other language completes from — it isn't a file under `languages/`. Alongside 
 
 ## Quick start
 
-**1. Find your QTranslate data folder**
+**1. Find your LazyLang data folder**
 
 The path is printed in the logs at startup:
 ```
-[INFO] [Main] App data directory: C:\Users\you\QTranslate
+[INFO] [Main] App data directory: C:\Users\you\LazyLang
 ```
 
 **2. Copy the English source file**
@@ -86,7 +86,7 @@ translators = ["your-handle"]    # GitHub handles — see below
 rtl         = true               # true for right-to-left languages, false otherwise
 ```
 
-`rtl = true` tells QTranslate to mirror the entire layout — all panels, buttons, and text alignment flip automatically. Set this for Arabic, Hebrew, Farsi, Urdu, and any other right-to-left language.
+`rtl = true` tells LazyLang to mirror the entire layout — all panels, buttons, and text alignment flip automatically. Set this for Arabic, Hebrew, Farsi, Urdu, and any other right-to-left language.
 
 #### Crediting yourself
 
@@ -96,7 +96,7 @@ rtl         = true               # true for right-to-left languages, false other
 translators = ["ahatem", "your-handle"]
 ```
 
-A translation is rarely the work of one person for long, and everyone who has worked on it stays credited. QTranslate shows these names beside the language in Settings, so this is what the people using your work will see.
+A translation is rarely the work of one person for long, and everyone who has worked on it stays credited. LazyLang shows these names beside the language in Settings, so this is what the people using your work will see.
 
 GitHub handles rather than names and email addresses: a handle is unique, it links to your profile, and it keeps your address out of a public repository where it would only attract spam. Git already records your name and email on the commit itself.
 
@@ -208,7 +208,7 @@ The filename must be a valid BCP 47 code. `arabic.toml` won't be recognised — 
 ## Tips
 
 - **Start with `[common]`** — these strings appear everywhere and have the most visible impact per line translated
-- **RTL and fonts** — if Arabic, Hebrew, or other RTL text looks wrong, make sure your system has the fonts installed. QTranslate uses your system's fallback font for characters the UI font can't render
+- **RTL and fonts** — if Arabic, Hebrew, or other RTL text looks wrong, make sure your system has the fonts installed. LazyLang uses your system's fallback font for characters the UI font can't render
 - **Reload without restarting** — switch to a different language in Settings and back to reload your file. No restart needed
 - **When in doubt, leave it in English** — a fallback is always better than a wrong translation. Mistranslated button labels are confusing; English fallbacks are just slightly incomplete
 
@@ -225,7 +225,7 @@ Two options:
 
 **Option 2 — Just attach it**
 
-[Open an issue](https://github.com/ahatem/qtranslate/issues/new) and attach the `.toml` file — we'll add it for you. No Git required.
+[Open an issue](https://github.com/mahdi-omidi22/QTranslate/issues/new) and attach the `.toml` file — we'll add it for you. No Git required.
 
 ---
 

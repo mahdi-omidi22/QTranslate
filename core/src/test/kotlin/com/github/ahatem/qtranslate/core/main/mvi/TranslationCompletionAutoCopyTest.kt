@@ -126,7 +126,7 @@ class TranslationCompletionAutoCopyTest {
             comparison?.let { put(it.key, it) }
         }
         val manager = ActiveServiceManager(MutableStateFlow(services), settings)
-        val directory = Files.createTempDirectory("qtranslate-auto-copy-completion").toFile()
+        val directory = Files.createTempDirectory("lazylang-auto-copy-completion").toFile()
         directories += directory
         return TranslateTextUseCase(
             scope = scope,

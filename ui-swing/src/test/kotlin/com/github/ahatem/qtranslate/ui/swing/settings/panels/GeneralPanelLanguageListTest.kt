@@ -77,9 +77,9 @@ class GeneralPanelLanguageListTest {
         val running = localizer.launchLanguage!!.tag
         val store = fixture.store(Configuration.DEFAULT.copy(interfaceLanguage = running))
         val panel = onEdt { GeneralPanel(store, localizer, fixture.newScope(), openEditor = {}) }
-        assertTrue(localizer.getString("settings_appearance.language_restart").startsWith("Restart QTranslate"))
+        assertTrue(localizer.getString("settings_appearance.language_restart").startsWith("Restart LazyLang"))
         val hint = onEdt {
-            descendants(panel).filterIsInstance<JLabel>().single { it.text.orEmpty().contains("Restart QTranslate") }
+            descendants(panel).filterIsInstance<JLabel>().single { it.text.orEmpty().contains("Restart LazyLang") }
         }
 
         onEdt { panel.render(store.state.value) }

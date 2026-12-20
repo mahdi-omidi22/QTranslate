@@ -303,7 +303,7 @@ class RegionMenuTest {
             override fun warn(message: String) = Unit
             override fun error(message: String, error: Throwable?) = Unit
         }
-        val localizer = LocalizationManager(Files.createTempDirectory("qtranslate-region").toFile(), LanguageTomlParser(), logger)
+        val localizer = LocalizationManager(Files.createTempDirectory("lazylang-region").toFile(), LanguageTomlParser(), logger)
         if (rtl) {
             File(localizer.languagesDirectory, "ar-SA.toml").writeText(
                 "[meta]\nname = \"Test\"\nnative_name = \"Test\"\nlocale = \"ar-SA\"\nrtl = true\n"

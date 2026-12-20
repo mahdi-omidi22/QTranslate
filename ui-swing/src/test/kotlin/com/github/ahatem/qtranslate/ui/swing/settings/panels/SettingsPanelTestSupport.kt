@@ -24,7 +24,7 @@ internal class SettingsPanelFixture {
 
     val localizer: LocalizationManager by lazy {
         LocalizationManager(
-            File(Files.createTempDirectory("qtranslate-settings-languages").toFile(), "languages"),
+            File(Files.createTempDirectory("lazylang-settings-languages").toFile(), "languages"),
             LanguageTomlParser(),
             SilentLogger,
         )
@@ -34,7 +34,7 @@ internal class SettingsPanelFixture {
 
     /** A store seeded with [configuration] and persisted through a real repository in a temp directory. */
     fun store(configuration: Configuration = Configuration.DEFAULT): SettingsStore = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-settings-store").toFile()
+        val directory = Files.createTempDirectory("lazylang-settings-store").toFile()
         val repository = SettingsRepository(directory, Json { ignoreUnknownKeys = true }, SilentLogger)
         repository.updateConfiguration(configuration)
         SettingsStore(repository, SilentLogger, newScope(), configuration)
@@ -65,8 +65,8 @@ internal fun shippedLanguageTags(): List<String> =
 
 /** A localizer with [tag] loaded from the shipped files, placed the way a distribution installs them. */
 internal fun shippedLocalizerFor(tag: String): LocalizationManager {
-    val appData = Files.createTempDirectory("qtranslate-shipped-l10n").toFile()
-    val install = Files.createTempDirectory("qtranslate-shipped-l10n-install").toFile()
+    val appData = Files.createTempDirectory("lazylang-shipped-l10n").toFile()
+    val install = Files.createTempDirectory("lazylang-shipped-l10n-install").toFile()
     File(install, "languages").mkdirs()
     shippedLanguagesDirectory().listFiles { file -> file.extension == "toml" }
         .orEmpty()

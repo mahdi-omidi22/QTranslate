@@ -62,7 +62,7 @@ class PluginLifecycleConcurrencyTest {
 
     @Test
     fun `overlapping activation attempts produce exactly one live activation`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-lc-double-enable").toFile()
+        val directory = Files.createTempDirectory("lazylang-lc-double-enable").toFile()
         try {
             val manager = loadedManager(directory)
             manager.disablePlugin(ID)
@@ -88,7 +88,7 @@ class PluginLifecycleConcurrencyTest {
 
     @Test
     fun `a disable racing an in-flight activation settles to disabled with one callback set`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-lc-enable-disable").toFile()
+        val directory = Files.createTempDirectory("lazylang-lc-enable-disable").toFile()
         try {
             val stores = Stores(directory)
             val manager = loadedManager(directory, stores)
@@ -121,7 +121,7 @@ class PluginLifecycleConcurrencyTest {
 
     @Test
     fun `repeated activation and deactivation are idempotent`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-lc-idempotent").toFile()
+        val directory = Files.createTempDirectory("lazylang-lc-idempotent").toFile()
         try {
             val manager = loadedManager(directory)
 
@@ -146,7 +146,7 @@ class PluginLifecycleConcurrencyTest {
 
     @Test
     fun `transitions of unrelated plugins are not serialized against each other`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-lc-independent").toFile()
+        val directory = Files.createTempDirectory("lazylang-lc-independent").toFile()
         try {
             val plugins = directory.resolve("plugins")
             writePluginJar(plugins, "alpha.jar", "alpha", RecordingPlugin::class.java)
@@ -183,7 +183,7 @@ class PluginLifecycleConcurrencyTest {
 
     @Test
     fun `uninstall owns an in-flight activation — the activated instance is torn down exactly once`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-lc-enable-uninstall").toFile()
+        val directory = Files.createTempDirectory("lazylang-lc-enable-uninstall").toFile()
         try {
             val manager = loadedManager(directory)
             manager.disablePlugin(ID)
@@ -215,7 +215,7 @@ class PluginLifecycleConcurrencyTest {
 
     @Test
     fun `uninstall racing a disable fires onDisable exactly once`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-lc-disable-uninstall").toFile()
+        val directory = Files.createTempDirectory("lazylang-lc-disable-uninstall").toFile()
         try {
             val manager = loadedManager(directory)
 
@@ -247,7 +247,7 @@ class PluginLifecycleConcurrencyTest {
 
     @Test
     fun `two overlapping update resolutions construct exactly one instance`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-lc-double-resolve").toFile()
+        val directory = Files.createTempDirectory("lazylang-lc-double-resolve").toFile()
         try {
             val manager = pausedManager(directory)
             val before = PluginTestFixtures.Log.count("construct")
@@ -271,7 +271,7 @@ class PluginLifecycleConcurrencyTest {
 
     @Test
     fun `an install racing an uninstall finalizes the old instance before registering the new one`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-lc-install-uninstall").toFile()
+        val directory = Files.createTempDirectory("lazylang-lc-install-uninstall").toFile()
         try {
             val manager = loadedManager(directory)
 
@@ -361,7 +361,7 @@ class PluginLifecycleConcurrencyTest {
         for (race in races) {
             PluginTestFixtures.Log.resetAll()
             PluginTestFixtures.Gate.reset()
-            val directory = Files.createTempDirectory("qtranslate-lc-shutdown-race").toFile()
+            val directory = Files.createTempDirectory("lazylang-lc-shutdown-race").toFile()
             try {
                 val prepared = race.prepare(directory)
                 val manager = prepared.manager
@@ -398,7 +398,7 @@ class PluginLifecycleConcurrencyTest {
 
     @Test
     fun `after shutdown, new transitions are rejected and nothing is constructed or leaked`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-lc-shutdown-reject").toFile()
+        val directory = Files.createTempDirectory("lazylang-lc-shutdown-reject").toFile()
         try {
             val stores = Stores(directory)
             val manager = loadedManager(directory, stores)
@@ -427,7 +427,7 @@ class PluginLifecycleConcurrencyTest {
 
     @Test
     fun `two overlapping installs of one id register exactly one instance`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-lc-double-install").toFile()
+        val directory = Files.createTempDirectory("lazylang-lc-double-install").toFile()
         try {
             val stores = Stores(directory)
             val manager = stores.manager()
@@ -450,7 +450,7 @@ class PluginLifecycleConcurrencyTest {
 
     @Test
     fun `finalizing the same container twice runs the final callbacks once`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-lc-double-finalize").toFile()
+        val directory = Files.createTempDirectory("lazylang-lc-double-finalize").toFile()
         try {
             val jar = writePluginJar(directory, "plugin.jar", ID, RecordingPlugin::class.java)
             val loader = PluginLoader(SilentLogger, directory.resolve("cache"))
@@ -487,7 +487,7 @@ class PluginLifecycleConcurrencyTest {
 
     @Test
     fun `a transition outliving the shutdown settle is never overlapped by teardown`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-lc-straggler").toFile()
+        val directory = Files.createTempDirectory("lazylang-lc-straggler").toFile()
         try {
             val stores = Stores(directory)
             writePluginJar(directory.resolve("plugins"), "plugin.jar", ID, RecordingPlugin::class.java)

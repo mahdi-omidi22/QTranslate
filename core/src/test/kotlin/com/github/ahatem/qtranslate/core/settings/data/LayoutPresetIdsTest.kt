@@ -78,7 +78,7 @@ class LayoutPresetIdsTest {
 
     @Test
     fun `a stored compact layout loads as classic`() = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-layout").toFile()
+        val directory = Files.createTempDirectory("lazylang-layout").toFile()
         try {
             val logger = object : Logger {
                 override fun debug(message: String) = Unit

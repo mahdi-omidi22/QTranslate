@@ -253,10 +253,10 @@ class PluginsPanel(
             cursor      = Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
             foreground  = UIManager.getColor("Component.accentColor") ?: UIManager.getColor("Label.foreground")
             font        = font.deriveFont(font.size - 1f)
-            toolTipText = "https://github.com/topics/qtranslate-plugin"
+            toolTipText = "https://github.com/topics/lazylang-plugin"
             addMouseListener(object : MouseAdapter() {
                 override fun mouseClicked(e: MouseEvent) = runCatching {
-                    Desktop.getDesktop().browse(URI("https://github.com/topics/qtranslate-plugin"))
+                    Desktop.getDesktop().browse(URI("https://github.com/topics/lazylang-plugin"))
                 }.let {}
             })
         }
@@ -635,7 +635,7 @@ class PluginsPanel(
             add(buildMetadataItem(localizationManager.getString("settings_plugins.detail_category"),
                 PluginPanelModel.categories(plugin).joinToString(", ") { categoryName(it) }))
             add(buildMetadataItem(localizationManager.getString("settings_plugins.detail_api"),
-                "QTranslate API ${plugin.manifest.minApiVersion}+"))
+                "LazyLang API ${plugin.manifest.minApiVersion}+"))
             add(buildMetadataItem(localizationManager.getString("settings_plugins.detail_file"),
                 File(plugin.jarPath).name, plugin.jarPath))
             add(buildMetadataItem(localizationManager.getString("settings_plugins.detail_languages"),

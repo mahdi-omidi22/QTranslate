@@ -16,17 +16,16 @@ We recommend always running the latest release.
 
 **Please do not report security vulnerabilities through public GitHub issues.** A public issue exposes the vulnerability to everyone before it can be fixed.
 
-Use one of these private channels instead:
+Use private reporting for LazyLang issues when available.
 
-- **GitHub private vulnerability reporting** *(preferred)* — click **"Report a vulnerability"** on the [Security tab](https://github.com/ahatem/qtranslate/security/advisories/new)
-- **Email** — send details to `ahatem925@gmail.com` with the subject line `[QTranslate Security]`
+- **GitHub private vulnerability reporting** — click **"Report a vulnerability"** on the [Security tab](https://github.com/mahdi-omidi22/QTranslate/security/advisories/new)
 
 ### What to include
 
 - A description of the vulnerability and its potential impact
 - The component or feature affected (plugin system, hotkey handler, update checker, marketplace download, etc.)
 - Steps to reproduce or a proof-of-concept (if safe to share)
-- The QTranslate version, operating system, and Java version you tested against
+- The LazyLang version, operating system, and Java version you tested against
 - Any mitigations or workarounds you are aware of
 
 ### Response timeline
@@ -64,7 +63,7 @@ We follow responsible disclosure — please give us reasonable time to fix the i
 
 ## Plugin security note
 
-QTranslate plugins run inside the JVM with full access to the local filesystem and network. **Only install plugins from sources you trust.** The plugin verification system (JAR hash checking on install) protects against silent plugin replacement after installation, but it is not a substitute for trusting the source in the first place.
+LazyLang plugins run inside the JVM with full access to the local filesystem and network. **Only install plugins from sources you trust.** The plugin verification system (JAR hash checking on install) protects against silent plugin replacement after installation, but it is not a substitute for trusting the source in the first place.
 
 ---
 

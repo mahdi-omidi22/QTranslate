@@ -43,7 +43,7 @@ class LanguageTranslatorsTest {
     fun `the list wins when a file carries both`() {
         val meta = parseMeta(
             """
-            author = "QTranslate Team"
+            author = "LazyLang Team"
             translators = ["ahatem", "bovirus"]
             """.trimIndent()
         )

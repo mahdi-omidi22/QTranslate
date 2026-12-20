@@ -32,7 +32,7 @@ class WindowsStartupRegistrationTest {
     private fun registration(
         fake: FakeReg,
         osName: String = "Windows 10",
-        launcherCommand: String? = "\"C:\\Program Files\\QTranslate\\QTranslate.exe\""
+        launcherCommand: String? = "\"C:\\Program Files\\LazyLang\\LazyLang.exe\""
     ) = WindowsStartupRegistration(
         commandRunner = fake::run,
         osName = osName,
@@ -41,25 +41,25 @@ class WindowsStartupRegistrationTest {
 
     private fun queryOutputFor(command: String): String =
         "\nHKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\n" +
-            "    QTranslate    REG_SZ    $command\n"
+            "    LazyLang    REG_SZ    $command\n"
 
     // ---- command construction ------------------------------------------------
 
     @Test
     fun `startup commands quote paths once and put the startup marker last`() {
         assertEquals(
-            "\"C:\\Program Files\\QTranslate\\QTranslate.exe\" --startup",
-            WindowsStartupRegistration.startupCommandForExecutable("C:\\Program Files\\QTranslate\\QTranslate.exe"),
+            "\"C:\\Program Files\\LazyLang\\LazyLang.exe\" --startup",
+            WindowsStartupRegistration.startupCommandForExecutable("C:\\Program Files\\LazyLang\\LazyLang.exe"),
             "exe"
         )
         assertEquals(
-            "\"C:\\Java\\bin\\javaw.exe\" -jar \"C:\\Apps\\QTranslate\\QTranslate.jar\" --startup",
-            WindowsStartupRegistration.startupCommandForJar("C:\\Java\\bin\\javaw.exe", "C:\\Apps\\QTranslate\\QTranslate.jar"),
+            "\"C:\\Java\\bin\\javaw.exe\" -jar \"C:\\Apps\\LazyLang\\LazyLang.jar\" --startup",
+            WindowsStartupRegistration.startupCommandForJar("C:\\Java\\bin\\javaw.exe", "C:\\Apps\\LazyLang\\LazyLang.jar"),
             "jar fallback"
         )
         assertEquals(
-            "\"C:\\QTranslate\\QTranslate.exe\"",
-            WindowsStartupRegistration.quote("\"C:\\QTranslate\\QTranslate.exe\""),
+            "\"C:\\LazyLang\\LazyLang.exe\"",
+            WindowsStartupRegistration.quote("\"C:\\LazyLang\\LazyLang.exe\""),
             "already quoted"
         )
     }
@@ -69,13 +69,13 @@ class WindowsStartupRegistrationTest {
     @Test
     fun `enable writes the marker-bearing command to the per-user Run key`() {
         val fake = FakeReg()
-        val command = "\"C:\\Program Files\\QTranslate\\QTranslate.exe\" --startup"
+        val command = "\"C:\\Program Files\\LazyLang\\LazyLang.exe\" --startup"
 
         assertTrue(registration(fake, launcherCommand = command).setEnabled(true))
 
         val write = fake.calls.single { it.getOrNull(1) == "add" }
         assertEquals(
-            listOf("reg", "add", WindowsStartupRegistration.RUN_KEY, "/v", "QTranslate",
+            listOf("reg", "add", WindowsStartupRegistration.RUN_KEY, "/v", "LazyLang",
                 "/t", "REG_SZ", "/d", WindowsStartupRegistration.regDataArgument(command), "/f"),
             write
         )
@@ -87,8 +87,8 @@ class WindowsStartupRegistrationTest {
         // layer of quoting: plain embedded quotes never reach the registry, and a path with
         // spaces would be stored unquoted. Verified against live reg.exe during development.
         assertEquals(
-            "\\\"C:\\Program Files\\QTranslate\\QTranslate.exe\\\" --startup",
-            WindowsStartupRegistration.regDataArgument("\"C:\\Program Files\\QTranslate\\QTranslate.exe\" --startup")
+            "\\\"C:\\Program Files\\LazyLang\\LazyLang.exe\\\" --startup",
+            WindowsStartupRegistration.regDataArgument("\"C:\\Program Files\\LazyLang\\LazyLang.exe\" --startup")
         )
     }
 
@@ -105,7 +105,7 @@ class WindowsStartupRegistrationTest {
     @Test
     fun `disable removes only this application's value`() {
         val fake = FakeReg(
-            queryOutput = queryOutputFor("\"C:\\Program Files\\QTranslate\\QTranslate.exe\""),
+            queryOutput = queryOutputFor("\"C:\\Program Files\\LazyLang\\LazyLang.exe\""),
             queryExitCode = 0
         )
 
@@ -113,7 +113,7 @@ class WindowsStartupRegistrationTest {
 
         val delete = fake.calls.single { it.getOrNull(1) == "delete" }
         assertEquals(
-            listOf("reg", "delete", WindowsStartupRegistration.RUN_KEY, "/v", "QTranslate", "/f"),
+            listOf("reg", "delete", WindowsStartupRegistration.RUN_KEY, "/v", "LazyLang", "/f"),
             delete
         )
         // The key itself is never deleted, and no other value is named.
@@ -125,14 +125,14 @@ class WindowsStartupRegistrationTest {
         val fake = FakeReg(queryExitCode = 1)
 
         assertTrue(registration(fake).setEnabled(false))
-        assertEquals(listOf(listOf("reg", "query", WindowsStartupRegistration.RUN_KEY, "/v", "QTranslate")), fake.calls)
+        assertEquals(listOf(listOf("reg", "query", WindowsStartupRegistration.RUN_KEY, "/v", "LazyLang")), fake.calls)
     }
 
     // ---- reconcile: idempotence and staleness -----------------------------------
 
     @Test
     fun `reconcile skips the write when the entry is already correct`() {
-        val command = "\"C:\\Program Files\\QTranslate\\QTranslate.exe\" --startup"
+        val command = "\"C:\\Program Files\\LazyLang\\LazyLang.exe\" --startup"
         val fake = FakeReg(queryOutput = queryOutputFor(command), queryExitCode = 0)
 
         assertTrue(registration(fake, launcherCommand = command).reconcile(true))
@@ -145,10 +145,10 @@ class WindowsStartupRegistrationTest {
         // login launch from them would wrongly show the main window. They read back as stale
         // and are replaced with the marker-bearing command.
         val fake = FakeReg(
-            queryOutput = queryOutputFor("\"C:\\Program Files\\QTranslate\\QTranslate.exe\""),
+            queryOutput = queryOutputFor("\"C:\\Program Files\\LazyLang\\LazyLang.exe\""),
             queryExitCode = 0
         )
-        val command = "\"C:\\Program Files\\QTranslate\\QTranslate.exe\" --startup"
+        val command = "\"C:\\Program Files\\LazyLang\\LazyLang.exe\" --startup"
 
         assertTrue(registration(fake, launcherCommand = command).reconcile(true))
 
@@ -162,10 +162,10 @@ class WindowsStartupRegistrationTest {
     @Test
     fun `reconcile replaces a stale entry from an older install location`() {
         val fake = FakeReg(
-            queryOutput = queryOutputFor("\"D:\\Old\\QTranslate.exe\" --startup"),
+            queryOutput = queryOutputFor("\"D:\\Old\\LazyLang.exe\" --startup"),
             queryExitCode = 0
         )
-        val command = "\"C:\\Program Files\\QTranslate\\QTranslate.exe\" --startup"
+        val command = "\"C:\\Program Files\\LazyLang\\LazyLang.exe\" --startup"
 
         assertTrue(registration(fake, launcherCommand = command).reconcile(true))
 
@@ -179,7 +179,7 @@ class WindowsStartupRegistrationTest {
     @Test
     fun `reconcile creates a missing entry when enabled`() {
         val fake = FakeReg(queryExitCode = 1)
-        val command = "\"C:\\Program Files\\QTranslate\\QTranslate.exe\" --startup"
+        val command = "\"C:\\Program Files\\LazyLang\\LazyLang.exe\" --startup"
 
         assertTrue(registration(fake, launcherCommand = command).reconcile(true))
         assertTrue(fake.calls.any { it.getOrNull(1) == "add" })
@@ -210,8 +210,8 @@ class WindowsStartupRegistrationTest {
     @Test
     fun `query output parses back to the stored command, or to null when the value is missing`() {
         val commands = listOf(
-            "path with spaces" to "\"C:\\Program Files\\QTranslate\\QTranslate.exe\"",
-            "marker-bearing" to "\"C:\\Program Files\\QTranslate\\QTranslate.exe\" --startup",
+            "path with spaces" to "\"C:\\Program Files\\LazyLang\\LazyLang.exe\"",
+            "marker-bearing" to "\"C:\\Program Files\\LazyLang\\LazyLang.exe\" --startup",
         )
         for ((label, command) in commands) {
             assertEquals(command, WindowsStartupRegistration.parseCurrentCommand(queryOutputFor(command)), label)
@@ -228,9 +228,9 @@ class WindowsStartupRegistrationTest {
     @Test
     fun `jpackage launcher path wins over everything else`() {
         assertEquals(
-            "\"C:\\Program Files\\QTranslate\\QTranslate.exe\" --startup",
+            "\"C:\\Program Files\\LazyLang\\LazyLang.exe\" --startup",
             WindowsStartupRegistration.resolveLauncherCommand(
-                jpackageAppPath = "C:\\Program Files\\QTranslate\\QTranslate.exe",
+                jpackageAppPath = "C:\\Program Files\\LazyLang\\LazyLang.exe",
                 codeSourceUrl = null
             )
         )

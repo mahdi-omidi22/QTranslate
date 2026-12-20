@@ -319,7 +319,7 @@ data class Configuration(
     /**
      * The face used for characters the editor font has no glyph for.
      *
-     * [FontConfig.AUTOMATIC] rather than a specific bundled face: QTranslate serves users across
+     * [FontConfig.AUTOMATIC] rather than a specific bundled face: LazyLang serves users across
      * every script, and a single physical font — however good its own coverage — is never the
      * right universal answer for text it was never designed to draw. The runtime's own logical
      * font resolves per platform instead, with the application's existing shaped-text machinery

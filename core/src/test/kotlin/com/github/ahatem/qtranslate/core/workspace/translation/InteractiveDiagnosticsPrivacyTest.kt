@@ -325,7 +325,7 @@ class InteractiveDiagnosticsPrivacyTest {
         val http = HttpClient(engine) {
             install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true; isLenient = true }) }
         }
-        val updater = Updater("ahatem", "qtranslate", http, logger)
+        val updater = Updater("mahdi-omidi22", "QTranslate", http, logger)
         val settings = MutableStateFlow(Configuration.DEFAULT.copy(autoCheckForUpdates = true))
         val useCase = CheckForUpdatesUseCase(
             currentVersion = "1.0.0",

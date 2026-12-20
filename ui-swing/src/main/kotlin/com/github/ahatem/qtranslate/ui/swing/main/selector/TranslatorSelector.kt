@@ -31,7 +31,7 @@ class TranslatorSelector(
     /** True while the strip shows icons only: compact toolbar buttons packed at the start. */
     private var iconsOnly = false
 
-    // Classic keeps the original QTranslate's adjacent bottom tabs, with complete labels and
+    // Classic keeps the original LazyLang's adjacent bottom tabs, with complete labels and
     // a single adaptive overflow menu for today's larger plugin set.
     private val serviceStrip = object : JPanel(StretchTabsLayout()) {
         override fun paintChildren(g: Graphics) {

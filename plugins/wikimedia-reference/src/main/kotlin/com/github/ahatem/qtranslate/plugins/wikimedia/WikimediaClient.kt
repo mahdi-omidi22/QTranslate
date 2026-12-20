@@ -144,7 +144,7 @@ internal class WikimediaClient(
 
         val HEADERS = mapOf(
             "Accept" to "application/json",
-            "User-Agent" to "QTranslate/1.0 (https://github.com/ahatem/QTranslate)"
+            "User-Agent" to "LazyLang/1.0 (https://github.com/mahdi-omidi22/QTranslate)"
         )
     }
 }

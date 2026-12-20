@@ -64,7 +64,7 @@ internal class SelectionContextMenu(
     companion object {
         const val COPY_KEY = "copy"
         const val SELECT_ALL_KEY = "select_all"
-        const val INSTALLER_PROPERTY = "qtranslate.selectionContextMenu"
+        const val INSTALLER_PROPERTY = "lazylang.selectionContextMenu"
     }
 }
 

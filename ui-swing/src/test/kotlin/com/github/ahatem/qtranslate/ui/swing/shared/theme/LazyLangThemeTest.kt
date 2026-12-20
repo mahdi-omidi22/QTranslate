@@ -12,12 +12,12 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-class QTranslateThemeTest {
+class LazyLangThemeTest {
 
     @Test
     fun `bundled themes load with the expected name and mode`() {
-        assertTheme("themes/qtranslate-light.theme.json", "QTranslate Light", false)
-        assertTheme("themes/qtranslate-dark.theme.json", "QTranslate Dark", true)
+        assertTheme("themes/lazylang-light.theme.json", "LazyLang Light", false)
+        assertTheme("themes/lazylang-dark.theme.json", "LazyLang Dark", true)
         assertTheme("themes/ioskeley-light.theme.json", "Ioskeley Light", false)
         assertTheme("themes/ioskeley-dark.theme.json", "Ioskeley Dark", true)
         assertTheme("themes/ioskeley-light-proof.theme.json", "Ioskeley Light Proof", false)
@@ -35,7 +35,7 @@ class QTranslateThemeTest {
         assertNull(javaClass.classLoader.getResource("themes/Salmon.theme.json"))
         assertNull(javaClass.classLoader.getResource("themes/clean_sheet.theme.json"))
 
-        val appDataDirectory = createTempDirectory("qtranslate-themes").toFile()
+        val appDataDirectory = createTempDirectory("lazylang-themes").toFile()
         try {
             val themesDirectory = File(appDataDirectory, "themes").apply { mkdirs() }
             File(repositoryRoot, "themes/Salmon.theme.json")
@@ -67,7 +67,7 @@ class QTranslateThemeTest {
         }
 
         val cases = mapOf(
-            "qtranslate-light" to surfaces("canvas", "surface", "surfaceMuted") + listOf(
+            "lazylang-light" to surfaces("canvas", "surface", "surfaceMuted") + listOf(
                 Floor("accentForeground", "accent", 4.5),
                 Floor("bronze", "canvas", 4.5),
                 Floor("link", "canvas", 4.5),
@@ -76,7 +76,7 @@ class QTranslateThemeTest {
                 Floor("warning", "canvas", 4.5),
                 Floor("error", "canvas", 4.5),
             ),
-            "qtranslate-dark" to surfaces("canvas", "surface", "surfaceRaised") + listOf(
+            "lazylang-dark" to surfaces("canvas", "surface", "surfaceRaised") + listOf(
                 Floor("accentForeground", "accent", 4.5),
                 Floor("accent", "canvas", 4.5),
                 Floor("link", "canvas", 4.5),

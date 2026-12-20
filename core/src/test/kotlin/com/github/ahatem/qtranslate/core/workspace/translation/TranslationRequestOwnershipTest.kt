@@ -139,7 +139,7 @@ class TranslationRequestOwnershipTest {
             Configuration.DEFAULT.copy(servicePresets = listOf(preset), activeServicePresetId = preset.id)
         )
         val manager = ActiveServiceManager(MutableStateFlow(services), settings)
-        val directory = Files.createTempDirectory("qtranslate-request-ownership").toFile()
+        val directory = Files.createTempDirectory("lazylang-request-ownership").toFile()
         directories += directory
 
         return Fixture(

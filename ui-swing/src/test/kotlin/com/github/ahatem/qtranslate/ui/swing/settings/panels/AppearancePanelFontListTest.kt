@@ -40,7 +40,7 @@ class AppearancePanelFontListTest {
     }
 
     private val localizer by lazy {
-        LocalizationManager(Files.createTempDirectory("qtranslate-appearance-test").toFile(), LanguageTomlParser(), logger)
+        LocalizationManager(Files.createTempDirectory("lazylang-appearance-test").toFile(), LanguageTomlParser(), logger)
     }
 
     @AfterTest
@@ -49,7 +49,7 @@ class AppearancePanelFontListTest {
     }
 
     private fun store(): SettingsStore = runBlocking {
-        val directory = Files.createTempDirectory("qtranslate-appearance-store").toFile()
+        val directory = Files.createTempDirectory("lazylang-appearance-store").toFile()
         val repository = SettingsRepository(directory, Json { ignoreUnknownKeys = true }, logger)
         repository.updateConfiguration(Configuration.DEFAULT)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -71,7 +71,7 @@ class AppearancePanelFontListTest {
         NotoNaskhArabicFont.installLazy()
 
         val settings = store()
-        val themeManager = ThemeManager(Files.createTempDirectory("qtranslate-appearance-themes").toFile(), logger)
+        val themeManager = ThemeManager(Files.createTempDirectory("lazylang-appearance-themes").toFile(), logger)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         scopes += scope
         val panel = onEdt { AppearancePanel(settings, themeManager, localizer) }

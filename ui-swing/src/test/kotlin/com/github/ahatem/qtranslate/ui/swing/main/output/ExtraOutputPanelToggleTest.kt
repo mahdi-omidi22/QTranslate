@@ -33,7 +33,7 @@ class ExtraOutputPanelToggleTest {
     }
 
     private val localizer by lazy {
-        LocalizationManager(Files.createTempDirectory("qtranslate-extra-toggle-test").toFile(), LanguageTomlParser(), logger)
+        LocalizationManager(Files.createTempDirectory("lazylang-extra-toggle-test").toFile(), LanguageTomlParser(), logger)
     }
 
     private val textFont = FontConfig("Dialog", 14)

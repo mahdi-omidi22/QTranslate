@@ -12,10 +12,10 @@ internal enum class SelectionAction {
 
 internal object SelectionBehaviorRouter {
     /** Background window bounds do not identify the application receiving a selection. */
-    fun shouldTrackSelection(qTranslateWindowActive: Boolean): Boolean = !qTranslateWindowActive
+    fun shouldTrackSelection(LazyLangWindowActive: Boolean): Boolean = !LazyLangWindowActive
 
-    fun decide(behavior: SelectionBehavior, qTranslateWindowActive: Boolean): SelectionAction {
-        if (qTranslateWindowActive) return SelectionAction.NONE
+    fun decide(behavior: SelectionBehavior, LazyLangWindowActive: Boolean): SelectionAction {
+        if (LazyLangWindowActive) return SelectionAction.NONE
         return when (behavior) {
             SelectionBehavior.OFF -> SelectionAction.NONE
             SelectionBehavior.SHOW_ICON -> SelectionAction.SHOW_ICON

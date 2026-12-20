@@ -41,7 +41,7 @@ class SettingsRecoveryTest {
 
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
     private val storageScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val tempDir: File = Files.createTempDirectory("qtranslate-recovery").toFile()
+    private val tempDir: File = Files.createTempDirectory("lazylang-recovery").toFile()
 
     @AfterTest
     fun cleanUp() {

@@ -25,7 +25,7 @@ class SettingsSearchControllerTest {
 
     private val localizer by lazy {
         LocalizationManager(
-            Files.createTempDirectory("qtranslate-search-controller").toFile(),
+            Files.createTempDirectory("lazylang-search-controller").toFile(),
             LanguageTomlParser(),
             SilentLogger,
         )

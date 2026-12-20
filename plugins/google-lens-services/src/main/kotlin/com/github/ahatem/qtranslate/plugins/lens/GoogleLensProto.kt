@@ -18,7 +18,7 @@ data class LensOCRResult(
 /**
  * Lightweight, zero-dependency Protobuf wire encoder and decoder for Google Lens OCR.
  *
- * This is an original, from-scratch implementation created specifically for QTranslate
+ * This is an original, from-scratch implementation created specifically for LazyLang
  * and licensed under the project's Mozilla Public License 2.0 (MPL-2.0).
  *
  * ### Request and Response Schema

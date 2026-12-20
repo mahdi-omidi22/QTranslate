@@ -1,4 +1,4 @@
-# Contributing to QTranslate
+# Contributing to LazyLang
 
 Thank you for taking the time to contribute. This document covers everything you need to know to get started.
 
@@ -57,11 +57,11 @@ runtime, so it needs no separate Java install at all.
 
 ```bash
 # 1. Fork the repo on GitHub, then clone your fork
-git clone https://github.com/YOUR_USERNAME/qtranslate.git
-cd qtranslate
+git clone https://github.com/YOUR_USERNAME/lazylang.git
+cd lazylang
 
 # 2. Add the upstream remote so you can sync later
-git remote add upstream https://github.com/ahatem/qtranslate.git
+git remote add upstream https://github.com/mahdi-omidi22/QTranslate.git
 
 # 3. Build everything
 ./gradlew build
@@ -182,7 +182,7 @@ A maintainer will review within a few days. We may request changes — this is n
 
 ## Architecture Overview
 
-QTranslate follows Clean Architecture with MVI for the UI layer. The full architecture guide is in [wiki/Architecture.md](wiki/Architecture.md). The key rules:
+LazyLang follows Clean Architecture with MVI for the UI layer. The full architecture guide is in [wiki/Architecture.md](wiki/Architecture.md). The key rules:
 
 - **`:api`** — interfaces and data types only. Pure contract-level compatibility logic is allowed. Plugins depend on this.
 - **`:core`** — business logic, use cases, stores, repositories. No Swing components/windows; established hotkey and document-measurement value types are allowed.
@@ -197,11 +197,11 @@ UI components render state and dispatch actions; Swing owns toolkit focus, layou
 
 ## Licensing
 
-Contributions to QTranslate are submitted under the [Mozilla Public License 2.0](LICENSE), unless a file or directory clearly states different terms. By contributing, you confirm that you have the right to submit the work under those terms.
+Contributions to LazyLang are submitted under the [Mozilla Public License 2.0](LICENSE), unless a file or directory clearly states different terms. By contributing, you confirm that you have the right to submit the work under those terms.
 
 Keep third-party code and assets out of a pull request unless their source, copyright notice, and license are included. Do not copy material from a project that has no license.
 
-An independently developed plugin in separate files may use a license chosen by its author. Files copied from or based on MPL-covered QTranslate files remain subject to the MPL.
+An independently developed plugin in separate files may use a license chosen by its author. Files copied from or based on MPL-covered LazyLang files remain subject to the MPL.
 
 ---
 

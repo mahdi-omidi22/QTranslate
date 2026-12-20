@@ -17,7 +17,7 @@ function Get-WindowsUpgradeUuid {
     $line.ToLowerInvariant()
 }
 
-# Maps a QTranslate release version to a Windows Installer ProductVersion.
+# Maps a LazyLang release version to a Windows Installer ProductVersion.
 #
 # ProductVersion is strictly major.minor.build (255.255.65535) and cannot
 # represent a semver prerelease label, so a prerelease candidate carries its

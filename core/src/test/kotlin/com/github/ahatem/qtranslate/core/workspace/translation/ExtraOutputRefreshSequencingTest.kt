@@ -162,7 +162,7 @@ class ExtraOutputRefreshSequencingTest {
         )
         val activeServices = ActiveServiceManager(MutableStateFlow(services), settings)
         val loggerFactory = SilentLoggerFactory
-        val directory = Files.createTempDirectory("qtranslate-extra-output").toFile()
+        val directory = Files.createTempDirectory("lazylang-extra-output").toFile()
         directories += directory
         val history = HistoryRepository(directory, SilentLogger, Json)
 

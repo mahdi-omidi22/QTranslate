@@ -66,7 +66,7 @@ import javax.swing.tree.DefaultMutableTreeNode
 /** The dialog shell as a user sees it: navigation, search, Apply and Cancel. Needs a windowing toolkit. */
 class SettingsDialogTest {
 
-    private val directory by lazy { Files.createTempDirectory("qtranslate-settings-dialog").toFile() }
+    private val directory by lazy { Files.createTempDirectory("lazylang-settings-dialog").toFile() }
     private val localizer by lazy {
         LocalizationManager(directory, LanguageTomlParser(), SilentLogger)
     }

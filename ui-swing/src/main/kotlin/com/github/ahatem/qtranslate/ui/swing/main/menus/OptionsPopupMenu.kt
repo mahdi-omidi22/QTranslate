@@ -50,7 +50,7 @@ data class MenuStrings(
     val settings: String,
     val help: String,
     val howToUse: String,
-    val aboutQTranslate: String,
+    val aboutLazyLang: String,
     val contactUs: String,
     val autoCheckForUpdates: String,
     val checkForUpdates: String,
@@ -76,7 +76,7 @@ data class MenuActions(
     val onShowSettings: () -> Unit,
 
     val onShowHowToUse: () -> Unit,
-    val onShowAboutQTranslate: () -> Unit,
+    val onShowAboutLazyLang: () -> Unit,
     val onContactUs: () -> Unit,
     val onToggleAutoCheckForUpdates: (Boolean) -> Unit,
     val onCheckForUpdates: () -> Unit,
@@ -298,8 +298,8 @@ class MainMenuPopup(
 
             add(JSeparator())
 
-            add(JMenuItem(strings.aboutQTranslate).apply {
-                addActionListener { actions.onShowAboutQTranslate() }
+            add(JMenuItem(strings.aboutLazyLang).apply {
+                addActionListener { actions.onShowAboutLazyLang() }
             })
         })
         add(JSeparator())

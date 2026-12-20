@@ -30,7 +30,7 @@ class LanguageSelectionBarTranslateButtonTest {
     }
 
     private val localizer by lazy {
-        LocalizationManager(Files.createTempDirectory("qtranslate-language-bar-test").toFile(), LanguageTomlParser(), logger)
+        LocalizationManager(Files.createTempDirectory("lazylang-language-bar-test").toFile(), LanguageTomlParser(), logger)
     }
 
     /**

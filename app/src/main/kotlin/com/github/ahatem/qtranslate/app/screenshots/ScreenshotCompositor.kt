@@ -131,7 +131,7 @@ internal object ScreenshotCompositor {
         // The plate's own caption is drawn unless a consumer labels the shots itself. The website
         // does: its tiles carry real HTML captions, and a 22 px caption on a 2000 px plate is
         // illegible once a tile renders it at a third of that.
-        if (System.getenv("QTRANSLATE_SCREENSHOT_PLATE_LABEL") != "none") {
+        if (System.getenv("LAZYLANG_SCREENSHOT_PLATE_LABEL") != "none") {
             caption(g, name, x, ruleY, captionTone)
         }
 
@@ -200,7 +200,7 @@ internal object ScreenshotCompositor {
 
     /** Small tracked micro-caption under the rule, aligned to the window like plate metadata. */
     private fun caption(g: Graphics2D, name: String, windowX: Int, ruleY: Int, tone: Color) {
-        val text = "QTRANSLATE · ${name.uppercase().replace("-", " · ")} · 2×"
+        val text = "LAZYLANG · ${name.uppercase().replace("-", " · ")} · 2×"
         // The app's own interface font, not a harness constant: the plate metadata matches the
         // product whatever face or platform a capture machine uses. Sized to micro type.
         val uiFont: java.awt.Font? = UIManager.getFont("defaultFont") ?: UIManager.getFont("Label.font")

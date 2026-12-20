@@ -5,12 +5,12 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $package = (Resolve-Path -LiteralPath $PackageDirectory).Path
-$archive = Join-Path $package "QTranslate-$Version-windows-x64.zip"
+$archive = Join-Path $package "LazyLang-$Version-windows-x64.zip"
 if (-not (Test-Path -LiteralPath $archive -PathType Leaf)) { throw "Windows candidate archive is missing: $archive" }
 $extracted = Join-Path $package 'verified-extraction'
 Expand-Archive -LiteralPath $archive -DestinationPath $extracted
-$root = Join-Path $extracted 'QTranslate'
-foreach ($file in @('QTranslate.exe', 'runtime/bin/java.exe', 'app/QTranslate.jar',
+$root = Join-Path $extracted 'LazyLang'
+foreach ($file in @('LazyLang.exe', 'runtime/bin/java.exe', 'app/LazyLang.jar',
         'portable-plugin-ids.txt', 'LICENSE', 'NOTICE.md')) {
     if (-not (Test-Path -LiteralPath (Join-Path $root $file) -PathType Leaf)) {
         throw "Windows candidate is missing $file"
@@ -27,7 +27,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $root 'portable.flag') -PathType Lea
     throw "Windows candidate is missing portable.flag"
 }
 # Issue #448: the launcher must bound the heap, or the JVM sizes it from the machine's memory.
-$launcherConfig = Get-Content -LiteralPath (Join-Path $root 'app/QTranslate.cfg') -Raw
+$launcherConfig = Get-Content -LiteralPath (Join-Path $root 'app/LazyLang.cfg') -Raw
 foreach ($option in @('-Xms32m', '-Xmx768m', '-XX:+UseSerialGC')) {
     if ($launcherConfig -notmatch [regex]::Escape("java-options=$option")) {
         throw "Windows candidate launcher is missing $option"
@@ -57,8 +57,8 @@ function Invoke-BoundedProbe([string] $executable, [string[]] $arguments) {
     } finally { $process.Dispose() }
 }
 
-$jar = Join-Path $root 'app/QTranslate.jar'
+$jar = Join-Path $root 'app/LazyLang.jar'
 Invoke-BoundedProbe (Join-Path $root 'runtime/bin/java.exe') @(
     '-Djava.awt.headless=true', '-cp', $jar,
     'com.github.ahatem.qtranslate.app.ReleaseArtifactProbeKt', $root)
-Invoke-BoundedProbe (Join-Path $root 'QTranslate.exe') @('--release-probe', $root)
+Invoke-BoundedProbe (Join-Path $root 'LazyLang.exe') @('--release-probe', $root)
