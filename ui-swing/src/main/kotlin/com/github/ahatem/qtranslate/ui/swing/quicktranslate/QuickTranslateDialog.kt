@@ -50,6 +50,7 @@ class QuickTranslateDialog(
     private val onListen: () -> Unit,
     private val onStopListening: () -> Unit,
     private val onCopy: () -> Unit,
+    private val onJoinLines: () -> Unit,
     private val onSavePosition: (Position) -> Unit,
     private val onSaveSize: (Size) -> Unit,
     private val onPinToggled: () -> Unit,
@@ -122,6 +123,7 @@ class QuickTranslateDialog(
 
     private val pinButton = createToolbarButton(iconManager, Icons.PIN, 14)
     private val listenButton = createToolbarButton(iconManager, Icons.SPEAK, 14)
+    private val joinLinesButton = createToolbarButton(iconManager, Icons.JOIN_LINES, 15, onClick = onJoinLines)
     private val copyButton = createToolbarButton(iconManager, Icons.COPY, 14)
     private val closeButton = createToolbarButton(iconManager, Icons.CLOSE, 16)
 
@@ -349,6 +351,9 @@ class QuickTranslateDialog(
         // LISTEN_TO_TEXT. Advertising a chord the configuration cannot change, and that reads like
         // the command of the same name, is worse than saying nothing.
         pinButton.toolTipText = if (state.isPinned) state.strings.unpinTooltip else state.strings.pinTooltip
+        joinLinesButton.toolTipText = state.strings.joinLinesTooltip
+        joinLinesButton.accessibleContext.accessibleName = state.strings.joinLinesTooltip
+        joinLinesButton.isEnabled = state.actionsState.canJoinLines
         copyButton.toolTipText = state.strings.copyTooltip
         swapButton.toolTipText = state.strings.swapTooltip
         closeButton.toolTipText = state.strings.closeTooltip
@@ -665,6 +670,7 @@ class QuickTranslateDialog(
 
             add(pinButton)
             add(listenButton)
+            add(joinLinesButton)
             add(copyButton)
 
             add(Box.createRigidArea(Dimension(6, 0)))

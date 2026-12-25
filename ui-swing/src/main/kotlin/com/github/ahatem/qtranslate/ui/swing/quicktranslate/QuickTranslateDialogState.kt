@@ -90,12 +90,14 @@ data class QuickTranslateSelectorState(
 /** State for the action buttons in the dialog's title bar. */
 data class QuickTranslateActionsState(
     val canCopy: Boolean,
-    val canListen: Boolean
+    val canListen: Boolean,
+    val canJoinLines: Boolean = false
 )
 
 /** All user-facing strings for the dialog. */
 data class DialogStrings(
     val copyTooltip: String,
+    val joinLinesTooltip: String = "",
     val closeTooltip: String,
     val listenTooltip: String,
     val stopListeningTooltip: String,

@@ -4,6 +4,8 @@ import com.github.ahatem.qtranslate.core.main.domain.model.ComparisonStatus
 import com.github.ahatem.qtranslate.core.workspace.translation.ComparisonPolicy
 import com.github.ahatem.qtranslate.core.settings.data.LayoutPresetIds
 
+fun String.containsLineBreak(): Boolean = '\n' in this || '\r' in this
+
 internal fun mainTranslationComparisonPolicy(layoutPresetId: String): ComparisonPolicy =
     if (layoutPresetId == LayoutPresetIds.COMPARISON) ComparisonPolicy.ENABLED
     else ComparisonPolicy.DISABLED

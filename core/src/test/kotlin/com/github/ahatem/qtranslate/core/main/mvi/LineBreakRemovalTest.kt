@@ -20,6 +20,31 @@ class LineBreakRemovalTest {
 
     private class Case(val label: String, val removeLineBreaks: Boolean, val raw: String, val expected: String)
 
+    @Test
+    fun `join lines retranslates once and preserves pin and the next selection`() = runTest {
+        val fixture = fixture(removeLineBreaks = false)
+        val raw = "One  word  \r\n\t second\n\nthird\rfourth"
+        val joined = "One  word second third fourth"
+        try {
+            fixture.store.dispatch(MainIntent.ShowQuickTranslate(raw))
+            advanceUntilIdle()
+            fixture.store.dispatch(MainIntent.ToggleQuickTranslateDialogPin)
+            fixture.store.dispatch(MainIntent.JoinQuickTranslateLines)
+            advanceUntilIdle()
+            val state = fixture.store.state.value
+            assertEquals(joined, state.inputText)
+            assertEquals("t:$joined", state.translatedText)
+            assertEquals(true, state.isQuickTranslateDialogPinned)
+            fixture.store.dispatch(MainIntent.JoinQuickTranslateLines)
+            advanceUntilIdle()
+            fixture.store.dispatch(MainIntent.ShowQuickTranslate(wrapped))
+            advanceUntilIdle()
+            assertEquals(listOf(raw, joined, wrapped), fixture.translator.received)
+        } finally {
+            fixture.cleanUp()
+        }
+    }
+
     private val wrapped = "This is one\nsentence wrapped\nacross PDF lines"
 
     // The established cleanup turns "\n" into a space and drops "\r" without one, so a lone "\r"

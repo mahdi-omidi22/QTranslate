@@ -3,6 +3,7 @@ package com.github.ahatem.qtranslate.ui.swing.quicktranslate
 import com.github.ahatem.qtranslate.api.plugin.ServiceRole
 import com.github.ahatem.qtranslate.core.localization.LocalizationManager
 import com.github.ahatem.qtranslate.core.main.mvi.MainState
+import com.github.ahatem.qtranslate.core.main.mvi.containsLineBreak
 import com.github.ahatem.qtranslate.core.main.mvi.languageChoices
 import com.github.ahatem.qtranslate.core.settings.data.Configuration
 import com.github.ahatem.qtranslate.core.settings.data.isComparisonEligible
@@ -44,7 +45,8 @@ internal fun buildQuickTranslateDialogState(
         ),
         actionsState = QuickTranslateActionsState(
             canCopy = mainState.translatedText.isNotBlank(),
-            canListen = mainState.translatedText.isNotBlank()
+            canListen = mainState.translatedText.isNotBlank(),
+            canJoinLines = !mainState.isLoading && mainState.inputText.containsLineBreak() && mainState.inputText.isNotBlank()
         ),
         config = DialogConfig(
             font = config.scaledEditorFont,
@@ -58,6 +60,8 @@ internal fun buildQuickTranslateDialogState(
             lastKnownPosition = config.popupLastKnownPosition
         ),
         strings = DialogStrings(
+            joinLinesTooltip = localizer.getString("settings_translation.remove_line_breaks") +
+                " · " + localizer.getString("main_window_language_bar.translate_button"),
             copyTooltip = localizer.getString("common.copy"),
             closeTooltip = localizer.getString("common.close"),
             listenTooltip = localizer.getString("common.listen"),

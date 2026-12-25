@@ -213,6 +213,9 @@ sealed interface MainIntent : UiIntent {
     /** Re-run the currently visible Quick Translate request without closing the popup. */
     data object RetranslateQuickTranslate : MainIntent
 
+    /** Join the current source lines once and translate again in the open popup. */
+    data object JoinQuickTranslateLines : MainIntent
+
     // ---- Dictionary ----
 
     /**

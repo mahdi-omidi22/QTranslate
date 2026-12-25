@@ -160,6 +160,7 @@ object Icons {
     val MOVE_UP get() = IconSet.path("move-up")
     val MOVE_DOWN get() = IconSet.path("move-down")
     val MORE get() = IconSet.path("more")
+    val JOIN_LINES get() = IconSet.path("join-lines")
     val COPY get() = IconSet.path("copy")
     val SEARCH get() = IconSet.path("search")
     val SWAP get() = IconSet.path("swap")

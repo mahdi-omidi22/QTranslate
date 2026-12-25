@@ -540,6 +540,15 @@ class MainStore(
                 // a data race between the value read and the update being applied.
                 _state.update { it.copy(isQuickTranslateDialogPinned = !it.isQuickTranslateDialogPinned) }
 
+            MainIntent.JoinQuickTranslateLines -> {
+                val current = _state.value
+                if (!current.isQuickTranslateDialogVisible || current.isLoading) return
+                val source = current.inputText
+                if (source.isBlank() || !source.containsLineBreak()) return
+                val joined = source.lineSequence().map { it.trim() }.filter { it.isNotEmpty() }.joinToString(" ")
+                startQuickTranslate(MainIntent.ShowQuickTranslate(joined))
+            }
+
             MainIntent.RetranslateQuickTranslate -> {
                 cancelTranslationWork()
                 clearComparisonState()

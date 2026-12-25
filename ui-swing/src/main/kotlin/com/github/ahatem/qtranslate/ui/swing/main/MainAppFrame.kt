@@ -246,6 +246,7 @@ class MainAppFrame(
             // to check how the original word is pronounced.
             onListen = { mainStore.dispatch(MainIntent.ListenToText(TextSource.Input)) },
             onStopListening = { mainStore.dispatch(MainIntent.StopTTS) },
+            onJoinLines = { mainStore.dispatch(MainIntent.JoinQuickTranslateLines) },
             onCopy = { mainStore.state.value.translatedText.copyToClipboard() },
             onSavePosition = { pos ->
                 settingsStore.dispatch(
